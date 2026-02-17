@@ -1,0 +1,199 @@
+/****************************************************************************
+ Module
+   Motor_HAL.c
+
+ Revision
+   1.0.1
+
+ Description
+   Motor HAL for simplifying motor direction, speed, etc. in other functions
+
+ Notes
+
+ History
+ When           Who     What/Why
+ -------------- ---     --------
+ 02/16/26 11:53 DA       Creation of HAL
+****************************************************************************/
+/*----------------------------- Include Files -----------------------------*/
+/* include header files for this state machine as well as any machines at the
+   next lower level in the hierarchy that are sub-machines to this machine
+*/
+#include "Motor_HAL.h"
+#include "dbprintf.h"
+#include <stdbool.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <xc.h>
+
+/*----------------------------- Module Defines ----------------------------*/
+
+
+/*---------------------------- Module Functions ---------------------------*/
+/* prototypes for private functions for this machine. They should be functions
+   relevant to the behavior of this state machine
+*/
+
+/*---------------------------- Module Variables ---------------------------*/
+// everybody needs a state variable, you may need others as well.
+// type of state variable should match htat of enum in header file
+
+static MotorSetup_t Motors[2] = {
+  // Set OCxRS channels for Pins 1 and 2 on each motor
+
+  // Left Motor (index 0)
+  {&OC4RS, &OC1RS},
+
+  // Right Motor (index 1)
+  {&OC3RS, &OC2RS}
+};
+
+
+/*------------------------------ Module Code ------------------------------*/
+/****************************************************************************
+ Function
+  motorSetSpeed
+
+ Parameters
+  Motor_t motor (MOTOR_LEFT or MOTOR_RIGHT), dutyCycle (unsigned).
+  DC < 0: backwards
+  DC = 0: stopped
+  DC > 0: forwards
+
+ Returns
+  None
+
+ Description
+  Takes in motor (left or right) and sets the speed accordingly.
+
+ Notes
+
+ Author
+     Dani Algazi, 2/16/26, 11:51
+****************************************************************************/
+void motorSetSpeed(Motor_t whichMotor, int8_t dutyCycle) {
+
+  // Make sure parameters are valid
+  if (whichMotor > 1) return; // Ensure valid motor chosen
+  if (dutyCycle > 100) dutyCycle = 100;   // Max DC = 100%
+  if (dutyCycle < -100) dutyCycle = -100; // Min DC = -100%
+
+  // Set speed from duty cycle
+  uint32_t speed = (int32_t)((PR2 * abs(dutyCycle)) / 100);
+
+  // Make a pointer to the chosen motor's pin addresses
+  const MotorSetup_t *currentMotor = &Motors[whichMotor];
+
+  // Set motor direction and speed
+  if (dutyCycle > 0) {            // Forward
+    *currentMotor->pin1_OCxRS = speed;
+    *currentMotor->pin2_OCxRS = 0;
+
+  } else if (dutyCycle == 0) {    // Stop
+    *currentMotor->pin1_OCxRS = 0;
+    *currentMotor->pin2_OCxRS = 0;
+
+  } else {                        // Reverse
+    *currentMotor->pin1_OCxRS = 0;
+    *currentMotor->pin2_OCxRS = speed;
+  }
+
+}
+
+
+/****************************************************************************
+ Function
+  motorInit
+
+ Parameters
+  None
+
+ Returns
+  None
+
+ Description
+  Sets up both motors with PWM channels, pin assignments, etc.
+
+ Notes
+
+ Author
+     Dani Algazi, 2/16/26, 11:51
+****************************************************************************/
+void motorInit(void) {
+
+  // ---------- Digital Output Pin Setup -------------
+  // Set pins to digital pins (0)
+  ANSELBbits.ANSB2 = 0;   // Left Motor Pin 1
+  ANSELBbits.ANSB3 = 0;   // Left Motor Pin 2
+  ANSELBbits.ANSB10 = 0;  // Right Motor Pin 1
+  ANSELBbits.ANSB11 = 0;  // Right Motor Pin 2
+
+  // Set pins to output pins (0)
+  TRISBbits.TRISB2 = 0;   // Left motor pin 1
+  TRISBbits.TRISB3 = 0;   // Left motor pin 2
+  TRISBbits.TRISB10 = 0;  // Right motor pin 1
+  TRISBbits.TRISB11 = 0;  // Right motor pin 2
+
+  // ---------- Timer 2 Setup -------------
+  T2CONbits.ON = 0;         // Stop Timer
+  T2CONbits.TCKPS = 0b011;  // 1:8 prescaler
+  // TODO: measure winding resistance and determine appropriate frequency
+  PR2 = 2499;               // 20MHZ / (8*(PR2+1)) -> Pr2 = 1kHz
+  TMR2 = PR2;               // Set timer to 0 at start?
+  T2CONbits.ON = 1;         // Start Timer
+
+  // ---------- PWM and OC Setup -------------
+  /*
+  Each motor has 2 pins, each of which is PWM'ed for drive brake mode.
+  Each pin uses a diff OCx.
+  */
+
+  // Turn off OC1-OC4 during setup
+  OC1CONbits.ON = 0; 
+  OC2CONbits.ON = 0; 
+  OC3CONbits.ON = 0; 
+  OC4CONbits.ON = 0; 
+
+  // Set OC1-OC4 as PWM mode
+  OC1CONbits.OCM = 0b110;   
+  OC2CONbits.OCM = 0b110;
+  OC3CONbits.OCM = 0b110;
+  OC4CONbits.OCM = 0b110;
+
+  // Use timer 2 for OC1-OC4
+  OC1CONbits.OCTSEL = 0;
+  OC2CONbits.OCTSEL = 0;
+  OC3CONbits.OCTSEL = 0;
+  OC4CONbits.OCTSEL = 0;
+
+  // Initialize OCxR and OCxRS for 1-4
+  OC1R = 0;
+  OC2R = 0;
+  OC3R = 0;
+  OC4R = 0;
+
+  OC1RS = 0;
+  OC2RS = 0;
+  OC3RS = 0;
+  OC4RS = 0;
+
+  // Map OC to PPS (Table 11-2)
+  /* OC to PPS code in PIC 32
+  OC1	  0b0101
+  OC2	  0b0101
+  OC3	  0b0101
+  OC4	  0b0101
+  OC5	  0b0110
+  */
+
+  RPB2R = 0b0101;     // Map OC4 to RB2 (Left Motor Pin 1)
+  RPB3R = 0b0101;     // Map OC1 to RB3 (Left Motor Pin 2)
+  RPB10R = 0b0101;    // Map OC3 to RB2 (Right Motor Pin 1)
+  RPB11R = 0b0101;    // Map OC2 to RB3 (Right Motor Pin 2)
+
+  // Turn on OC1-OC4 to finish setup
+  OC1CONbits.ON = 1;
+  OC2CONbits.ON = 1;
+  OC3CONbits.ON = 1;
+  OC4CONbits.ON = 1;
+}
