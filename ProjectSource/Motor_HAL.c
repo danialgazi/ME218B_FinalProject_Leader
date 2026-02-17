@@ -139,7 +139,7 @@ void motorInit(void) {
   T2CONbits.TCKPS = 0b011;  // 1:8 prescaler
   // TODO: measure winding resistance and determine appropriate frequency
   PR2 = 2499;               // 20MHZ / (8*(PR2+1)) -> Pr2 = 1kHz
-  TMR2 = PR2;               // Set timer to 0 at start?
+  TMR2 = 0;                 // Set timer to 0 at start (note: previously set tmr2=pr2 which worked)
   T2CONbits.ON = 1;         // Start Timer
 
   // ---------- PWM and OC Setup -------------

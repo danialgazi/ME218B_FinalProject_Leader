@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 3
+#define NUM_SERVICES 2
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -41,11 +41,11 @@
 // services are added in numeric sequence (1,2,3,...) with increasing
 // priorities
 // the header file with the public function prototypes
-#define SERV_0_HEADER "ADService.h"
+#define SERV_0_HEADER "TestHarnessService.h"
 // the name of the Init function
-#define SERV_0_INIT InitADService
+#define SERV_0_INIT InitTestHarnessService
 // the name of the run function
-#define SERV_0_RUN RunADService
+#define SERV_0_RUN RunTestHarnessService
 // How big should this services Queue be?
 #define SERV_0_QUEUE_SIZE 5
 
@@ -57,11 +57,11 @@
 // These are the definitions for Service 1
 #if NUM_SERVICES > 1
 // the header file with the public function prototypes
-#define SERV_1_HEADER "MotorService.h"
+#define SERV_1_HEADER "AdService.h"
 // the name of the Init function
-#define SERV_1_INIT InitMotorPWMServiceFSM
+#define SERV_1_INIT InitADService
 // the name of the run function
-#define SERV_1_RUN RunMotorPWMServiceFSM
+#define SERV_1_RUN RunADService
 // How big should this services Queue be?
 #define SERV_1_QUEUE_SIZE 3
 #endif
@@ -70,11 +70,11 @@
 // These are the definitions for Service 2
 #if NUM_SERVICES > 2
 // the header file with the public function prototypes
-#define SERV_2_HEADER "CommandGenerator.h"
+#define SERV_2_HEADER "TestHarnessService.h"
 // the name of the Init function
-#define SERV_2_INIT InitCommandGeneratorService
+#define SERV_2_INIT InitTestHarnessService
 // the name of the run function
-#define SERV_2_RUN RunCommandGeneratorService
+#define SERV_2_RUN RunTestHarnessService
 // How big should this services Queue be?
 #define SERV_2_QUEUE_SIZE 3
 #endif
