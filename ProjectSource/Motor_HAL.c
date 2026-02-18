@@ -133,9 +133,9 @@ void motorInit(void) {
 
   // ---------- Timer 2 Setup -------------
   T2CONbits.ON = 0;         // Stop Timer
-  T2CONbits.TCKPS = 0b011;  // 1:8 prescaler
+  T2CONbits.TCKPS = 0b000;  // 1:1 prescaler
   // TODO: measure winding resistance and determine appropriate frequency
-  PR2 = 2499;               // 20MHZ / (8*(PR2+1)) -> Pr2 = 1kHz
+  PR2 = 2856;               // 20MHZ / (1*(PR2+1)) -> f_pwm = 7000 Hz
   TMR2 = 0;                 // Set timer to 0 at start (note: previously set tmr2=pr2 which worked)
   T2CONbits.ON = 1;         // Start Timer
 
@@ -185,8 +185,8 @@ void motorInit(void) {
 
   RPB2R = 0b0101;     // Map OC4 to RB2 (Left Motor Pin 1)
   RPB3R = 0b0101;     // Map OC1 to RB3 (Left Motor Pin 2)
-  RPB10R = 0b0101;    // Map OC3 to RB2 (Right Motor Pin 1)
-  RPB11R = 0b0101;    // Map OC2 to RB3 (Right Motor Pin 2)
+  RPB10R = 0b0101;    // Map OC3 to RB10 (Right Motor Pin 1)
+  RPB11R = 0b0101;    // Map OC2 to RB11 (Right Motor Pin 2)
 
   // Turn on OC1-OC4 to finish setup
   OC1CONbits.ON = 1;

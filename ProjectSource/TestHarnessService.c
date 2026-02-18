@@ -65,6 +65,10 @@ bool InitTestHarnessService(uint8_t Priority)
   /********************************************
    in here you write your initialization code
    *******************************************/
+
+  // Init the motors
+  motorInit();
+  
   // When doing testing, it is useful to announce just which program
   // is running.
   clrScrn();
