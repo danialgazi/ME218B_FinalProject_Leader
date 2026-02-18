@@ -1,16 +1,35 @@
+/****************************************************************************
+ Module
+   Motor_HAL.h
+
+ Revision
+   1.0.1
+
+ Description
+   Motor HAL header for simplifying motor direction, speed, etc. in other functions
+
+ Notes
+
+ History
+ When           Who     What/Why
+ -------------- ---     --------
+ 02/16/26 11:53 DA       Creation of HAL
+****************************************************************************/
+
 #ifndef Motor_HAL
 #define Motor_HAL
 
 #include <stdbool.h> 
+#include <stdint.h>
 
 typedef enum { 
   MOTOR_LEFT = 0,   // Robot's left motor
   MOTOR_RIGHT = 1   // Robot's right motor
 } Motor_t;
 
-typedef enum {
-  volatile uint32_t * const pin1_OCxRS,       // Motor Pin1 duty cycle OC
-  volatile uint32_t * const pin2_OCxRS        // Motor Pin2 duty cycle OC
+typedef struct {
+  volatile uint32_t * const pin1_OCxRS;       // Motor Pin1 duty cycle OC
+  volatile uint32_t * const pin2_OCxRS;        // Motor Pin2 duty cycle OC
 } MotorSetup_t;
 
 // ******************** PUBLIC FUNCTIONS ***********************

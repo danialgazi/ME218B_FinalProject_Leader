@@ -45,10 +45,11 @@
       <itemPath>ProjectHeaders/EventCheckers.h</itemPath>
       <itemPath>ProjectHeaders/PIC32_AD_Lib.h</itemPath>
       <itemPath>ProjectHeaders/ADService.h</itemPath>
-      <itemPath>ProjectHeaders/PWMService.h</itemPath>
       <itemPath>ProjectHeaders/MotorService.h</itemPath>
-      <itemPath>ProjectHeaders/CommandGenerator.h</itemPath>
       <itemPath>ProjectHeaders/PIC32_SPI_HAL.h</itemPath>
+      <itemPath>ProjectHeaders/Motor_HAL.h</itemPath>
+      <itemPath>ProjectHeaders/TestHarnessMotorService.h</itemPath>
+      <itemPath>ProjectHeaders/TestHarnessService.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -66,10 +67,11 @@
       <itemPath>ProjectSource/main.c</itemPath>
       <itemPath>ProjectSource/ADService.c</itemPath>
       <itemPath>ProjectSource/PIC32_AD_Lib.c</itemPath>
-      <itemPath>ProjectSource/PWMService.c</itemPath>
       <itemPath>ProjectSource/MotorService.c</itemPath>
       <itemPath>ProjectSource/CommandGenerator.c</itemPath>
       <itemPath>ProjectSource/PIC32_SPI_HAL_Starter.c</itemPath>
+      <itemPath>ProjectSource/Motor_HAL.c</itemPath>
+      <itemPath>ProjectSource/TestHarnessService.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
@@ -293,7 +295,7 @@
         <property key="stack-smashing" value=""/>
         <property key="wpo-lto" value="false"/>
       </C32Global>
-      <item path="ProjectHeaders/PWMService.h" ex="true" overriding="false">
+      <item path="ProjectHeaders/MotorService.h" ex="true" overriding="false">
         <C32>
         </C32>
         <C32-AR>
@@ -309,7 +311,23 @@
         <C32Global>
         </C32Global>
       </item>
-      <item path="ProjectSource/PWMService.c" ex="true" overriding="false">
+      <item path="ProjectSource/CommandGenerator.c" ex="true" overriding="false">
+        <C32>
+        </C32>
+        <C32-AR>
+        </C32-AR>
+        <C32-AS>
+        </C32-AS>
+        <C32-CO>
+        </C32-CO>
+        <C32-LD>
+        </C32-LD>
+        <C32CPP>
+        </C32CPP>
+        <C32Global>
+        </C32Global>
+      </item>
+      <item path="ProjectSource/MotorService.c" ex="true" overriding="false">
         <C32>
         </C32>
         <C32-AR>
@@ -934,9 +952,15 @@
         <property key="communication.interface" value="swd"/>
         <property key="communication.interface.jtag" value="2wire"/>
         <property key="communication.speed" value="${communication.speed.default}"/>
+        <property key="debugoptions.debug-startup" value="Use system settings"/>
+        <property key="debugoptions.reset-behaviour" value="Use system settings"/>
         <property key="debugoptions.simultaneous.debug" value="false"/>
         <property key="debugoptions.useswbreakpoints" value="false"/>
+        <property key="event.recorder.debugger.behavior" value="Running"/>
+        <property key="event.recorder.enabled" value="false"/>
+        <property key="event.recorder.scvd.files" value=""/>
         <property key="freeze.timers" value="false"/>
+        <property key="lastid" value=""/>
         <property key="memories.aux" value="false"/>
         <property key="memories.bootflash" value="true"/>
         <property key="memories.configurationmemory" value="true"/>

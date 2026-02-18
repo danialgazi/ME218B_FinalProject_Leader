@@ -24,6 +24,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <xc.h>
 
 /*----------------------------- Module Defines ----------------------------*/
@@ -38,14 +39,10 @@
 // everybody needs a state variable, you may need others as well.
 // type of state variable should match htat of enum in header file
 
-static MotorSetup_t Motors[2] = {
-  // Set OCxRS channels for Pins 1 and 2 on each motor
-
-  // Left Motor (index 0)
-  {&OC4RS, &OC1RS},
-
-  // Right Motor (index 1)
-  {&OC3RS, &OC2RS}
+// Set OCxRS channels for Pins 1 and 2 on each motor
+static MotorSetup_t Motors[] = {
+  {&OC4RS, &OC1RS},   // Left Motor (index 0)
+  {&OC3RS, &OC2RS}    // Right Motor (index 1)
 };
 
 
@@ -125,8 +122,8 @@ void motorInit(void) {
   // Set pins to digital pins (0)
   ANSELBbits.ANSB2 = 0;   // Left Motor Pin 1
   ANSELBbits.ANSB3 = 0;   // Left Motor Pin 2
-  ANSELBbits.ANSB10 = 0;  // Right Motor Pin 1
-  ANSELBbits.ANSB11 = 0;  // Right Motor Pin 2
+//  ANSELBbits.ANSB10 = 0;  // Right Motor Pin 1
+//  ANSELBbits.ANSB11 = 0;  // Right Motor Pin 2
 
   // Set pins to output pins (0)
   TRISBbits.TRISB2 = 0;   // Left motor pin 1

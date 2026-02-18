@@ -22,6 +22,5 @@
 // prototypes for event checkers
 
 bool Check4Keystroke(void);
-bool Check4StopVar(void);
 
 #endif /* EventCheckers_H */

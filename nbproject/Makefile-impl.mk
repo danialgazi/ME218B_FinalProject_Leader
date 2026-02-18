@@ -24,23 +24,7 @@ CLEAN_SUBPROJECTS=${CLEAN_SUBPROJECTS_${SUBPROJECTS}}
 
 
 # Project Name
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-PROJECTNAME=lab8
-=======
-PROJECTNAME=Lab8Code
->>>>>>> 6f77673a45604c576a5f84764a5b82a5706b2057
-=======
-PROJECTNAME=lab8
->>>>>>> SecondTry_Combine_MotorService_And_Command
-=======
-PROJECTNAME=lab8
->>>>>>> KiCad-Editing
-=======
-PROJECTNAME=Lab8Code
->>>>>>> SecondTry_Combine_MotorService_And_Command
+PROJECTNAME=ME218B_Final_Project
 
 # Active Configuration
 DEFAULTCONF=default

@@ -62,8 +62,5 @@ debug/
 
 # Random MPLAB stuff
 .generated_files/
+nbproject/private/
 
-
-# Attempt to stop merge conflicts
-.mk
-.xml
