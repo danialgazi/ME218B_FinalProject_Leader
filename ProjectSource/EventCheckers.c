@@ -144,20 +144,6 @@ bool Check4Keystroke(void)
  Author
    Daniel Rullan, 08/06/13, 13:48
 ****************************************************************************/
-bool Check4StopVar(void)
-{
-  if (STOP_Var)   
-  {
-    // Stop motors
-    ES_Event_t Stop_Motor = { .EventType = ES_STOP, .EventParam = 0 };
-    PostMotorPWMServiceFSM(Stop_Motor);
-
-    // Reset Stop Var
-    STOP_Var = false;
-    return true;
-  }
-  return false;
-}
 
 
 

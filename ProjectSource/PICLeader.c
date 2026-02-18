@@ -16,7 +16,6 @@ Test harness for PIC Leader communication
 ****************************************************************************/
 /*----------------------------- Include Files -----------------------------*/
 
-*/
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "PICLeader.h"
@@ -27,7 +26,7 @@ Test harness for PIC Leader communication
 #include <sys/attribs.h>
 
 /*----------------------------- Module Defines ----------------------------*/
-#define FOLLOWER_TIMER 3
+#define QUERY_TIMER 3
 #define QUERY 0xFF
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this service.They should be functions
@@ -79,7 +78,7 @@ bool InitPICLeaderService(uint8_t Priority)
   
   MyPriority = Priority;
   // init timer at chosen rate
-  ES_Timer_InitTimer(FOLLOWER_TIMER, 20);  // 20 ms for now
+  ES_Timer_InitTimer(QUERY_TIMER, 20);  // 20 ms for now
   ThisEvent.EventType = ES_INIT;
   if (ES_PostToService(MyPriority, ThisEvent) == true)
   {
@@ -134,13 +133,13 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
 {
   ES_Event_t ReturnEvent;
   ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
-  if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == FOLLOWER_TIMER) {
+  if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == QUERY_TIMER) {
     SPIOperate_SPI1_Send8Wait(QUERY);
     if (SPI1STATbits.SPIRBF) {
       ReceivedCode = (uint8_t)SPI1BUF;
       DB_printf("Code: %d", ReceivedCode);
     }
-    ES_Timer_InitTimer(FOLLOWER_TIMER, 20);
+    ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
   return ReturnEvent;
 }

@@ -44,11 +44,8 @@
       <itemPath>ProjectHeaders/EventCheckWrapper.h</itemPath>
       <itemPath>ProjectHeaders/EventCheckers.h</itemPath>
       <itemPath>ProjectHeaders/PIC32_AD_Lib.h</itemPath>
-      <itemPath>ProjectHeaders/ADService.h</itemPath>
-      <itemPath>ProjectHeaders/PWMService.h</itemPath>
-      <itemPath>ProjectHeaders/MotorService.h</itemPath>
-      <itemPath>ProjectHeaders/CommandGenerator.h</itemPath>
       <itemPath>ProjectHeaders/PIC32_SPI_HAL.h</itemPath>
+      <itemPath>ProjectHeaders/PICLeader.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -64,12 +61,9 @@
                    projectFiles="true">
       <itemPath>ProjectSource/EventCheckers.c</itemPath>
       <itemPath>ProjectSource/main.c</itemPath>
-      <itemPath>ProjectSource/ADService.c</itemPath>
       <itemPath>ProjectSource/PIC32_AD_Lib.c</itemPath>
-      <itemPath>ProjectSource/PWMService.c</itemPath>
-      <itemPath>ProjectSource/MotorService.c</itemPath>
-      <itemPath>ProjectSource/CommandGenerator.c</itemPath>
       <itemPath>ProjectSource/PIC32_SPI_HAL_Starter.c</itemPath>
+      <itemPath>ProjectSource/PICLeader.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
@@ -88,7 +82,7 @@
         <targetPluginBoard></targetPluginBoard>
         <platformTool>snap</platformTool>
         <languageToolchain>XC32</languageToolchain>
-        <languageToolchainVersion>5.00</languageToolchainVersion>
+        <languageToolchainVersion>4.60</languageToolchainVersion>
         <platform>4</platform>
       </toolsSet>
       <packs>
@@ -293,38 +287,6 @@
         <property key="stack-smashing" value=""/>
         <property key="wpo-lto" value="false"/>
       </C32Global>
-      <item path="ProjectHeaders/PWMService.h" ex="true" overriding="false">
-        <C32>
-        </C32>
-        <C32-AR>
-        </C32-AR>
-        <C32-AS>
-        </C32-AS>
-        <C32-CO>
-        </C32-CO>
-        <C32-LD>
-        </C32-LD>
-        <C32CPP>
-        </C32CPP>
-        <C32Global>
-        </C32Global>
-      </item>
-      <item path="ProjectSource/PWMService.c" ex="true" overriding="false">
-        <C32>
-        </C32>
-        <C32-AR>
-        </C32-AR>
-        <C32-AS>
-        </C32-AS>
-        <C32-CO>
-        </C32-CO>
-        <C32-LD>
-        </C32-LD>
-        <C32CPP>
-        </C32CPP>
-        <C32Global>
-        </C32Global>
-      </item>
       <item path="ProjectSource/main.c" ex="false" overriding="false">
         <C32>
         </C32>
