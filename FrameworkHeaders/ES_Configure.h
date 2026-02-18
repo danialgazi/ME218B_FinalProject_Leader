@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 2
+#define NUM_SERVICES 3
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -41,11 +41,11 @@
 // services are added in numeric sequence (1,2,3,...) with increasing
 // priorities
 // the header file with the public function prototypes
-#define SERV_0_HEADER "TestHarnessService.h"
+#define SERV_0_HEADER "PICLeader.h"
 // the name of the Init function
-#define SERV_0_INIT InitTestHarnessService
+#define SERV_0_INIT InitPICLeaderService
 // the name of the run function
-#define SERV_0_RUN RunTestHarnessService
+#define SERV_0_RUN RunPICLeaderService
 // How big should this services Queue be?
 #define SERV_0_QUEUE_SIZE 5
 
@@ -322,7 +322,7 @@ typedef enum
 
 /****************************************************************************/
 // This is the list of event checking functions
-#define EVENT_CHECK_LIST Check4Keystroke //, Check4StopVar
+#define EVENT_CHECK_LIST Check4Keystroke
 
 /****************************************************************************/
 // These are the definitions for the post functions to be executed when the
@@ -331,10 +331,10 @@ typedef enum
 // Unlike services, any combination of timers may be used and there is no
 // priority in servicing them
 #define TIMER_UNUSED ((pPostFunc)0)
+#define TIMER3_RESP_FUNC PostPICLeaderService 
 #define TIMER0_RESP_FUNC PostADService        // AD (analog/digital) Timer
 #define TIMER1_RESP_FUNC TIMER_UNUSED    
 #define TIMER2_RESP_FUNC TIMER_UNUSED       
-#define TIMER3_RESP_FUNC TIMER_UNUSED
 #define TIMER4_RESP_FUNC TIMER_UNUSED 
 #define TIMER5_RESP_FUNC TIMER_UNUSED  
 #define TIMER6_RESP_FUNC TIMER_UNUSED
@@ -356,6 +356,7 @@ typedef enum
 // These symbolic names should be changed to be relevant to your application
 
 //#define SERVICE0_TIMER      15
+#define QUERY_TIMER 3
 #define AD_TIMER            0
 
 #endif /* ES_CONFIGURE_H */
