@@ -137,7 +137,7 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
     SPIOperate_SPI1_Send8Wait(QUERY);
     if (SPI1STATbits.SPIRBF) {
       ReceivedCode = (uint8_t)SPI1BUF;
-      DB_printf("Code: %d", ReceivedCode);
+      DB_printf("Received Code: %d \n", ReceivedCode);
     }
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
