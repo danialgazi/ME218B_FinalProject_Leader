@@ -74,4 +74,119 @@ Example
 ****************************************************************************/
 void motorInit(void);
 
+
+/****************************************************************************
+ Function
+  EncoderInit
+
+ Parameters
+  None
+
+ Returns
+  None
+
+ Description
+  Sets up both encoders for both motors, external interrupts
+   
+Example
+  
+****************************************************************************/
+void EncoderInit(void);
+
+
+/****************************************************************************
+ Function
+  Encoder_LeftTicks
+
+ Parameters
+  None
+
+ Returns
+  None
+
+ Description
+  Returns the current value of ticks on left motor
+   
+Example
+  
+****************************************************************************/
+int32_t Encoder_LeftTicks(void)
+
+
+/****************************************************************************
+ Function
+  Encoder_RightTicks
+
+ Parameters
+  None
+
+ Returns
+  None
+
+ Description
+  Returns the current value of ticks on right motor
+   
+Example
+  
+****************************************************************************/
+int32_t Encoder_RightTicks(void)
+
+
+/****************************************************************************
+ Function
+  Encoder_Reset
+
+ Parameters
+  None
+
+ Returns
+  None
+
+ Description
+  Resets both LeftTicks and Right Ticks to 0
+   
+Example
+  
+****************************************************************************/
+void Encoder_Reset(void)
+
+
+/****************************************************************************
+ Function
+  Encoder_ResetLeft
+
+ Parameters
+  None
+
+ Returns
+  None
+
+ Description
+  Resets ONLY LeftTicks to 0 
+   
+Example
+  
+****************************************************************************/
+void Encoder_ResetLeft(void)
+
+
+/****************************************************************************
+ Function
+  Encoder_ResetLeft
+
+ Parameters
+  None
+
+ Returns
+  None
+
+ Description
+  Resets ONLY RightTicks to 0 
+   
+Example
+  
+****************************************************************************/
+void Encoder_ResetRight(void)
+
+
 #endif //Motor_HAL defined

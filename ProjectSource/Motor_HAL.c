@@ -28,7 +28,8 @@
 #include <xc.h>
 
 /*----------------------------- Module Defines ----------------------------*/
-
+#define LEFT_MOTOR_INT   0   // INT0
+#define RIGHT_MOTOR_INT  1   // INT1
 
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine. They should be functions
@@ -38,6 +39,8 @@
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well.
 // type of state variable should match htat of enum in header file
+static volatile int32_t LeftTicks  = 0;
+static volatile int32_t RightTicks = 0;
 
 // Set OCxRS channels for Pins 1 and 2 on each motor
 static MotorSetup_t Motors[] = {
@@ -193,4 +196,106 @@ void motorInit(void) {
   OC2CONbits.ON = 1;
   OC3CONbits.ON = 1;
   OC4CONbits.ON = 1;
+}
+
+
+/****************************************************************************
+ Function
+  EncoderInit
+
+ Parameters
+  None
+
+ Returns
+  None
+
+ Description
+  Sets up both the encoders with PWM channels, pin assignments, etc.
+
+ Notes
+
+ Author
+     Daniel Rullan, 2/16/26, 11:51
+****************************************************************************/
+void EncoderInit(void)
+{
+  ANSELBbits.ANSB8 = 0;
+  ANSELBbits.ANSB9 = 0;
+  TRISBbits.TRISB8 = 1;
+  TRISBbits.TRISB9 = 1;
+
+   __builtin_disable_interrupts();
+
+    // 1) Map pins to INT lines (PPS)
+    INT1Rbits.INT1R = 0b0100; // Mapping INT 1 to RPB9
+    INT3Rbits.INT3R = 0b0100 // Mapping INT 3 to RPb8
+
+    // 2) Configure INT0/INT1 edge polarity (rising edge typical)
+    // INT1:
+    INTCONbits.INT1EP = 0;   // 0 = rising edge, 1 = falling edge 
+
+    // INT3:
+    INTCONbits.INT3EP = 0;
+
+    // 3) Clear flags
+    IFS0CLR = _IFS0_INT1IF_MASK;
+    IFS0CLR = _IFS0_INT3IF_MASK;
+
+    // 4) Set priorities
+    IPC1bits.INT1IP = 6;  IPC1bits.INT1IS = 0;
+    IPC3bits.INT3IP = 6;  IPC3bits.INT3IS = 0;
+
+    // 5) Enable interrupts
+    IEC0SET = _IEC0_INT1IE_MASK;
+    IEC0SET = _IEC0_INT3IE_MASK;
+
+    __builtin_enable_interrupts();
+}
+
+/************* Useful Functions for Dealing with Encoders **********/
+
+int32_t Encoder_LeftTicks(void)  { 
+  return LeftTicks; 
+}
+
+int32_t Encoder_RightTicks(void) { 
+  return RightTicks; 
+}
+
+void Encoder_Reset(void)
+{
+    __builtin_disable_interrupts();
+    LeftTicks = 0;
+    RightTicks = 0;
+    __builtin_enable_interrupts();
+}
+
+void Encoder_ResetLeft(void)
+{
+    __builtin_disable_interrupts();
+    LeftTicks = 0;
+    __builtin_enable_interrupts();
+}
+
+void Encoder_ResetRight(void)
+{
+    __builtin_disable_interrupts();
+    RightTicks = 0;
+    __builtin_enable_interrupts();
+}
+
+// -------- ISRs --------
+
+// INT1 -> Left encoder tick
+void __ISR(_EXTERNAL_1_VECTOR, IPL6SOFT) INT1_ISR(void)
+{
+    LeftTicks++;
+    IFS0CLR = _IFS0_INT1IF_MASK;
+}
+
+// INT3 -> Right encoder tick
+void __ISR(_EXTERNAL_3_VECTOR, IPL6SOFT) INT3_ISR(void)
+{
+    RightTicks++;
+    IFS0CLR = _IFS0_INT3IF_MASK;
 }

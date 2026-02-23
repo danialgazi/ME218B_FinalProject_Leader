@@ -1,0 +1,305 @@
+// Modue that contains all of the motor controls for the robot
+
+/****************************************************************************
+ Module
+    MotorModule.c
+
+ Revision
+   1.0.1
+
+ Description
+   Motor HAL for simplifying motor direction, speed, etc. in other functions
+
+ Notes
+
+ History
+ When           Who     What/Why
+ -------------- ---     --------
+ 02/16/26 11:53 DA       Creation of HAL
+****************************************************************************/
+/*----------------------------- Include Files -----------------------------*/
+/* include header files for this state machine as well as any machines at the
+   next lower level in the hierarchy that are sub-machines to this machine
+*/
+#include "Motor_HAL.h"
+#include "MotorModule.h"
+#include "ES_Configure.h"
+#include "ES_Framework.h"
+#include "dbprintf.h"
+#include <stdbool.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <stdint.h>
+#include <xc.h>
+
+/*----------------------------- Module Defines ----------------------------*/
+#define TICKS_PER_REV 50 // Needs to be updated
+#define M_PI 3.1415926535897932384
+#define WHEEL_DIAMETER_MM 80
+#define TRACK_WIDTH_MM 300 // Measure this, it is the distance between the two wheels.
+
+// Set the timers
+#define DistanceTimer 3
+
+#define PBCLK_HZ          20000000UL   // peripheral clock
+#define T3_PRESCALER      1UL          // if TCKPS=0 => 1:1
+#define PULSES_PER_REV    512UL          // 512 pulese per revolution
+
+/*---------------------------- Module Functions ---------------------------*/
+
+/* prototypes for private functions for this service.They should be functions
+   relevant to the behavior of this service
+ */
+ /* --------------------------- Private Module Functions ----------------------------*/
+static void moveDistance_mm(uint32_t distance_angle, bool turning);
+static uint32_t mmToTicks(uint32_t distance_mm);
+static uint32_t rotationDegToTicks(uint32_t angle_deg);
+
+
+/*----------------------------- Public Module Functions  ----------------------------*/
+
+void MotorStop() 
+    {
+        DB_printf("STOP\r\n");
+        
+        // Set Speeds to 0
+        motorSetSpeed(MOTOR_LEFT, 0);
+        motorSetSpeed(MOTOR_RIGHT, 0);
+    }
+
+    // Distance should be in mm
+void MotorMoveForward(uint32_t distance, int8_t speed) 
+    {
+        DB_printf("Move FOrward\r\n");
+        
+        if (distance != 0) {    // Code to run continousy 
+            // Start the calcuation to get distance
+            moveDistance_mm(distance, false);
+        }
+
+        // Set Speeds to both go forwards
+        motorSetSpeed(MOTOR_LEFT, speed);
+        motorSetSpeed(MOTOR_RIGHT, speed);
+    }
+
+
+void MotorMoveBackward(uint32_t distance, int8_t speed) 
+    {
+        DB_printf("Move Backward\r\n");
+        
+        if (distance != 0) {    // Distance = 0 = Code to run continousy 
+            // Start the calcuation to get distance
+            moveDistance_mm(distance, false);
+        }
+
+        // Set Speeds to both go backwards
+        motorSetSpeed(MOTOR_LEFT, -speed);
+        motorSetSpeed(MOTOR_RIGHT, -speed);
+    }
+
+ void MotorRotateCW(uint32_t angle, int8_t speed) 
+    {
+        DB_printf("Move Backward\r\n");
+        
+        if (angle != 0) {    // Angle = 0 = Code to run continousy 
+            // Start the calcuation to get distance
+            moveDistance_mm(angle, true);
+        }
+        
+        // Set Speeds to have left foreward and right backwards
+        motorSetSpeed(MOTOR_LEFT, speed);
+        motorSetSpeed(MOTOR_RIGHT, -speed);
+    }   
+
+ void MotorRotateCCW(uint32_t angle, int8_t speed) 
+    {
+        DB_printf("Move Backward\r\n");
+
+
+        if (angle != 0) {    // Angle = 0 = Code to run continousy  
+            // Start the calcuation to get distance
+            moveDistance_mm(angle, true);
+        }
+
+        // Set Speeds to have right foreward and left backwards
+        motorSetSpeed(MOTOR_LEFT, -speed);
+        motorSetSpeed(MOTOR_RIGHT, speed);
+    }   
+
+
+
+
+
+
+/*---------------------------- Module Variables ---------------------------*/
+// with the introduction of Gen2, we need a module level Priority variable
+static uint8_t MyPriority;
+
+static uint8_t TimerFreq = 10;    // Fast for stopping precision
+//static uint32_t GearRatio = 5.9;    // Gear Ratio on our motor
+
+// varaibles for converting ticks into time
+static uint32_t Local_RightTicks = 0;
+static uint32_t Local_LeftTicks = 0;
+static uint32_t avg_Ticks = 0;
+
+
+static uint32_t targetTicks = 0;       // Target amount of ticks based on x distance in mm
+bool active = false;        // bool for allowing run service to go
+
+
+
+/*------------------------------ Module Code ------------------------------*/
+/****************************************************************************
+ Function
+     InitTemplateService
+
+ Parameters
+     uint8_t : the priorty of this service
+
+ Returns
+     bool, false if error in initialization, true otherwise
+
+ Description
+     Saves away the priority, and does any
+     other required initialization for this service
+ Notes
+
+ Author
+     J. Edward Carryer, 01/16/12, 10:00
+****************************************************************************/
+bool InitMotorModuleService(uint8_t Priority)
+{
+  ES_Event_t ThisEvent;
+
+  MyPriority = Priority;
+
+  // post the initial transition event
+  ThisEvent.EventType = ES_INIT;
+  if (ES_PostToService(MyPriority, ThisEvent) == true)
+  {
+    return true;
+  }
+  else
+  {
+    return false;
+  }
+}
+
+/****************************************************************************
+ Function
+     PostTemplateService
+
+ Parameters
+     EF_Event_t ThisEvent ,the event to post to the queue
+
+ Returns
+     bool false if the Enqueue operation failed, true otherwise
+
+ Description
+     Posts an event to this state machine's queue
+ Notes
+
+ Author
+     J. Edward Carryer, 10/23/11, 19:25
+****************************************************************************/
+bool PostMotorModuleService(ES_Event_t ThisEvent)
+{
+  return ES_PostToService(MyPriority, ThisEvent);
+}
+
+/****************************************************************************
+ Function
+    RunTemplateService
+
+ Parameters
+   ES_Event_t : the event to process
+
+ Returns
+   ES_Event, ES_NO_EVENT if no error ES_ERROR otherwise
+
+ Description
+   add your description here
+ Notes
+
+ Author
+   J. Edward Carryer, 01/15/12, 15:23
+****************************************************************************/
+ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
+{
+  ES_Event_t ReturnEvent;
+  ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
+  
+  switch (ThisEvent.EventType)
+      {
+        case ES_TIMEOUT:  // Timer passsed, chec continously
+        {
+          if (active) {
+            
+
+            Local_RightTicks = Encoder_RightTicks();
+            Local_LeftTicks = Encoder_LeftTicks();    
+
+
+            avg_Ticks = (LeftTicks + RightTicks)/2;
+
+            if (avg_Ticks >= targetTicks) {
+                // Stop motors
+                MotorStop();
+
+                // Turn off loop
+                active = false;
+                
+                // Post to services that need it
+                // Post
+
+                break;
+            }
+
+            // Restart timer 
+            ES_Timer_InitTimer(DistanceTimer, TimerFreq); 
+          }         
+        }
+      }
+  return ReturnEvent;
+}
+
+/***************************************************************************
+ private functions
+ ***************************************************************************/
+static void moveDistance_mm(uint32_t distance_angle, bool turning)
+{
+    // Reset Encoders
+    Encoder_Reset();
+
+    // Allow the run service to start
+    active = true;
+
+    if (turning == false) {
+        // Calaculte targegt distance in terms of ticks
+        targetTicks = mmToTicks(distance_angle);
+    } else {
+        // distance here is just the angle
+        targetTicks = rotationDegToTicks(distance_angle);
+    }
+
+    // Start Timer to contoiously check in Run function
+    ES_Timer_InitTimer(DistanceTimer, TimerFreq);  
+}
+
+
+static uint32_t mmToTicks(uint32_t distance_mm) 
+{
+    uint32_t denom = (uint32_t)(M_PI * WHEEL_DIAMETER_MM);
+    return (distance_mm * TICKS_PER_REV + denom/2) / denom;
+}
+
+
+static uint32_t rotationDegToTicks(uint32_t angle_deg)
+{
+    return (angle_deg * TRACK_WIDTH_MM * TICKS_PER_REV)
+           / (360 * WHEEL_DIAMETER_MM); 
+}
+
+
+
