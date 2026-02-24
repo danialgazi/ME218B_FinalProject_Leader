@@ -280,6 +280,13 @@ typedef enum
    ES_MIDDLE_RIGHT_TAPE,
    ES_MIDDLE_LEFT_TAPE,
           
+  // -------- Beacon Events -------- // 
+  ES_NO_BEACON,
+  ES_BEACON_G_DETECTED, 
+  ES_BEACON_B_DETECTED,
+  ES_BEACON_L_DETECTED,
+  ES_BEACON_R_RETECTED,
+
   // -------- Arena Events -------- //      
   ES_IN_ARENA_GREEN,
   ES_IN_ARENA_BLUE,
