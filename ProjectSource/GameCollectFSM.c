@@ -98,7 +98,7 @@ static GameCollectState_t CurrentState;
  Author
    J. Edward Carryer, 2/11/05, 10:45AM
 ****************************************************************************/
-ES_Event_t RunGameCollctFSM ( ES_Event_t CurrentEvent )
+ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
 {
    bool MakeTransition = false;/* are we making a state transition? */
    GameCollectState_t NextState = CurrentState;
@@ -179,7 +179,7 @@ ES_Event_t RunGameCollctFSM ( ES_Event_t CurrentEvent )
 
 /****************************************************************************
  Function
-     StartGameCollctFSM
+     StartGameCollectFSM
 
  Parameters
      None
@@ -194,7 +194,7 @@ ES_Event_t RunGameCollctFSM ( ES_Event_t CurrentEvent )
  Author
     Daniel Rullan, 2/23/26, 10:38AM
 ****************************************************************************/
-void StartGameCollctFSM ( ES_Event_t CurrentEvent )
+void StartGameCollectFSM ( ES_Event_t CurrentEvent )
 {
    // to implement entry to a history state or directly to a substate
    // you can modify the initialization of the CurrentState variable
@@ -205,7 +205,7 @@ void StartGameCollctFSM ( ES_Event_t CurrentEvent )
         CurrentState = ENTRY_STATE;
    }
    // call the entry function (if any) for the ENTRY_STATE
-   RunGameCollctFSM(CurrentEvent);
+   RunGameCollectFSM(CurrentEvent);
 }
 
 /****************************************************************************
@@ -225,7 +225,7 @@ void StartGameCollctFSM ( ES_Event_t CurrentEvent )
  Author
      Daniel Rullan, 2/23/26, 10:38AM
  ****************************************************************************/
-GameCollectState_t QueryGameCollctFSM ( void )
+GameCollectState_t QueryGameCollectFSM ( void )
 {
    return(CurrentState);
 }
