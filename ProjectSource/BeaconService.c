@@ -28,6 +28,7 @@
 #include "BeaconService.h"
 #include "dbprintf.h"
 #include "MotorModule.h"
+#include "Motor_HAL.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 
@@ -91,6 +92,10 @@ bool InitBeaconService(uint8_t Priority)
   CurrentState = InitBeaconState;
   
   DB_printf("Check Check Check\n");
+  
+  // Set up motor and Encoders
+  motorInit();
+  EncoderInit();
   
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
@@ -170,6 +175,9 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
           DB_printf("Beacon G detected First");
           FirstBeacon = 1;
           //CurrentState = WaitForSecondBeacon;
+          
+          // For Check POint -> Move Forward 200 mm
+          MotorMoveForward(200, 98);
           break;
 
         // BEacon G detected first
@@ -177,6 +185,10 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
           DB_printf("Beacon B detected First");
           FirstBeacon = 2;
           //CurrentState = WaitForSecondBeacon;
+          
+          
+          // For Check POint -> Move Forward 200 mm
+          MotorMoveForward(200, 98);
           break;
 
         // Beacon 
@@ -184,6 +196,9 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
           DB_printf("Beacon L detected First");
           FirstBeacon = 3;
           //CurrentState = WaitForSecondBeacon;
+          
+          // For Check POint -> Move Forward 200 mm
+          MotorMoveForward(200, 98);
           break;
 
         // Beacon 
@@ -191,6 +206,10 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
           DB_printf("Beacon R detected First");
           FirstBeacon = 4;
           //CurrentState = WaitForSecondBeacon;
+          
+          
+          // For Check POint -> Move Forward 200 mm
+          MotorMoveForward(200, 98);
           break;
 
         break;

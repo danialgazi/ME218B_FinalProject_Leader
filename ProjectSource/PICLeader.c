@@ -103,10 +103,13 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
   if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == QUERY_TIMER) {
     SPIOperate_SPI1_Send8Wait(QUERY);
     if (SPI1STATbits.SPIRBF) {
-      ReceivedCode = (uint8_t)SPI1BUF;
+      uint8_t ThisCode = (uint8_t)SPI1BUF;
+      ReceivedCode = ThisCode;
       //DB_printf("Received Code: %d \n", ReceivedCode);
     }
     DB_printf("Received Code: %d \n", ReceivedCode);
+    // Reset timer
+    ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
     // check received code is diff from last code with event checker
   if (ThisEvent.EventType == ES_NEW_CODE) {
@@ -161,8 +164,6 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
             PostGamePlayHSM(NewEvent);
         }
     }
-    ES_Timer_InitTimer(QUERY_TIMER, 20);
-  }
   return ReturnEvent;
 }
 

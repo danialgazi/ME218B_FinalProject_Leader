@@ -228,8 +228,8 @@ void EncoderInit(void)
    __builtin_disable_interrupts();
 
     // 1) Map pins to INT lines (PPS)
-    INT1Rbits.INT1R = 0b0100; // Mapping INT 1 to RPB9
-    INT3Rbits.INT3R = 0b0100; // Mapping INT 3 to RPb8
+    INT1Rbits.INT1R = 0b0100; // Mapping INT 1 to RPB9 -> left
+    INT3Rbits.INT3R = 0b0100; // Mapping INT 3 to RPb8 -> Right
 
     // 2) Configure INT0/INT1 edge polarity (rising edge typical)
     // INT1:
