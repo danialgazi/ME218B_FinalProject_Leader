@@ -267,6 +267,7 @@ typedef enum
   ES_ENTRY,
   ES_EXIT,
   ES_ENTRY_HISTORY, 
+  ES_NEW_CODE,
 
   // -------- HSM and FSM Exit / Entry Events -------- //
   ES_INIT_DONE,
@@ -327,7 +328,7 @@ typedef enum
 
 /****************************************************************************/
 // This is the list of event checking functions
-#define EVENT_CHECK_LIST Check4Keystroke
+#define EVENT_CHECK_LIST Check4Keystroke, CheckNewCode
 
 /****************************************************************************/
 // These are the definitions for the post functions to be executed when the
