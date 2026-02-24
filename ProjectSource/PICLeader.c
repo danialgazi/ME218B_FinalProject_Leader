@@ -107,23 +107,22 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
       //DB_printf("Received Code: %d \n", ReceivedCode);
     }
     DB_printf("Received Code: %d \n", ReceivedCode);
-    
+  }
     // check received code is diff from last code with event checker
-    if (ThisEvent.EventType == ES_NEW_CODE) {
-        DB_printf("New Code Received");
+  if (ThisEvent.EventType == ES_NEW_CODE) {
+      DB_printf("New Code Received");
         
-        uint8_t curCode = LastCode;
-        if (curCode & G_BEACON_BITMASK) {
-            ES_Event_t NewEvent;
-            NewEvent.EventType = ES_BEACON_G_DETECTED;
-            PostBeaconService(NewEvent);
-        }
-        else if (curCode & B_BEACON_BITMASK) {
-            DB_printf("Beacon B detected in PIc Leader");
-            
-            ES_Event_t NewEvent;
-            NewEvent.EventType = ES_BEACON_B_DETECTED;
-            PostBeaconService(NewEvent);
+      uint8_t curCode = LastCode;
+      if (curCode & G_BEACON_BITMASK) {
+          ES_Event_t NewEvent;
+          NewEvent.EventType = ES_BEACON_G_DETECTED;
+          PostBeaconService(NewEvent);
+       }
+      else if (curCode & B_BEACON_BITMASK) {
+        DB_printf("Beacon B detected in PIc Leader");
+        ES_Event_t NewEvent;
+        NewEvent.EventType = ES_BEACON_B_DETECTED;
+        PostBeaconService(NewEvent);
         }
         else if (curCode & L_BEACON_BITMASK) {
             ES_Event_t NewEvent;
