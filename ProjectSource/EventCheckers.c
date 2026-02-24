@@ -137,7 +137,9 @@ bool CheckNewCode(void) {
         ES_Event_t ThisEvent;
         ThisEvent.EventType = ES_NEW_CODE;
         PostPICLeaderService(ThisEvent);
+        return true;
     }
+    return false;
 }
  
 

@@ -24,7 +24,7 @@ CLEAN_SUBPROJECTS=${CLEAN_SUBPROJECTS_${SUBPROJECTS}}
 
 
 # Project Name
-PROJECTNAME=Leader Framework
+PROJECTNAME=LeaderPic
 
 # Active Configuration
 DEFAULTCONF=default

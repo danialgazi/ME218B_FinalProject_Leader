@@ -6,5 +6,5 @@
 CND_BASEDIR=`pwd`
 # default configuration
 CND_ARTIFACT_DIR_default=dist/default/production
-CND_ARTIFACT_NAME_default=Leader_Framework.production.hex
-CND_ARTIFACT_PATH_default=dist/default/production/Leader_Framework.production.hex
+CND_ARTIFACT_NAME_default=LeaderPic.production.hex
+CND_ARTIFACT_PATH_default=dist/default/production/LeaderPic.production.hex

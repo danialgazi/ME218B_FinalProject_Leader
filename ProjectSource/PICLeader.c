@@ -53,6 +53,8 @@ bool InitPICLeaderService(uint8_t Priority)
   ES_Event_t ThisEvent;
   //__builtin_disable_interrupts();
   MyPriority = Priority;
+  ANSELBbits.ANSB14 = 0;
+  
   //IEC1bits.SPI1RXIE = 0; // disable interrupts in SPI
   //IPC7bits.SPI1IP = 5; // high priority
   SPISetup_DisableSPI(SPI_SPI1);
@@ -102,8 +104,10 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
     SPIOperate_SPI1_Send8Wait(QUERY);
     if (SPI1STATbits.SPIRBF) {
       ReceivedCode = (uint8_t)SPI1BUF;
-      DB_printf("Received Code: %d \n", ReceivedCode);
+      //DB_printf("Received Code: %d \n", ReceivedCode);
     }
+    DB_printf("Received Code: %d \n", ReceivedCode);
+    
     // check received code is diff from last code with event checker
     if (ThisEvent.EventType == ES_NEW_CODE) {
         DB_printf("New Code Received");

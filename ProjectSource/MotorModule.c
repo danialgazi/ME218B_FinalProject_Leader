@@ -175,7 +175,7 @@ bool InitMotorModuleService(uint8_t Priority)
 
   MyPriority = Priority;
   
-  DB_printf("Motor Module\n");
+  //DB_printf("Motor Module\n");
   
   
   // post the initial transition event
