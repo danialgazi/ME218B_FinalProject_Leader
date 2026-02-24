@@ -101,12 +101,12 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
   ES_Event_t ReturnEvent;
   ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
   if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == QUERY_TIMER) {
-    SPIOperate_SPI1_Send8Wait(QUERY);
-    if (SPI1STATbits.SPIRBF) {
-      uint8_t ThisCode = (uint8_t)SPI1BUF;
-      ReceivedCode = ThisCode;
-      //DB_printf("Received Code: %d \n", ReceivedCode);
-    }
+    SPI1STATbits.SPIROV = 0;
+    while (SPI1STATbits.SPIRBF) (void)SPI1BUF;
+    SPIOperate_SPI1_Send8(QUERY);
+    while (!SPI1STATbits.SPIRBF) { } // make sure a full byte is being written first
+    uint8_t ThisCode = (uint8_t)SPI1BUF;
+    ReceivedCode = ThisCode;
     DB_printf("Received Code: %d \n", ReceivedCode);
     // Reset timer
     ES_Timer_InitTimer(QUERY_TIMER, 20);
