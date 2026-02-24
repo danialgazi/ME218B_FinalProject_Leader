@@ -27,12 +27,21 @@ Test harness for PIC Leader communication
 /*----------------------------- Module Defines ----------------------------*/
 #define QUERY_TIMER 3
 #define QUERY 0xFF
+
+#define G_BEACON_BITMASK       (1u << 0)
+#define B_BEACON_BITMASK       (1u << 1)
+#define L_BEACON_BITMASK       (1u << 2)
+#define R_BEACON_BITMASK       (1u << 3)
+#define TAPE_MIDDLE_BITMASK    (1u << 4)
+#define TAPE_LEFT_BITMASK      (1u << 5)
+#define TAPE_RIGHT_BITMASK     (1u << 6)
 /*---------------------------- Module Functions ---------------------------*/
 
 
 /*---------------------------- Module Variables ---------------------------*/
 static uint8_t MyPriority;
-static uint8_t ReceivedCode;
+uint8_t ReceivedCode;
+uint8_t LastCode;
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -86,7 +95,55 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
   if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == QUERY_TIMER) {
     SPIOperate_SPI1_Send8Wait(QUERY);
     // check received code is diff from last code with event checker
-
+    if (ThisEvent.EventType == ES_NEW_CODE) {
+        uint8_t curCode = LastCode;
+        if (curCode & G_BEACON_BITMASK) {
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_BEACON_G_DETECTED;
+            PostBeaconService(NewEvent);
+        }
+        else if (curCode & B_BEACON_BITMASK) {
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_BEACON_B_DETECTED;
+            PostBeaconService(NewEvent);
+        }
+        else if (curCode & L_BEACON_BITMASK) {
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_BEACON_L_DETECTED;
+            PostBeaconService(NewEvent);
+        }
+        else if (curCode & R_BEACON_BITMASK) {
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_BEACON_R_DETECTED;
+            PostBeaconService(NewEvent);
+        }
+        else if (curCode & (G_BEACON_BITMASK | B_BEACON_BITMASK | L_BEACON_BITMASK | R_BEACON_BITMASK)) {
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_NO_BEACON;
+            PostBeaconService(NewEvent);
+        }
+        // tapes
+        if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_LEFT_BITMASK) && (curCode & TAPE_RIGHT_BITMASK)){
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_TJUNCTION;
+            PostGamePlayHSM(NewEvent);
+        }
+        else if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_LEFT_BITMASK)) {
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_MIDDLE_LEFT_TAPE;
+            PostGamePlayHSM(NewEvent);
+        }
+        else if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_RIGHT_BITMASK)) {
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_MIDDLE_RIGHT_TAPE;
+            PostGamePlayHSM(NewEvent);
+        }
+        else if ((curCode & TAPE_MIDDLE_BITMASK)) {
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_MIDDLE_TAPE_ONLY;
+            PostGamePlayHSM(NewEvent);
+        }
+    }
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
   return ReturnEvent;

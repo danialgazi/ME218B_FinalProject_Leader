@@ -262,7 +262,16 @@ typedef enum
   ES_NEW_KEY,               /* signals a new key received from terminal */
   ES_LOCK,
   ES_UNLOCK,
-
+          ES_NEW_CODE,
+          ES_BEACON_G_DETECTED,
+          ES_BEACON_B_DETECTED,
+          ES_BEACON_L_DETECTED,
+          ES_BEACON_R_DETECTED,
+          ES_NO_BEACON,
+          ES_TJUNCTION,
+          ES_MIDDLE_TAPE_ONLY,
+          ES_MIDDLE_RIGHT_TAPE,
+          ES_MIDDLE_LEFT_TAPE
 //   // -------- Motor Control Events --------
 //   ES_STOP,
 
@@ -322,7 +331,7 @@ typedef enum
 
 /****************************************************************************/
 // This is the list of event checking functions
-#define EVENT_CHECK_LIST Check4Keystroke
+#define EVENT_CHECK_LIST Check4Keystroke, CheckNewCode
 
 /****************************************************************************/
 // These are the definitions for the post functions to be executed when the

@@ -24,7 +24,7 @@ CLEAN_SUBPROJECTS=${CLEAN_SUBPROJECTS_${SUBPROJECTS}}
 
 
 # Project Name
-PROJECTNAME=ME218B_Final_Project
+PROJECTNAME=Leader Framework
 
 # Active Configuration
 DEFAULTCONF=default

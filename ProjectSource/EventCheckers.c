@@ -41,6 +41,7 @@
 #include "EventCheckers.h"
 
 #include "MotorService.h"
+#include "PICLeader.h"
 
 #include "dbprintf.h"     // For DB_printf()
 #include <string.h>   // For memset
@@ -127,6 +128,14 @@ bool Check4Keystroke(void)
   return false;
 }
 
-
+bool CheckNewCode(void) {
+    if (ReceivedCode != LastCode) {  // code changed
+        LastCode = ReceivedCode;
+        ES_Event_t ThisEvent;
+        ThisEvent.EventType = ES_NEW_CODE;
+        PostPICLeaderService(ThisEvent);
+    }
+}
+ 
 
 
