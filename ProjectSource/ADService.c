@@ -90,6 +90,8 @@ bool InitADService(uint8_t Priority)
     DB_printf("ILLEGAL PIN FOR ADC");
   }
   
+  DB_printf("In Ad Service Test");
+  
   // Start AD Timer to keep track of potentiometer polling frequency
   ES_Timer_InitTimer(AD_TIMER, AD_TIMER_PERIOD);
 

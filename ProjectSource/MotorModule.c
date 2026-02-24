@@ -174,7 +174,10 @@ bool InitMotorModuleService(uint8_t Priority)
   ES_Event_t ThisEvent;
 
   MyPriority = Priority;
-
+  
+  DB_printf("Motor Module\n");
+  
+  
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
   if (ES_PostToService(MyPriority, ThisEvent) == true)
