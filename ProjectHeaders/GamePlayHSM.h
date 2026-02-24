@@ -16,5 +16,9 @@ void StartGamePlayHSM ( ES_Event_t CurrentEvent );
 bool PostGamePlayHSM( ES_Event_t ThisEvent );
 bool InitGamePlayHSM ( uint8_t Priority );
 
+// Public Functions for GameTape to know bucket count
+uint8_t CurrentBucketCount();
+void IncreaseBucketCount();
+
 #endif 
 

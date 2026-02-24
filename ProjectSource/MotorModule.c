@@ -39,7 +39,7 @@
 #define TRACK_WIDTH_MM 300 // Measure this, it is the distance between the two wheels.
 
 // Set the timers
-#define DistanceTimer 3
+#define DistanceTimer 7
 
 #define PBCLK_HZ          20000000UL   // peripheral clock
 #define T3_PRESCALER      1UL          // if TCKPS=0 => 1:1
@@ -249,8 +249,8 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
 
                 // Turn off loop
                 active = false;
-                
-                // Post to services that need it
+
+                // Post to services that need it -> post ES_DISTANCE_MET
                 // Post
 
                 break;

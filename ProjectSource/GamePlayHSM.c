@@ -46,6 +46,13 @@ static ES_Event_t DuringGameColllect( ES_Event_t Event);
 static ES_Event_t DuringGameTape( ES_Event_t Event);
 static ES_Event_t DuringGameBeacon( ES_Event_t Event);
 
+uint8_t CurrentBucketCount() {
+    return tapebBucketCompleted;
+}
+
+void IncreaseBucketCount() {
+    tapeBucketCompleted++;
+}
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, though if the top level state machine
 // is just a single state container for orthogonal regions, you could get
