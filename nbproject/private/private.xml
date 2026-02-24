@@ -3,8 +3,26 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/Users/danialgazi/Desktop/Stanford/Year%206%20-%20Post-Tesla%20Quarters/ME%20218%20-%20Mechatronics/ME218%20Repositories/ME218B_Final_Project/ProjectSource/EventCheckers.c</file>
-            <file>file:/Users/danialgazi/Desktop/Stanford/Year%206%20-%20Post-Tesla%20Quarters/ME%20218%20-%20Mechatronics/ME218%20Repositories/ME218B_Final_Project/ProjectHeaders/EventCheckers.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/GameBeaconFSM.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkHeaders/ES_CheckEvents.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/GameInitFSM.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/GameCollectFSM.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/EventCheckers.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GamePlayHSM.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/MotorModule.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/GamePlayHSM.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/MotorModule.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkHeaders/ES_Configure.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkSource/ES_Framework.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/Motor_HAL.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/Motor_HAL.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameBeaconFSM.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameTapeFSM.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/GameTapeFSM.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameInitFSM.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/PICLeader.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/PICLeader.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameCollectFSM.h</file>
         </group>
     </open-files>
 </project-private>
