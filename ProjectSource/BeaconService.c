@@ -25,7 +25,7 @@
 */
 #include "ES_Configure.h"
 #include "ES_Framework.h"
-#include "TemplateFSM.h"
+#include "BeaconService.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 
@@ -86,7 +86,7 @@ bool InitBeaconService(uint8_t Priority)
 
   MyPriority = Priority;
   // put us into the Initial PseudoState
-  CurrentState = InitPState;
+  CurrentState = InitBeaconState;
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
   if (ES_PostToService(MyPriority, ThisEvent) == true)

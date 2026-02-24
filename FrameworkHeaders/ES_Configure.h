@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 5
+#define NUM_SERVICES 6
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -83,11 +83,11 @@
 // These are the definitions for Service 3
 #if NUM_SERVICES > 3
 // the header file with the public function prototypes
-#define SERV_3_HEADER "GamePlayHSM.h"
+#define SERV_3_HEADER "BeaconService.h"
 // the name of the Init function
-#define SERV_3_INIT InitGamePlayHSM
+#define SERV_3_INIT InitBeaconService
 // the name of the run function
-#define SERV_3_RUN RunGamePlayHSM
+#define SERV_3_RUN RunBeaconService
 // How big should this services Queue be?
 #define SERV_3_QUEUE_SIZE 5
 #endif
@@ -109,11 +109,11 @@
 // These are the definitions for Service 5
 #if NUM_SERVICES > 5
 // the header file with the public function prototypes
-#define SERV_5_HEADER "GameCollectFSM.h"
+#define SERV_5_HEADER "GamePlayHSM.h"
 // the name of the Init function
-#define SERV_5_INIT StartGameCollectFSM
+#define SERV_5_INIT InitGamePlayHSM
 // the name of the run function
-#define SERV_5_RUN RunGameCollectFSM
+#define SERV_5_RUN RunGamePlayHSM
 // How big should this services Queue be?
 #define SERV_5_QUEUE_SIZE 3
 #endif
@@ -285,7 +285,7 @@ typedef enum
   ES_BEACON_G_DETECTED, 
   ES_BEACON_B_DETECTED,
   ES_BEACON_L_DETECTED,
-  ES_BEACON_R_RETECTED,
+  ES_BEACON_R_DETECTED,
 
   // -------- Arena Events -------- //      
   ES_IN_ARENA_GREEN,
