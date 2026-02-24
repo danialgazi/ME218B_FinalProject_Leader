@@ -100,7 +100,10 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
   ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
   if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == QUERY_TIMER) {
     SPIOperate_SPI1_Send8Wait(QUERY);
-    DB_printf("COde %d", ReceivedCode);
+    if (SPI1STATbits.SPIRBF) {
+      ReceivedCode = (uint8_t)SPI1BUF;
+      DB_printf("Received Code: %d \n", ReceivedCode);
+    }
     // check received code is diff from last code with event checker
     if (ThisEvent.EventType == ES_NEW_CODE) {
         DB_printf("New Code Received");
@@ -164,13 +167,13 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
  private functions
  ***************************************************************************/
 
-void __ISR(_SPI_1_VECTOR, IPL5SOFT) SetDetection(void) {
-    if (SPI1STATbits.SPIROV == 1) {SPI1STATbits.SPIROV = 0;}  // clear overflow flag
-    if (SPI1STATbits.SPIRBF) {
-      ReceivedCode = (uint8_t)SPI1BUF;
-    }
-    IFS1bits.SPI1RXIF = 0;  // clear flag 
-}
+//void __ISR(_SPI_1_VECTOR, IPL5SOFT) SetDetection(void) {
+//    if (SPI1STATbits.SPIROV == 1) {SPI1STATbits.SPIROV = 0;}  // clear overflow flag
+//    if (SPI1STATbits.SPIRBF) {
+//      ReceivedCode = (uint8_t)SPI1BUF;
+//    }
+//    IFS1bits.SPI1RXIF = 0;  // clear flag 
+//}
 /*------------------------------- Footnotes -------------------------------*/
 /*------------------------------ End of file ------------------------------*/
 
