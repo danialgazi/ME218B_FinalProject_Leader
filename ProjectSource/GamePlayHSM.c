@@ -36,23 +36,21 @@
 */
 #include "ES_Configure.h"
 #include "ES_Framework.h"
-#include "TopHSMTemplate.h"
+#include "GamePlayHSM.h"
 #include "MotorModule.h"
+
+#include "GameInitFSM.h"
+#include "GameCollectFSM.h"
+#include "GameTapeFSM.h"
+#include "GameBeaconFSM.h"
 /*----------------------------- Module Defines ----------------------------*/
 #define ENTRY_STATE GAME_INIT
 /*---------------------------- Module Functions ---------------------------*/
 static ES_Event_t DuringGameInit( ES_Event_t Event);
-static ES_Event_t DuringGameColllect( ES_Event_t Event);
+static ES_Event_t DuringGameCollect( ES_Event_t Event);
 static ES_Event_t DuringGameTape( ES_Event_t Event);
 static ES_Event_t DuringGameBeacon( ES_Event_t Event);
 
-uint8_t CurrentBucketCount() {
-    return tapebBucketCompleted;
-}
-
-void IncreaseBucketCount() {
-    tapeBucketCompleted++;
-}
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, though if the top level state machine
 // is just a single state container for orthogonal regions, you could get
@@ -62,6 +60,17 @@ static MasterState_t CurrentState;
 static uint8_t MyPriority;
 
 static uint8_t tapeBucketCompleted = 0;
+static uint8_t beaconBucketCompleted = 0;
+
+
+/*---------------------------- Helper Functions ---------------------------*/
+uint8_t CurrentBucketCount() {
+    return tapeBucketCompleted;
+}
+
+void IncreaseBucketCount() {
+    tapeBucketCompleted++;
+}
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
  Function
@@ -173,12 +182,12 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
             {
                 switch(CurrentEvent.EventType)
                 {
-                    case EV_COLLECT_DONE:
+                    case ES_COLLECT_DONE:
                         // decide whether the tapephase is done
-						if (tapeBucketsCompleted < 3) {
-							NextState = GAME_TAPE_BUCKET;
+						if (tapeBucketCompleted < 3) {
+							NextState = GAME_TAPE;
 						} else {
-							Next State = GAME_BEACON_BUCKET;
+							NextState = GAME_BEACON;
 						}
 
                         MakeTransition = true;
@@ -198,7 +207,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
             {
                 switch(CurrentEvent.EventType)
                 {
-                    case EV_TAPE_BUCKET_DONE:
+                    case ES_TAPE_BUCKET_DONE:
 						// Add to num of tape buckets done
 						tapeBucketCompleted++;
 
@@ -223,7 +232,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
             {
                 switch(CurrentEvent.EventType)
                 {
-                    case EV_BEACON_BUCKET_DONE:
+                    case ES_BEACON_BUCKET_DONE:
 						// Add to num of beacon buckets done
 						beaconBucketCompleted++;
 
@@ -273,7 +282,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
  Author
      J. Edward Carryer, 02/06/12, 22:15
 ****************************************************************************/
-void StarGamePlayHSM ( ES_Event_t CurrentEvent )
+void StartGamePlayHSM ( ES_Event_t CurrentEvent )
 {
   // if there is more than 1 state to the top level machine you will need 
   // to initialize the state variable
@@ -338,8 +347,8 @@ static ES_Event_t DuringGameInit( ES_Event_t Event)
         RunGameInitFSM(Event);
 
             // then local cleanup
-        TapeFollow_Enable(false);
-        Motor_Stop();
+        //TapeFollow_Enable(false);
+        MotorStop();
       
     }else
     // do the 'during' function for this state
@@ -388,7 +397,7 @@ static ES_Event_t DuringGameCollect( ES_Event_t Event)
 
             // then local cleanup
         //TapeFollow_Enable(false);
-        Motor_Stop();
+        MotorStop();
       
     }else
     // do the 'during' function for this state
@@ -437,7 +446,7 @@ static ES_Event_t DuringGameTape( ES_Event_t Event)
 
             // then local cleanup
         //TapeFollow_Enable(false);
-        Motor_Stop();
+        MotorStop();
       
     }else
     // do the 'during' function for this state
@@ -486,7 +495,7 @@ static ES_Event_t DuringGameBeacon( ES_Event_t Event)
 
             // then local cleanup
         //TapeFollow_Enable(false);
-        Motor_Stop();
+        MotorStop();
       
     }else
     // do the 'during' function for this state

@@ -30,6 +30,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
+#include <sys/attribs.h>
 #include <xc.h>
 
 /*----------------------------- Module Defines ----------------------------*/
@@ -139,12 +140,12 @@ static uint8_t TimerFreq = 10;    // Fast for stopping precision
 //static uint32_t GearRatio = 5.9;    // Gear Ratio on our motor
 
 // varaibles for converting ticks into time
-static uint32_t Local_RightTicks = 0;
-static uint32_t Local_LeftTicks = 0;
-static uint32_t avg_Ticks = 0;
+static int32_t Local_RightTicks = 0;
+static int32_t Local_LeftTicks = 0;
+static int32_t avg_Ticks = 0;
 
 
-static uint32_t targetTicks = 0;       // Target amount of ticks based on x distance in mm
+static int32_t targetTicks = 0;       // Target amount of ticks based on x distance in mm
 bool active = false;        // bool for allowing run service to go
 
 
@@ -241,7 +242,7 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
             Local_LeftTicks = Encoder_LeftTicks();    
 
 
-            avg_Ticks = (LeftTicks + RightTicks)/2;
+            avg_Ticks = (Local_LeftTicks + Local_RightTicks)/2;
 
             if (avg_Ticks >= targetTicks) {
                 // Stop motors

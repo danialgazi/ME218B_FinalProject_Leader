@@ -110,7 +110,7 @@ void EncoderInit(void);
 Example
   
 ****************************************************************************/
-int32_t Encoder_LeftTicks(void)
+int32_t Encoder_LeftTicks(void);
 
 
 /****************************************************************************
@@ -129,7 +129,7 @@ int32_t Encoder_LeftTicks(void)
 Example
   
 ****************************************************************************/
-int32_t Encoder_RightTicks(void)
+int32_t Encoder_RightTicks(void);
 
 
 /****************************************************************************
@@ -148,7 +148,7 @@ int32_t Encoder_RightTicks(void)
 Example
   
 ****************************************************************************/
-void Encoder_Reset(void)
+void Encoder_Reset(void);
 
 
 /****************************************************************************
@@ -167,7 +167,7 @@ void Encoder_Reset(void)
 Example
   
 ****************************************************************************/
-void Encoder_ResetLeft(void)
+void Encoder_ResetLeft(void);
 
 
 /****************************************************************************
@@ -186,7 +186,7 @@ void Encoder_ResetLeft(void)
 Example
   
 ****************************************************************************/
-void Encoder_ResetRight(void)
+void Encoder_ResetRight(void);
 
 
 #endif //Motor_HAL defined

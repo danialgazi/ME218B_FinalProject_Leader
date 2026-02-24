@@ -10,14 +10,14 @@
 
 // typedefs for the states
 // State definitions for use with the query function
-typedef enum { ROTATING_CCW, ROTATING_CW, MOVE_FWD, ROTATING_CW_90 } TemplateState_t ;
+typedef enum { GC_MOVE_BACKWARDS, GC_COLLECTING_COAL } GameCollectState_t ;
 
 
 // Public Function Prototypes
 
 ES_Event_t RunGameCollectFSM( ES_Event_t CurrentEvent );
 void StartGameCollectFSM ( ES_Event_t CurrentEvent );
-TemplateState_t QueryGameCollectFSM ( void );
+GameCollectState_t QueryGameCollectFSM ( void );
 
 #endif 
 

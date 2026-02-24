@@ -21,6 +21,7 @@
 */
 #include "Motor_HAL.h"
 #include "dbprintf.h"
+#include <sys/attribs.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -219,8 +220,8 @@ void motorInit(void) {
 ****************************************************************************/
 void EncoderInit(void)
 {
-  ANSELBbits.ANSB8 = 0;
-  ANSELBbits.ANSB9 = 0;
+  //ANSELBbits.ANSB8 = 0;
+  //ANSELBbits.ANSB9 = 0;
   TRISBbits.TRISB8 = 1;
   TRISBbits.TRISB9 = 1;
 
@@ -228,7 +229,7 @@ void EncoderInit(void)
 
     // 1) Map pins to INT lines (PPS)
     INT1Rbits.INT1R = 0b0100; // Mapping INT 1 to RPB9
-    INT3Rbits.INT3R = 0b0100 // Mapping INT 3 to RPb8
+    INT3Rbits.INT3R = 0b0100; // Mapping INT 3 to RPb8
 
     // 2) Configure INT0/INT1 edge polarity (rising edge typical)
     // INT1:

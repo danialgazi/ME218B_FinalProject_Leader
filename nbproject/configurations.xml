@@ -50,6 +50,12 @@
       <itemPath>ProjectHeaders/Motor_HAL.h</itemPath>
       <itemPath>ProjectHeaders/TestHarnessService.h</itemPath>
       <itemPath>ProjectHeaders/PICLeader.h</itemPath>
+      <itemPath>ProjectHeaders/GameBeaconFSM.h</itemPath>
+      <itemPath>ProjectHeaders/GameCollectFSM.h</itemPath>
+      <itemPath>ProjectHeaders/GameInitFSM.h</itemPath>
+      <itemPath>ProjectHeaders/GamePlayHSM.h</itemPath>
+      <itemPath>ProjectHeaders/GameTapeFSM.h</itemPath>
+      <itemPath>ProjectHeaders/MotorModule.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -73,6 +79,12 @@
       <itemPath>ProjectSource/Motor_HAL.c</itemPath>
       <itemPath>ProjectSource/TestHarnessService.c</itemPath>
       <itemPath>ProjectSource/PICLeader.c</itemPath>
+      <itemPath>ProjectSource/GameBeaconFSM.c</itemPath>
+      <itemPath>ProjectSource/GameCollectFSM.c</itemPath>
+      <itemPath>ProjectSource/GameInitFSM.c</itemPath>
+      <itemPath>ProjectSource/GamePlayHSM.c</itemPath>
+      <itemPath>ProjectSource/GameTapeFSM.c</itemPath>
+      <itemPath>ProjectSource/MotorModule.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>

@@ -10,14 +10,14 @@
 
 // typedefs for the states
 // State definitions for use with the query function
-typedef enum { ROTATING_CCW, ROTATING_CW, MOVE_FWD, ROTATING_CW_90 } TemplateState_t ;
+typedef enum { GI_ROTATING_CCW, GI_ROTATING_CW, GI_MOVE_FWD, GI_ROTATING_CW_90 } GameInitState_t ;
 
 
 // Public Function Prototypes
 
 ES_Event_t RunGameInitFSM( ES_Event_t CurrentEvent );
 void StartGameInitFSM ( ES_Event_t CurrentEvent );
-TemplateState_t QueryGameInitFSM ( void );
+GameInitState_t QueryGameInitFSM ( void );
 
 #endif 
 

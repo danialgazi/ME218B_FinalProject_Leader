@@ -64,7 +64,7 @@
 // define constants for the states for this machine
 // and any other local defines
 
-#define ENTRY_STATE MOVE_FWD
+#define ENTRY_STATE GB_MOVE_FWD
 // Initalize timers
 #define DISPENSING_TIMER 6
 #define DISPENSING_TIME 5000     // 5 seconds
@@ -78,7 +78,7 @@
 
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well
-static TemplateState_t CurrentState;
+static GameBeaconState_t CurrentState;
 
 //static uint8_t buckets = 0; // CUrrent Tape bucket we are on
 //static uint8_t LJunctionsSeen = 0 // number of L junction (i.e junctions where once you turn you have a direct line of sight of the bucket)
@@ -107,27 +107,27 @@ bool FirstT = true;       // BOol for which T junction we are on when moving bac
 ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 {
    bool MakeTransition = false;/* are we making a state transition? */
-   TemplateState_t NextState = CurrentState;
+   GameBeaconState_t NextState = CurrentState;
    ES_Event_t EntryEventKind = { ES_ENTRY, 0 };// default to normal entry to new state
    ES_Event_t ReturnEvent = CurrentEvent; // assume we are not consuming event
 
    switch ( CurrentState )
    {
-       case MOVE_FWD :       
+       case GB_MOVE_FWD :       
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY:
                 // Move Forward Contioulsy
-                MotorMoveForward(0, 75)  // (angle, speed)
+                MotorMoveForward(0, 75);  // (angle, speed)
                 //buckets = CurrentBucketCount() + 1;   // Current Bucket Count returns # of tape buckets completed
                 break;
               
               // At first junction right out of dispenser
               case ES_MIDDLE_RIGHT_TAPE :
                 MotorStop();
-                NextState = ROTATING_CW_90;
+                NextState = GB_ROTATING_CW_90;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
@@ -136,12 +136,12 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               case ES_DISTANCE_MET :
                 MotorStop();
                 
-                if (AtBucket = false) {
-                  NextState = ROTATING_CCW_90;
+                if (atBucket == false) {
+                  NextState = GB_ROTATING_CCW_90;
                   // Next time yu willl be at bucket so set it
-                  AtBucket = true;
+                  atBucket = true;
                 } else {
-                  NextState = Dispensing;
+                  NextState = GB_DISPENSING;
                 }
 
                 MakeTransition = true;
@@ -150,18 +150,19 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 
             case ES_EXIT:
               // Turn Off Tape Follow Service
+              break;
             }
          }
        break;
 
-      case ROTATING_CW_90 :       
+      case GB_ROTATING_CW_90 :       
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
               // Rotate Clockwise contiously
-              MotorRotateCW(90, 50) // (angle, speed)
+              MotorRotateCW(90, 50); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
@@ -170,19 +171,19 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               if (returning == false && first)  // Going for cloest beacon
               {
                 // Move Forward Cuntil you reach half way, calculate but about 460 mm
-                MotorMoveForward(460, 75)  // (distane, speed)
+                MotorMoveForward(460, 75);  // (distane, speed)
                 first = false;
               } else if (returning == false && first == false) {   // Going for second beacon
-                MotorMoveForward(1400, 75)  // (distane, speed)
+                MotorMoveForward(1400, 75);  // (distane, speed)
                 // Reset first
                 first = true;
               }
 
               if (returning == false) 
               {
-                NextState = MoveForward;
+                NextState = GB_MOVE_FWD;
               } else {
-                NextState = MoveBackward;
+                NextState = GB_MOVE_BACKWARDS;
               }
 
               MakeTransition = true;
@@ -193,14 +194,14 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
         }
         break;
 
-      case ROTATING_CCW_90 :       
+      case GB_ROTATING_CCW_90 :       
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
               // Rotate Clockwise contiously
-              MotorRotateCCW(90, 50) // (angle, speed)
+              MotorRotateCCW(90, 50); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
@@ -209,8 +210,8 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               if (returning == false) 
               {
                 // At lien pareall with bucket, need to travel dsitance of tape to bucket
-                MotorMoveForward(371, 75)  // (distane, speed)
-                NextState = MoveForward;
+                MotorMoveForward(371, 75);  // (distane, speed)
+                NextState = GB_MOVE_FWD;
               } else {
                 // if On return path, this is last step before being in position for Collect Coal
                 //PostExitCondtion
@@ -228,7 +229,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
         break;
 
 
-      case DISPENSING :
+      case GB_DISPENSING :
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
@@ -245,10 +246,10 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               break;
 
 
-            case ES_TimeOut:
-              if (.EventParam == DISPENSING_TIMER) {
-                Motor_Stop();
-                NextState = MOVE_BACKWARDS;
+            case ES_TIMEOUT:
+              if (CurrentEvent.EventParam == DISPENSING_TIMER) {
+                MotorStop();
+                NextState = GB_MOVE_BACKWARDS;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
@@ -257,14 +258,14 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
         }
         break;
 
-      case MOVE_BACKWARDS :       
+      case GB_MOVE_BACKWARDS :       
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorMoveBackward(0,75) // (distance speed)
+                MotorMoveBackward(0,75); // (distance speed)
                 break;
               
               case ES_TJUNCTION:
@@ -272,10 +273,10 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 
                 // Check which junction
                 if (FirstT) {   // Junction straight back from bucket
-                  NextState = ROTATING_CW_90;
+                  NextState = GB_ROTATING_CW_90;
                   FirstT = false;
                 } else {    // Junction right in front of dispenser
-                  NextState = ROTATING_CCW_90;
+                  NextState = GB_ROTATING_CCW_90;
                   //Reset
                   FirstT = true;
                 }
@@ -354,8 +355,8 @@ void StartGameBeaconFSM( ES_Event_t CurrentEvent )
 
  Author
      Daniel Rullan, 2/23/26, 10:38AM
-****************************************************************************/
-TemplateState_t QueryGameBeaconFSM ( void )
+ ****************************************************************************/
+GameBeaconState_t QueryGameBeaconFSM ( void )
 {
    return(CurrentState);
 }

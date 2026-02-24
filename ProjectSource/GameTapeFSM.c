@@ -52,7 +52,7 @@
 // Basic includes for a program using the Events and Services Framework
 #include "ES_Configure.h"
 #include "ES_Framework.h"
-
+#include <stdbool.h>
 /* include header files for this state machine as well as any machines at the
    next lower level in the hierarchy that are sub-machines to this machine
 */
@@ -64,7 +64,7 @@
 // define constants for the states for this machine
 // and any other local defines
 
-#define ENTRY_STATE MOVE_FWD
+#define ENTRY_STATE GT_MOVE_FWD
 // Initalize timers
 #define DISPENSING_TIMER 6
 #define DISPENSING_TIME 5000     // 5 seconds
@@ -78,12 +78,12 @@
 
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well
-static TemplateState_t CurrentState;
+static GameTapeState_t CurrentState;
 
-static uint8_t buckets = CurrentBucketCount() + 1;   // Current Bucket Count returns # of tape buckets completed // CUrrent Tape bucket we are on
-static uint8_t LJunctionsSeen = 0 // number of L junction (i.e junctions where once you turn you have a direct line of sight of the bucket)
-bool returning = false;    // Bool for whether we are going to or returning from the bucket
-bool FirstT = true;       // BOol for which T junction we are on when moving backwards
+static uint8_t buckets = 0;   // Current Bucket Count returns # of tape buckets completed // CUrrent Tape bucket we are on
+static uint8_t LJunctionsSeen = 0; // number of L junction (i.e junctions where once you turn you have a direct line of sight of the bucket)
+static bool returning = false;    // Bool for whether we are going to or returning from the bucket
+static bool FirstT = true;       // BOol for which T junction we are on when moving backwards
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
  Function
@@ -105,20 +105,20 @@ bool FirstT = true;       // BOol for which T junction we are on when moving bac
 ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 {
    bool MakeTransition = false;/* are we making a state transition? */
-   TemplateState_t NextState = CurrentState;
+   GameTapeState_t NextState = CurrentState;
    ES_Event_t EntryEventKind = { ES_ENTRY, 0 };// default to normal entry to new state
    ES_Event_t ReturnEvent = CurrentEvent; // assume we are not consuming event
 
    switch ( CurrentState )
    {
-       case MOVE_FWD :       
+       case GT_MOVE_FWD :       
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY:
                 // Move Forward Contioulsy
-                MotorMoveForward(0, 75)  // (angle, speed)
+                MotorMoveForward(0, 75);  // (angle, speed)
                 break;
               
               // At first junction right out of dispenser
@@ -126,7 +126,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 // If not on first bucket
                 if (buckets != 1) {
                   MotorStop();
-                  NextState = ROTATING_CW_90;
+                  NextState = GT_ROTATING_CW_90;
                   MakeTransition = true;
                   ReturnEvent.EventType = ES_NO_EVENT;
                 }
@@ -138,8 +138,8 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                   // Bucket 3 since its first L junction
                   MotorStop();
                   // Increment variable to let system deal with it next time.
-                  LJunctionSeen += 1;
-                  NextState = ROTATING_CCW_90;
+                  LJunctionsSeen += 1;
+                  NextState = GT_ROTATING_CCW_90;
                   MakeTransition = true;
                   ReturnEvent.EventType = ES_NO_EVENT;
                   }
@@ -149,8 +149,8 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                   // Bucket 3 since its first L junction
                   MotorStop();
                   // Increment variable to let system deal with it next time.
-                  LJunctionSeen = 0;
-                  NextState = ROTATING_CCW_90;										;
+                  LJunctionsSeen = 0;
+                  NextState = GT_ROTATING_CCW_90;										;
                   MakeTransition = true;
                   ReturnEvent.EventType = ES_NO_EVENT;
                 }
@@ -160,25 +160,26 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               case ES_TJUNCTION:
                 MotorStop();
 
-                NextState = DISPENSING;
+                NextState = GT_DISPENSING;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
 
-            case ES_EXIT:
-              // Turn Off Tape Follow Service
+              case ES_EXIT:
+                // Turn Off Tape Follow Service
+                break;
             }
          }
        break;
 
-      case ROTATING_CW_90 :       
+      case GT_ROTATING_CW_90 :       
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
               // Rotate Clockwise contiously
-              MotorRotateCW(90, 50) // (angle, speed)
+              MotorRotateCW(90, 50); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
@@ -186,9 +187,9 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
               if (returning == false) 
               {
-                NextState = MoveForward;
+                NextState = GT_MOVE_FWD;
               } else {
-                NextState = MoveBackward;
+                NextState = GT_MOVE_BACKWARDS;
               }
               MakeTransition = true;
               ReturnEvent.EventType = ES_NO_EVENT;
@@ -198,14 +199,14 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
         }
         break;
 
-      case ROTATING_CCW_90 :       
+      case GT_ROTATING_CCW_90 :       
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
               // Rotate Clockwise contiously
-              MotorRotateCCW(90, 50) // (angle, speed)
+              MotorRotateCCW(90, 50); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
@@ -213,7 +214,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
               if (returning == false) 
               {
-                NextState = MoveForward;
+                NextState = GT_MOVE_FWD;
               } else {
                 // if On return path, this is last step before being in position for COllect Coal
                 // Increement Buckets compelted
@@ -231,7 +232,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
         break;
 
 
-      case DISPENSING :
+      case GT_DISPENSING :
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
@@ -248,10 +249,10 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               break;
 
 
-            case ES_TimeOut:
-              if (.EventParam == DISPENSING_TIMER) {
-                Motor_Stop();
-                NextState = MOVE_BACKWARDS;
+            case ES_TIMEOUT:
+              if (CurrentEvent.EventParam == DISPENSING_TIMER) {
+                MotorStop();
+                NextState = GT_MOVE_BACKWARDS;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
@@ -260,14 +261,14 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
         }
         break;
 
-      case MOVE_BACKWARDS :       
+      case GT_MOVE_BACKWARDS :       
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorMoveBackward(0, 75) // (distance, speed)
+                MotorMoveBackward(0, 75); // (distance, speed)
                 break;
               
               case ES_TJUNCTION:
@@ -275,10 +276,10 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
                 // Check which junction
                 if (FirstT) {   // Junction straight back from bucket
-                  NextState = ROTATING_CW_90;
+                  NextState = GT_ROTATING_CW_90;
                   FirstT = false;
                 } else {    // Junction right in front of dispenser
-                  NextState = ROTATING_CCW_90;
+                  NextState = GT_ROTATING_CCW_90;
                   //Reset
                   FirstT = true;
                 }
@@ -347,6 +348,7 @@ void StartGameTapeFSM( ES_Event_t CurrentEvent )
    if ( ES_ENTRY_HISTORY != CurrentEvent.EventType )
    {
         CurrentState = ENTRY_STATE;
+        buckets = CurrentBucketCount() + 1;
    }
    // call the entry function (if any) for the ENTRY_STATE
    RunGameTapeFSM(CurrentEvent);
@@ -368,8 +370,8 @@ void StartGameTapeFSM( ES_Event_t CurrentEvent )
 
  Author
      Daniel Rullan, 2/23/26, 10:38AM
-****************************************************************************/
-TemplateState_t QueryGameTapeFSM ( void )
+ ****************************************************************************/
+GameTapeState_t QueryGameTapeFSM ( void )
 {
    return(CurrentState);
 }

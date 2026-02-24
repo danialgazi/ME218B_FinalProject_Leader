@@ -57,14 +57,14 @@
    next lower level in the hierarchy that are sub-machines to this machine
 */
 #include "GamePlayHSM.h"
-#include "GameCollctFSM.h"
+#include "GameCollectFSM.h"
 #include "MotorModule.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 // define constants for the states for this machine
 // and any other local defines
 
-#define ENTRY_STATE MOVE_BACKWARDS
+#define ENTRY_STATE GC_MOVE_BACKWARDS
 // Initalize timers
 #define COLLECTOR_TIMER 5
 #define COLLECTING_TIME 10000     // 10 seconds
@@ -78,7 +78,7 @@
 
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well
-static TemplateState_t CurrentState;
+static GameCollectState_t CurrentState;
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -101,20 +101,20 @@ static TemplateState_t CurrentState;
 ES_Event_t RunGameCollctFSM ( ES_Event_t CurrentEvent )
 {
    bool MakeTransition = false;/* are we making a state transition? */
-   TemplateState_t NextState = CurrentState;
+   GameCollectState_t NextState = CurrentState;
    ES_Event_t EntryEventKind = { ES_ENTRY, 0 };// default to normal entry to new state
    ES_Event_t ReturnEvent = CurrentEvent; // assume we are not consuming event
 
    switch ( CurrentState )
    {
-       case MOVE_BACKWARDS :       
+       case GC_MOVE_BACKWARDS :       
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorRotateCCW(50, 50) // (angle, speed)
+                MotorRotateCCW(50, 50); // (angle, speed)
                 break;
               
                 // Once we reach dsired distance -> Posted by motor module
@@ -122,7 +122,7 @@ ES_Event_t RunGameCollctFSM ( ES_Event_t CurrentEvent )
                 //Stop Motor
                 MotorStop();
 
-                NextState = COLLECTING_COAL
+                NextState = GC_COLLECTING_COAL;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
@@ -130,7 +130,7 @@ ES_Event_t RunGameCollctFSM ( ES_Event_t CurrentEvent )
          }
        break;
 
-      case COLLECTING_COAL :       
+      case GC_COLLECTING_COAL :       
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
@@ -143,7 +143,7 @@ ES_Event_t RunGameCollctFSM ( ES_Event_t CurrentEvent )
               break;
 
             case ES_TIMEOUT:
-              if (.EventParam == COLLECTOR_TIMER)
+              if (CurrentEvent.EventParam == COLLECTOR_TIMER)
                 {
                 // Stop Flywheel Servo Motor
 
@@ -224,8 +224,8 @@ void StartGameCollctFSM ( ES_Event_t CurrentEvent )
 
  Author
      Daniel Rullan, 2/23/26, 10:38AM
-****************************************************************************/
-TemplateState_t QueryGameCollctFSM ( void )
+ ****************************************************************************/
+GameCollectState_t QueryGameCollctFSM ( void )
 {
    return(CurrentState);
 }

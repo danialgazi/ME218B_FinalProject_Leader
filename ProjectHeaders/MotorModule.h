@@ -14,20 +14,21 @@
  When           Who     What/Why
  -------------- ---     --------
  02/16/26 11:53 DA       Creation of HAL
-****************************************************************************/
+ ****************************************************************************/
 
-#ifndef MotorModule
-#define MotorModule
+#ifndef MOTOR_MODULE_H
+#define MOTOR_MODULE_H
 
 #include <stdbool.h> 
 #include <stdint.h>
-#include "ES_Configure.h" /* gets us event definitions */
-#include "ES_Types.h"     /* gets bool type for returns */
+//#include "ES_Configure.h" /* gets us event definitions */
+//#include "ES_Types.h"     /* gets bool type for returns */
+#include "ES_Framework.h"
 
 bool InitMotorModuleService(uint8_t Priority);
 bool PostMotorModuleService(ES_Event_t ThisEvent);
 ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent);
-TemplateState_t QueryMotorModuleService(void);
+//TemplateState_t QueryMotorModuleService(void);
 
 // ******************** PUBLIC FUNCTIONS ***********************
 
@@ -65,7 +66,7 @@ void MotorStop();
 Example
   
 ****************************************************************************/
-void MotorMoveForward(uint32_t distance, int8_t speed) 
+void MotorMoveForward(uint32_t distance, int8_t speed);
 
 
 /****************************************************************************
@@ -84,7 +85,7 @@ void MotorMoveForward(uint32_t distance, int8_t speed)
 Example
   
 ****************************************************************************/
-void MotorMoveBackward(uint32_t distance, int8_t speed) 
+void MotorMoveBackward(uint32_t distance, int8_t speed); 
 
 
 /****************************************************************************
@@ -103,7 +104,7 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
 Example
   
 ****************************************************************************/
-void MotorRotateCW(uint32_t angle, int8_t speed) 
+void MotorRotateCW(uint32_t angle, int8_t speed); 
 
 
 /****************************************************************************
@@ -122,5 +123,7 @@ void MotorRotateCW(uint32_t angle, int8_t speed)
 Example
   
 ****************************************************************************/
- void MotorRotateCCW(uint32_t angle, int8_t speed) 
+ void MotorRotateCCW(uint32_t angle, int8_t speed); 
+
+#endif
 

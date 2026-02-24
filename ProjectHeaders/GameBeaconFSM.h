@@ -10,14 +10,14 @@
 
 // typedefs for the states
 // State definitions for use with the query function
-typedef enum { MOVE_FWD, ROTATING_CW_90, ROTATING_CCW_90, DISPENSING, MOVE_BACKWARDS} TemplateState_t ;
+typedef enum { GB_MOVE_FWD, GB_ROTATING_CW_90, GB_ROTATING_CCW_90, GB_DISPENSING, GB_MOVE_BACKWARDS} GameBeaconState_t ;
 
 
 // Public Function Prototypes
 
 ES_Event_t RunGameBeaconFSM( ES_Event_t CurrentEvent );
 void StartGameBeaconFSM ( ES_Event_t CurrentEvent );
-TemplateState_t QueryGameBeaconFSM ( void );
+GameBeaconState_t QueryGameBeaconFSM ( void );
 
 #endif 
 

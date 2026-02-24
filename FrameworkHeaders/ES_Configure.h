@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 9
+#define NUM_SERVICES 5
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -93,14 +93,14 @@
 #endif
 
 /****************************************************************************/
-// These are the definitions for Service 4
+// These are the definitions for Service 8
 #if NUM_SERVICES > 4
 // the header file with the public function prototypes
-#define SERV_4_HEADER "GameInitFSM.h"
+#define SERV_4_HEADER "MotorModule.h"
 // the name of the Init function
-#define SERV_4_INIT InitGameInitFSM
+#define SERV_4_INIT InitMotorModuleService
 // the name of the run function
-#define SERV_4_RUN RunGameInitFSM
+#define SERV_4_RUN RunMotorModuleService
 // How big should this services Queue be?
 #define SERV_4_QUEUE_SIZE 3
 #endif
@@ -111,7 +111,7 @@
 // the header file with the public function prototypes
 #define SERV_5_HEADER "GameCollectFSM.h"
 // the name of the Init function
-#define SERV_5_INIT InitGameCollectFSM
+#define SERV_5_INIT StartGameCollectFSM
 // the name of the run function
 #define SERV_5_RUN RunGameCollectFSM
 // How big should this services Queue be?
@@ -124,7 +124,7 @@
 // the header file with the public function prototypes
 #define SERV_6_HEADER "GameTapeFSM.h"
 // the name of the Init function
-#define SERV_6_INIT InitGameTapeFSM
+#define SERV_6_INIT StartGameTapeFSM
 // the name of the run function
 #define SERV_6_RUN RunGameTapeFSM
 // How big should this services Queue be?
@@ -137,7 +137,7 @@
 // the header file with the public function prototypes
 #define SERV_7_HEADER "GameBeaconFSM.h"
 // the name of the Init function
-#define SERV_7_INIT InitGameBeaconFSM
+#define SERV_7_INIT StartGameBeaconFSM
 // the name of the run function
 #define SERV_7_RUN RunGameBeaconFSM
 // How big should this services Queue be?
@@ -263,31 +263,29 @@ typedef enum
   ES_LOCK,
   ES_UNLOCK,
 
-//   // -------- Motor Control Events --------
-//   ES_STOP,
+  // -------- HSM and FSM Events -------- //
+  ES_ENTRY,
+  ES_EXIT,
+  ES_ENTRY_HISTORY, 
 
-//   ES_RotateCW_90,
-//   ES_RotateCW_45,
+  // -------- HSM and FSM Exit / Entry Events -------- //
+  ES_INIT_DONE,
+  ES_COLLECT_DONE,
+  ES_TAPE_BUCKET_DONE,
+  ES_BEACON_BUCKET_DONE,
 
-//   ES_RotateCCW_90,
-//   ES_RotateCCW_45,
-
-//   ES_DriveForward_half,
-//   ES_DriveForward_full,
-
-//   ES_DriveBackward_half,
-//   ES_DriveBackward_full,
-
-//   // -------- Sensor-driven Behaviors --------
-
-//   ES_Align,     // align with IR beacon
-//   ES_Tape,       // drive forward until tape detected
-
-//   // -------- Command Generator Events ---------
-//   ES_NEW_COMMAND,
-//   ES_NEW_MOTOR_COMMAND
-
-
+  // -------- Internal FSM Events -------- //        
+   ES_TJUNCTION,
+   ES_MIDDLE_TAPE_ONLY,
+   ES_MIDDLE_RIGHT_TAPE,
+   ES_MIDDLE_LEFT_TAPE,
+          
+  // -------- Arena Events -------- //      
+  ES_IN_ARENA_GREEN,
+  ES_IN_ARENA_BLUE,
+          
+   // -------- Motor Module Events -------- //           
+   ES_DISTANCE_MET       
 }ES_EventType_t;
 
 /****************************************************************************/
