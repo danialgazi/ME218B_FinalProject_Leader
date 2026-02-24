@@ -45,7 +45,6 @@ volatile uint16_t ReceivedCode = 0;
 volatile uint16_t LastCode = 0;
 
 
-
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
 ****************************************************************************/
@@ -101,8 +100,11 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
   ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
   if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == QUERY_TIMER) {
     SPIOperate_SPI1_Send8Wait(QUERY);
+    DB_printf("COde %d", ReceivedCode);
     // check received code is diff from last code with event checker
     if (ThisEvent.EventType == ES_NEW_CODE) {
+        DB_printf("New Code Received");
+        
         uint8_t curCode = LastCode;
         if (curCode & G_BEACON_BITMASK) {
             ES_Event_t NewEvent;
@@ -110,6 +112,8 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
             PostBeaconService(NewEvent);
         }
         else if (curCode & B_BEACON_BITMASK) {
+            DB_printf("Beacon B detected in PIc Leader");
+            
             ES_Event_t NewEvent;
             NewEvent.EventType = ES_BEACON_B_DETECTED;
             PostBeaconService(NewEvent);

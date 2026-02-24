@@ -26,6 +26,8 @@
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "BeaconService.h"
+#include "dbprintf.h"
+#include "MotorModule.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 
@@ -87,6 +89,9 @@ bool InitBeaconService(uint8_t Priority)
   MyPriority = Priority;
   // put us into the Initial PseudoState
   CurrentState = InitBeaconState;
+  
+  DB_printf("Check Check Check\n");
+  
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
   if (ES_PostToService(MyPriority, ThisEvent) == true)
@@ -149,6 +154,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
     {
       if (ThisEvent.EventType == ES_INIT)    // only respond to ES_Init
       {
+
         CurrentState = WaitForFirstBeacon;
       }
     }
@@ -161,26 +167,30 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
       {
         // BEacon G detected first
         case ES_BEACON_G_DETECTED:  
+          DB_printf("Beacon G detected First");
           FirstBeacon = 1;
-          CurrentState = WaitForSecondBeacon;
+          //CurrentState = WaitForSecondBeacon;
           break;
 
         // BEacon G detected first
         case ES_BEACON_B_DETECTED:  
+          DB_printf("Beacon B detected First");
           FirstBeacon = 2;
-          CurrentState = WaitForSecondBeacon;
+          //CurrentState = WaitForSecondBeacon;
           break;
 
         // Beacon 
-        case ES_BEACON_L_DETECTED:  
+        case ES_BEACON_L_DETECTED:
+          DB_printf("Beacon L detected First");
           FirstBeacon = 3;
-          CurrentState = WaitForSecondBeacon;
+          //CurrentState = WaitForSecondBeacon;
           break;
 
         // Beacon 
-        case ES_BEACON_R_DETECTED:  
+        case ES_BEACON_R_DETECTED: 
+          DB_printf("Beacon R detected First");
           FirstBeacon = 4;
-          CurrentState = WaitForSecondBeacon;
+          //CurrentState = WaitForSecondBeacon;
           break;
 
         break;
