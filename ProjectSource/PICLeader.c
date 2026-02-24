@@ -40,8 +40,11 @@ Test harness for PIC Leader communication
 
 /*---------------------------- Module Variables ---------------------------*/
 static uint8_t MyPriority;
-uint8_t ReceivedCode;
-uint8_t LastCode;
+#include <stdint.h>
+volatile uint16_t ReceivedCode = 0;
+volatile uint16_t LastCode = 0;
+
+
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************

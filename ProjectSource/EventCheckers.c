@@ -129,6 +129,9 @@ bool Check4Keystroke(void)
 }
 
 bool CheckNewCode(void) {
+    extern volatile uint16_t ReceivedCode;
+    extern volatile uint16_t LastCode;
+    
     if (ReceivedCode != LastCode) {  // code changed
         LastCode = ReceivedCode;
         ES_Event_t ThisEvent;
