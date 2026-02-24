@@ -53,7 +53,7 @@ bool InitPICLeaderService(uint8_t Priority)
   ES_Event_t ThisEvent;
   __builtin_disable_interrupts();
   MyPriority = Priority;
-  IEC1bits.SPI1RXIE = 0; // disable interrupts in SPI
+  //IEC1bits.SPI1RXIE = 0; // disable interrupts in SPI
   IPC7bits.SPI1IP = 5; // high priority
   SPISetup_DisableSPI(SPI_SPI1);
   SPISetup_BasicConfig(SPI_SPI1);
