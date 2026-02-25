@@ -57,6 +57,15 @@ static uint32_t mmToTicks(uint32_t distance_mm);
 static uint32_t rotationDegToTicks(uint32_t angle_deg);
 
 
+/*------------------------------ Necesaary stuff for getting Speed ------------------------*/
+int8_t GetCommandedSpeed_Left();
+int8_t GetCommandedSpeed_Right();
+
+
+// Variable for tape service to understand speed
+int8_t CommandedSpeed_Left;
+int8_t CommandedSpeed_Right;
+
 /*----------------------------- Public Module Functions  ----------------------------*/
 
 void MotorStop() 
@@ -66,6 +75,22 @@ void MotorStop()
         // Set Speeds to 0
         motorSetSpeed(MOTOR_LEFT, 0);
         motorSetSpeed(MOTOR_RIGHT, 0);
+
+        // Set commanded speed to be equal
+        CommandedSpeed_Left = CommandedSpeed_Right = 0;
+    }
+
+    // Note if traveling backwards, person needs to write a negative value into it 
+void MotorEditSpeed(int8_t speed_left, int8_t speed_right)
+    {
+        DB_printf("Changing MotorSpeed\r\n");
+        // Set spees
+        motorSetSpeed(MOTOR_LEFT, speed_left);
+        motorSetSpeed(MOTOR_RIGHT, speed_right);
+
+        // Set commanded speed to thier correspond speed
+        CommandedSpeed_Left = speed_left;
+        CommandedSpeed_Right = speed_right;
     }
 
     // Distance should be in mm
@@ -81,6 +106,9 @@ void MotorMoveForward(uint32_t distance, int8_t speed)
         // Set Speeds to both go forwards
         motorSetSpeed(MOTOR_LEFT, speed);
         motorSetSpeed(MOTOR_RIGHT, speed);
+
+        // Set commanded speed to be equal
+        CommandedSpeed_Left = CommandedSpeed_Right = speed;
     }
 
 
@@ -96,6 +124,9 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
         // Set Speeds to both go backwards
         motorSetSpeed(MOTOR_LEFT, -speed);
         motorSetSpeed(MOTOR_RIGHT, -speed);
+
+        // Set commanded speed to be equal
+        CommandedSpeed_Left = CommandedSpeed_Right = speed;
     }
 
  void MotorRotateCW(uint32_t angle, int8_t speed) 
@@ -110,6 +141,9 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
         // Set Speeds to have left foreward and right backwards
         motorSetSpeed(MOTOR_LEFT, speed);
         motorSetSpeed(MOTOR_RIGHT, -speed);
+
+        // Set commanded speed to be equal
+        CommandedSpeed_Left = CommandedSpeed_Right = speed;
     }   
 
  void MotorRotateCCW(uint32_t angle, int8_t speed) 
@@ -125,6 +159,9 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
         // Set Speeds to have right foreward and left backwards
         motorSetSpeed(MOTOR_LEFT, -speed);
         motorSetSpeed(MOTOR_RIGHT, speed);
+
+        // Set commanded speed to be equal
+        CommandedSpeed_Left = CommandedSpeed_Right = speed;
     }   
 
 
@@ -273,6 +310,9 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
  ***************************************************************************/
 static void moveDistance_mm(uint32_t distance_angle, bool turning)
 {
+    // Stop Motors first
+    MotorStop();
+
     // Reset Encoders
     Encoder_Reset();
 
@@ -306,4 +346,12 @@ static uint32_t rotationDegToTicks(uint32_t angle_deg)
 }
 
 
+int8_t GetCommandedSpeed_Left()
+{
+    return CommandedSpeed_Left;
+}
 
+int8_t GetCommandedSpeed_Right()
+{
+    return CommandedSpeed_Right;
+}

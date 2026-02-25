@@ -45,9 +45,25 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent);
   Stops motors
    
 Example
-  motorSetSpeed(MOTOR_LEFT, -20);
 ****************************************************************************/
 void MotorStop();
+
+
+/****************************************************************************
+ Function
+  MotorEditSpeed
+
+ Parameters
+
+ Returns
+  None
+
+ Description
+  Edits the speed wihtout affecting the encoder counts
+   
+Example
+****************************************************************************/
+void MotorEditSpeed(int8_t speed_left, int8_t speed_right)
 
 
 /****************************************************************************
