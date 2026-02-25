@@ -107,7 +107,7 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
     while (!SPI1STATbits.SPIRBF) { } // make sure a full byte is being written first
     uint8_t ThisCode = (uint8_t)SPI1BUF;
     ReceivedCode = ThisCode;
-    DB_printf("Received Code: %d \n", ReceivedCode);
+    //DB_printf("Received Code: %d \n", ReceivedCode);
     // Reset timer
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }

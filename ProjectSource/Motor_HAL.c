@@ -46,7 +46,7 @@ static volatile int32_t RightTicks = 0;
 // Set OCxRS channels for Pins 1 and 2 on each motor
 static MotorSetup_t Motors[] = {
   {&OC4RS, &OC1RS},   // Left Motor (index 0)
-  {&OC3RS, &OC2RS}    // Right Motor (index 1)
+  {&OC2RS, &OC3RS}    // Right Motor (index 1)
 };
 
 

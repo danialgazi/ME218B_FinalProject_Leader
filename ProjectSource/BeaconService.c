@@ -161,6 +161,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
       {
 
         CurrentState = WaitForFirstBeacon;
+        MotorRotateCW(0, 35);
       }
     }
     break;
@@ -177,7 +178,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
           //CurrentState = WaitForSecondBeacon;
           
           // For Check POint -> Move Forward 200 mm
-          MotorMoveForward(200, 98);
+          //MotorMoveForward(200, 98);
           break;
 
         // BEacon G detected first
@@ -188,7 +189,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
           
           
           // For Check POint -> Move Forward 200 mm
-          MotorMoveForward(200, 98);
+          //MotorMoveForward(200, 98);
           break;
 
         // Beacon 
@@ -198,7 +199,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
           //CurrentState = WaitForSecondBeacon;
           
           // For Check POint -> Move Forward 200 mm
-          MotorMoveForward(200, 98);
+          //MotorMoveForward(200, 98);
           break;
 
         // Beacon 
@@ -209,7 +210,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
           
           
           // For Check POint -> Move Forward 200 mm
-          MotorMoveForward(200, 98);
+          //MotorMoveForward(200, 98);
           break;
 
         break;
