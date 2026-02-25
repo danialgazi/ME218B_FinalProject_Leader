@@ -37,14 +37,15 @@
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine.They should be functions
    relevant to the behavior of this state machine
-*/
+ */
+static int8_t ApplyBias(int8_t speed, int16_t scalePercent);
 void TapeEnable();
 void TapeDisable();
 
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well.
 // type of state variable should match htat of enum in header file
-static TemplateState_t CurrentState;
+static TapeState_t CurrentState;
 
 // with the introduction of Gen2, we need a module level Priority var as well
 static uint8_t MyPriority;
@@ -280,11 +281,11 @@ static int8_t ApplyBias(int8_t speed, int16_t scalePercent)
     return (int8_t)temp;
 }
 
-void TapeEnable {
+void TapeEnable() {
   CurrentState = WaitForEvents;
   EnableFlag = true;
 }
 
-void TapeDisable {
+void TapeDisable() {
   EnableFlag = false;
 }

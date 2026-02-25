@@ -57,6 +57,7 @@
       <itemPath>ProjectHeaders/GameTapeFSM.h</itemPath>
       <itemPath>ProjectHeaders/MotorModule.h</itemPath>
       <itemPath>ProjectHeaders/BeaconService.h</itemPath>
+      <itemPath>ProjectHeaders/TapeService.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -87,6 +88,8 @@
       <itemPath>ProjectSource/GameTapeFSM.c</itemPath>
       <itemPath>ProjectSource/MotorModule.c</itemPath>
       <itemPath>ProjectSource/BeaconService.c</itemPath>
+      <itemPath>ProjectSource/TemplateService.c</itemPath>
+      <itemPath>ProjectSource/TapeService.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>

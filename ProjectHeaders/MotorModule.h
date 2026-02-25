@@ -63,7 +63,7 @@ void MotorStop();
    
 Example
 ****************************************************************************/
-void MotorEditSpeed(int8_t speed_left, int8_t speed_right)
+void MotorEditSpeed(int8_t speed_left, int8_t speed_right);
 
 
 /****************************************************************************

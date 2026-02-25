@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 5
+#define NUM_SERVICES 6
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -109,11 +109,11 @@
 // These are the definitions for Service 5
 #if NUM_SERVICES > 5
 // the header file with the public function prototypes
-#define SERV_5_HEADER "GamePlayHSM.h"
+#define SERV_5_HEADER "TapeService.h"
 // the name of the Init function
-#define SERV_5_INIT InitGamePlayHSM
+#define SERV_5_INIT InitTapeService
 // the name of the run function
-#define SERV_5_RUN RunGamePlayHSM
+#define SERV_5_RUN RunTapeService
 // How big should this services Queue be?
 #define SERV_5_QUEUE_SIZE 3
 #endif
@@ -122,11 +122,11 @@
 // These are the definitions for Service 6
 #if NUM_SERVICES > 6
 // the header file with the public function prototypes
-#define SERV_6_HEADER "GameTapeFSM.h"
+#define SERV_6_HEADER "GamePlayHSM.h"
 // the name of the Init function
-#define SERV_6_INIT StartGameTapeFSM
+#define SERV_6_INIT InitGamePlayHSM
 // the name of the run function
-#define SERV_6_RUN RunGameTapeFSM
+#define SERV_6_RUN RunGamePlayHSM
 // How big should this services Queue be?
 #define SERV_6_QUEUE_SIZE 3
 #endif
@@ -280,6 +280,10 @@ typedef enum
    ES_MIDDLE_TAPE_ONLY,
    ES_MIDDLE_RIGHT_TAPE,
    ES_MIDDLE_LEFT_TAPE,
+          
+  // Events for Tape Follow Service
+   ES_RIGHT_TAPE_ONLY,
+   ES_LEFT_TAPE_ONLY,
           
   // -------- Beacon Events -------- // 
   ES_NO_BEACON,
