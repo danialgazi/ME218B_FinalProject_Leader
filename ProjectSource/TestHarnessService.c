@@ -75,30 +75,41 @@ bool InitTestHarnessService(uint8_t Priority)
   // is running.
   clrScrn();
   puts("\rStarting Test Harness for \r");
-  DB_printf( "ME 218b Final Project \r\n");
-  DB_printf( "compiled at %s on %s\n", __TIME__, __DATE__);
-  DB_printf( "\n\r\n");
+  DB_printf("ME 218b Final Project \r\n");
+  DB_printf("compiled at %s on %s\n", __TIME__, __DATE__);
+  DB_printf("\n\r\n");
+  //DB_printf("Motor Movement keys:\n\r");
+  //DB_printf("Press 'f' to drive forward @ full\n\r");
+  //DB_printf("Press 'h' to drive forward @ half\n\r");
+  //DB_printf("Press 'b' to drive backward @ full\n\r");
+  //DB_printf("Press 'v' to drive backward @half\n\r");
+  //DB_printf("Press 'c' to drive clockwise\n\r");
+  //DB_printf("Press 't' drive counter-clockwise\n\r");
+  //DB_printf("Press 's' to stop motors\n\r");
   
-  DB_printf("\n\r--- Perception/Event Injection Keys ---\n\r");
-  DB_printf("Beacons (posted as beacon-detected events):\n\r");
-  DB_printf("  'o' -> ES_BEACON_G_DETECTED  (simulate Green beacon seen)\n\r");
-  DB_printf("  'p' -> ES_BEACON_B_DETECTED  (simulate Blue beacon seen)\n\r");
-  DB_printf("  'k' -> ES_BEACON_L_DETECTED  (simulate Left beacon seen)\n\r");
-  DB_printf("  'l' -> ES_BEACON_R_DETECTED  (simulate Right beacon seen)\n\r");
-  DB_printf("  'n' -> ES_NO_BEACON          (simulate no beacon seen)\n\r");
+  //DB_printf("\n\r--- Perception/Event Injection Keys ---\n\r");
+  DB_printf("Beacons:\n\r");
+  DB_printf("  'o' -> ES_BEACON_G_DETECTED\n\r");
+  DB_printf("  'p' -> ES_BEACON_B_DETECTED\n\r");
+  DB_printf("  'k' -> ES_BEACON_L_DETECTED\n\r");
+  DB_printf("  'l' -> ES_BEACON_R_DETECTED\n\r");
+  DB_printf("  'n' -> ES_NO_BEACON\n\r");
+  
+  DB_printf("Tape sensor patterns:\n\r");
+  DB_printf("  '1' -> ES_MIDDLE_TAPE_ONLY\n\r");
+  DB_printf("  '2' -> ES_MIDDLE_LEFT_TAPE\n\r");
+  DB_printf("  '3' -> ES_MIDDLE_RIGHT_TAPE\n\r");
+  DB_printf("  '4' -> ES_LEFT_TAPE_ONLY\n\r");
+  DB_printf("  '5' -> ES_RIGHT_TAPE_ONLY\n\r");
+  DB_printf("  '6' -> ES_TJUNCTION\n\r");
 
-  DB_printf("Arena location (posted to GamePlayHSM):\n\r");
-  DB_printf("  '8' -> ES_IN_ARENA_GREEN     (simulate robot is in Green arena)\n\r");
-  DB_printf("  '9' -> ES_IN_ARENA_BLUE      (simulate robot is in Blue arena)\n\r");
+  DB_printf("Encoder data -> Distance completed:\n\r");
+  DB_printf("  '7' -> ES_DISTANCE_MET\n\r");
 
-  DB_printf("Tape sensor patterns (posted to GamePlayHSM):\n\r");
-  DB_printf("  '1' -> ES_MIDDLE_TAPE_ONLY   (centered on tape)\n\r");
-  DB_printf("  '2' -> ES_MIDDLE_LEFT_TAPE   (tape under middle+left -> drift one way)\n\r");
-  DB_printf("  '3' -> ES_MIDDLE_RIGHT_TAPE  (tape under middle+right -> drift other way)\n\r");
-  DB_printf("  '4' -> ES_LEFT_TAPE_ONLY     (far off: tape only on left)\n\r");
-  DB_printf("  '5' -> ES_RIGHT_TAPE_ONLY    (far off: tape only on right)\n\r");
-  DB_printf("  '6' -> ES_TJUNCTION          (left+middle+right = junction)\n\r");
-
+  DB_printf("Arena location :\n\r");
+  DB_printf("  '8' -> ES_IN_ARENA_GREEN\n\r");
+  DB_printf("  '9' -> ES_IN_ARENA_BLUE\n\r");
+    
   DB_printf("\n\rTip: Use these to drive GamePlay transitions without the follower PIC.\n\r");
   DB_printf("------------------------------------------------\n\r");
 
@@ -168,31 +179,38 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
       if (ThisEvent.EventParam == 'f') {           // FWD full speed
         motorSetSpeed(MOTOR_LEFT, 100);
         motorSetSpeed(MOTOR_RIGHT, 100);
-        DB_printf("TEST: Drive forward @ full speed \n");
+        DB_printf("\n\r\n");
+        DB_printf("TEST: Drive forward @ full speed \n\r");
       } else if (ThisEvent.EventParam == 'h') {    // FWD half speed
         motorSetSpeed(MOTOR_LEFT, 50);
         motorSetSpeed(MOTOR_RIGHT, 50);
-        DB_printf("TEST: Drive forward @ half speed \n");
+        DB_printf("\n\r\n");
+        DB_printf("TEST: Drive forward @ half speed \n\r");
       } else if (ThisEvent.EventParam == 'b') {    // Reverse full speed
         motorSetSpeed(MOTOR_LEFT, -100);
         motorSetSpeed(MOTOR_RIGHT, -100);
-        DB_printf("TEST: Drive reverse @ full speed \n");
+        DB_printf("\n\r\n");
+        DB_printf("TEST: Drive reverse @ full speed \n\r");
       } else if (ThisEvent.EventParam == 'v') {    // Reverse half speed
         motorSetSpeed(MOTOR_LEFT, -50);
         motorSetSpeed(MOTOR_RIGHT, -50);
-        DB_printf("TEST: Drive reverse @ half speed \n");
+        DB_printf("\n\r\n");
+        DB_printf("TEST: Drive reverse @ half speed \n\r");
       } else if (ThisEvent.EventParam == 'c') {    // Rotate clockwise
         motorSetSpeed(MOTOR_LEFT, 100);
         motorSetSpeed(MOTOR_RIGHT, -100);
-        DB_printf("TEST: Rotate CW \n");
+        DB_printf("\n\r\n");
+        DB_printf("TEST: Rotate CW \n\r");
       } else if (ThisEvent.EventParam == 't') {    // Rotate counter-clockwise
         motorSetSpeed(MOTOR_LEFT, -100);
         motorSetSpeed(MOTOR_RIGHT, 100);
-        DB_printf("TEST: Rotate CCW \n");
+        DB_printf("\n\r\n");
+        DB_printf("TEST: Rotate CCW \n\r");
       } else if (ThisEvent.EventParam == 's') {    // Stop drive motors
         motorSetSpeed(MOTOR_LEFT, 0);
         motorSetSpeed(MOTOR_RIGHT, 0);
-        DB_printf("TEST: Stop drive motors \n");
+        DB_printf("\n\r\n");
+        DB_printf("TEST: Stop drive motors \n\r");
       }
       else {
         ES_Event_t NewEvent;
@@ -203,81 +221,102 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
           // --- Beacons ---
           case 'o':  // Beacon G
             NewEvent.EventType = ES_BEACON_G_DETECTED;
-            DB_printf("TEST: Beacon G detected\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Beacon G detected\n\r");
             PostBeaconService(NewEvent);
             break;
 
           case 'p':  // Beacon B
             NewEvent.EventType = ES_BEACON_B_DETECTED;
-            DB_printf("TEST: Beacon B detected\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Beacon B detected\n\r");
             PostBeaconService(NewEvent);
             break;
 
           case 'k':  // Beacon L
             NewEvent.EventType = ES_BEACON_L_DETECTED;
-            DB_printf("TEST: Beacon L detected\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Beacon L detected\n\r");
             PostBeaconService(NewEvent);
             break;
 
           case 'l':  // Beacon R
             NewEvent.EventType = ES_BEACON_R_DETECTED;
-            DB_printf("TEST: Beacon R detected\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Beacon R detected\n\r");
             PostBeaconService(NewEvent);
             break;
 
           case 'n':  // No beacon
             NewEvent.EventType = ES_NO_BEACON;
-            DB_printf("TEST: No beacon\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: No beacon\n\r");
             PostBeaconService(NewEvent);
             break;
           
+          case '7':  // Encoder data = distance met
+            NewEvent.EventType = ES_DISTANCE_MET;
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Reached expected Distance\n\r");
+            PostGamePlayHSM(NewEvent);
+            break;
+            
           // --- Arena Codes ---            
           case '8':  // In bGreen Arena
             NewEvent.EventType = ES_IN_ARENA_GREEN;
-            DB_printf("TEST: In Green Arena\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: In Green Arena\n\r");
             PostGamePlayHSM(NewEvent);
             break;
             
           case '9': // IN Blue Arena
             NewEvent.EventType = ES_IN_ARENA_BLUE;
-            DB_printf("TEST: In Blue Arena\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: In Blue Arena\n\r");
             PostGamePlayHSM(NewEvent);
             break;
+            
              
           // --- Tape patterns ---
           case '1':  // Middle only
             NewEvent.EventType = ES_MIDDLE_TAPE_ONLY;
-            DB_printf("TEST: Middle tape only\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Middle tape only\n\r");
             PostGamePlayHSM(NewEvent);
             break;
 
           case '2':  // Middle + Left
             NewEvent.EventType = ES_MIDDLE_LEFT_TAPE;
-            DB_printf("TEST: Middle + Left tape\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Middle + Left tape\n\r");
             PostGamePlayHSM(NewEvent);
             break;
 
           case '3':  // Middle + Right
             NewEvent.EventType = ES_MIDDLE_RIGHT_TAPE;
-            DB_printf("TEST: Middle + Right tape\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Middle + Right tape\n\r");
             PostGamePlayHSM(NewEvent);
             break;
 
           case '4':  // Left only
             NewEvent.EventType = ES_LEFT_TAPE_ONLY;
-            DB_printf("TEST: Left tape only\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Left tape only\n\r");
             PostGamePlayHSM(NewEvent);
             break;
 
           case '5':  // Right only
             NewEvent.EventType = ES_RIGHT_TAPE_ONLY;
-            DB_printf("TEST: Right tape only\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: Right tape only\n\r");
             PostGamePlayHSM(NewEvent);
             break;
 
           case '6':  // TJunction
             NewEvent.EventType = ES_TJUNCTION;
-            DB_printf("TEST: TJunction\n");
+            DB_printf("\n\r\n");
+            DB_printf("TEST: TJunction\n\r");
             PostGamePlayHSM(NewEvent);
             break;
         

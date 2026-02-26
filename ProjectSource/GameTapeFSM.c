@@ -59,6 +59,8 @@
 #include "GamePlayHSM.h"
 #include "GameTapeFSM.h"
 #include "MotorModule.h"
+#include "TapeService.h"
+#include "dbprintf.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 // define constants for the states for this machine
@@ -111,18 +113,24 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
    switch ( CurrentState )
    {
-       case GT_MOVE_FWD :       
+       case GT_MOVE_FWD : 
+         DB_printf("In GameTape: GT_MOVE_FWD\r\n");
+
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY:
+                DB_printf("In GameTape: GT_MOVE_FWD: ES_ENTRY\r\n");
+                // Enable Tape Follow
+                TapeEnable();
                 // Move Forward Contioulsy
                 MotorMoveForward(0, 75);  // (angle, speed)
                 break;
               
               // At first junction right out of dispenser
               case ES_MIDDLE_RIGHT_TAPE :
+                DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_RIGHT_TAPE\r\n");
                 // If not on first bucket
                 if (buckets != 1) {
                   MotorStop();
@@ -134,7 +142,9 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               
               // at junction righ before bucket
               case ES_MIDDLE_LEFT_TAPE :
+                DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_LEFT_TAPE\r\n");
                 if (LJunctionsSeen == 0){
+                  DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_RIGHT_TAPE: LJunctionsSeen = 0\r\n");
                   // Bucket 3 since its first L junction
                   MotorStop();
                   // Increment variable to let system deal with it next time.
@@ -146,6 +156,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
                 // Bucket 5
                 if (LJunctionsSeen == 1){
+                  DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_RIGHT_TAPE: LJunctionsSeen = 1\r\n");
                   // Bucket 3 since its first L junction
                   MotorStop();
                   // Increment variable to let system deal with it next time.
@@ -158,6 +169,8 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
 
               case ES_TJUNCTION:
+                DB_printf("In GameTape: GT_MOVE_FWD: ES_TJUNCTION\r\n");
+                
                 MotorStop();
 
                 NextState = GT_DISPENSING;
@@ -166,23 +179,28 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 break;
 
               case ES_EXIT:
+                DB_printf("In GameTape: GT_MOVE_FWD: ES_EXIT\r\n");
                 // Turn Off Tape Follow Service
+                TapeDisable();
                 break;
             }
          }
        break;
 
-      case GT_ROTATING_CW_90 :       
+      case GT_ROTATING_CW_90 :   
+        DB_printf("In GameTape: GT_ROTATING_CW_90\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
+              DB_printf("In GameTape: GT_ROTATING_CW_90: ES_ENTRY\r\n");
               // Rotate Clockwise contiously
               MotorRotateCW(90, 50); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
+              DB_printf("In GameTape: GT_ROTATING_CW_90: ES_DISTANCE_MET\r\n");
               MotorStop();
 
               if (returning == false) 
@@ -193,23 +211,26 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               }
               MakeTransition = true;
               ReturnEvent.EventType = ES_NO_EVENT;
-					    break;
+			  break;
 
           }
         }
         break;
 
-      case GT_ROTATING_CCW_90 :       
+      case GT_ROTATING_CCW_90 :   
+        DB_printf("In GameTape: GT_ROTATING_CCW_90\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
+              DB_printf("In GameTape: GT_ROTATING_CCW_90: ES_ENTRY\r\n");
               // Rotate Clockwise contiously
               MotorRotateCCW(90, 50); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
+              DB_printf("In GameTape: GT_ROTATING_CCW_90: ES_DISTANCE_MET\r\n");
               MotorStop();
 
               if (returning == false) 
@@ -221,6 +242,8 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 IncreaseBucketCount();
 
                 //PostExitCondtion
+                PostGamePlayHSM((ES_Event_t){ ES_TAPE_BUCKET_DONE, 0 });
+                ReturnEvent.EventType = ES_NO_EVENT;
                 break;
 
               }
@@ -233,11 +256,13 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
 
       case GT_DISPENSING :
+        DB_printf("In GameTape: GT_DISPENSING\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
+              DB_printf("In GameTape: GT_DISPENSING : ES_ENTRY\r\n");
               MotorStop();
               // Move dispensing Arm to dispensing angle
 
@@ -250,6 +275,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
 
             case ES_TIMEOUT:
+              DB_printf("In GameTape: GT_DISPENSING : ES_TIMEOUT\r\n");
               if (CurrentEvent.EventParam == DISPENSING_TIMER) {
                 MotorStop();
                 NextState = GT_MOVE_BACKWARDS;
@@ -261,24 +287,32 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
         }
         break;
 
-      case GT_MOVE_BACKWARDS :       
+      case GT_MOVE_BACKWARDS :     
+         DB_printf("In GameTape: MOVE_BACKWARDS\r\n");
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
+                DB_printf("In GameTape: MOVE_BACKWARDS: ES_ENTRY\r\n");
+                // Enable Tape FOllow
+                TapeEnable();
+                
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
                 MotorMoveBackward(0, 75); // (distance, speed)
                 break;
               
               case ES_TJUNCTION:
+                DB_printf("In GameTape: MOVE_BACKWARDS : ES_TJUNCTION\r\n");
                 MotorStop();
 
                 // Check which junction
                 if (FirstT) {   // Junction straight back from bucket
+                  DB_printf("In GameTape: MOVE_BACKWARDS : ES_TJUNCTION : First T junction\r\n");
                   NextState = GT_ROTATING_CW_90;
                   FirstT = false;
                 } else {    // Junction right in front of dispenser
+                  DB_printf("In GameTape: MOVE_BACKWARDS : ES_TJUNCTION : Second T junction\r\n");
                   NextState = GT_ROTATING_CCW_90;
                   //Reset
                   FirstT = true;
@@ -289,17 +323,22 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 break;
               
               case ES_MIDDLE_RIGHT_TAPE :
+                DB_printf("In GameTape: MOVE_BACKWARDS : ES_MIDDLE_RIGHT_TAPE\r\n");
                 if (buckets == 1) {  
                   MotorStop();
                   // Increement Buckets compelted
                   IncreaseBucketCount();
 
                   //PostExitCondtion
+                  PostGamePlayHSM((ES_Event_t){ ES_TAPE_BUCKET_DONE, 0 });
+                  ReturnEvent.EventType = ES_NO_EVENT;
                   break;
                 }
 
               case ES_EXIT :
+                DB_printf("In GameTape: MOVE_BACKWARDS : ES_EXIT\r\n");
                 // Turn off any like Tape Follower stuff etc.
+                TapeDisable();
                 break;
               }
             }
@@ -324,7 +363,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
 /****************************************************************************
  Function
-     StartGameCollctFSM
+     StartGameTapeFSM
 
  Parameters
      None
@@ -341,6 +380,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 ****************************************************************************/
 void StartGameTapeFSM( ES_Event_t CurrentEvent )
 {
+   DB_printf("In GameTape: StartGameTape\r\n");
    // to implement entry to a history state or directly to a substate
    // you can modify the initialization of the CurrentState variable
    // otherwise just start in the entry state every time the state machine
@@ -349,9 +389,15 @@ void StartGameTapeFSM( ES_Event_t CurrentEvent )
    {
         CurrentState = ENTRY_STATE;
         buckets = CurrentBucketCount() + 1;
-   }
-   // call the entry function (if any) for the ENTRY_STATE
-   RunGameTapeFSM(CurrentEvent);
+    }
+    // Print which bucket we on
+    DB_printf("In GameTape: GT_MOVE_FWD. Buckets: %u\r\n", buckets);
+    
+    //Reset Returning to be false
+    returning = false;
+    
+    // call the entry function (if any) for the ENTRY_STATE
+    RunGameTapeFSM(CurrentEvent);
 }
 
 /****************************************************************************

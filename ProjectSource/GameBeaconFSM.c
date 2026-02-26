@@ -59,6 +59,7 @@
 #include "GamePlayHSM.h"
 #include "GameBeaconFSM.h"
 #include "MotorModule.h"
+#include "TapeService.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 // define constants for the states for this machine
@@ -119,6 +120,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY:
+                // Enable Tape Service before entering this mode. Only certain cases you want it on.
                 // Move Forward Contioulsy
                 MotorMoveForward(0, 75);  // (angle, speed)
                 //buckets = CurrentBucketCount() + 1;   // Current Bucket Count returns # of tape buckets completed
@@ -150,6 +152,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 
             case ES_EXIT:
               // Turn Off Tape Follow Service
+              TapeDisable();
               break;
             }
          }
@@ -170,10 +173,17 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 
               if (returning == false && first)  // Going for cloest beacon
               {
+                //Enable Tape Follow for this Event
+                TapeEnable();
+                
                 // Move Forward Cuntil you reach half way, calculate but about 460 mm
                 MotorMoveForward(460, 75);  // (distane, speed)
+                
                 first = false;
               } else if (returning == false && first == false) {   // Going for second beacon
+                //Enable Tape Follow for this Event
+                TapeEnable();
+                
                 MotorMoveForward(1400, 75);  // (distane, speed)
                 // Reset first
                 first = true;
@@ -215,6 +225,8 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               } else {
                 // if On return path, this is last step before being in position for Collect Coal
                 //PostExitCondtion
+                PostGamePlayHSM((ES_Event_t){ ES_BEACON_BUCKET_DONE, 0 });
+                ReturnEvent.EventType = ES_NO_EVENT;
                 break;
 
               }
@@ -264,6 +276,9 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
+                if (FirstT == false) {
+                  TapeEnable();
+                }
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
                 MotorMoveBackward(0,75); // (distance speed)
                 break;
@@ -286,6 +301,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 
               case ES_EXIT :
                 // Turn off any like Tape Follower stuff etc.
+                TapeDisable();
                 break;
               }
             }

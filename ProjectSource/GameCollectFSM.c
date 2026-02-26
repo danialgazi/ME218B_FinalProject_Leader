@@ -59,7 +59,8 @@
 #include "GamePlayHSM.h"
 #include "GameCollectFSM.h"
 #include "MotorModule.h"
-
+#include "TapeService.h"
+#include "dbprintf.h"
 /*----------------------------- Module Defines ----------------------------*/
 // define constants for the states for this machine
 // and any other local defines
@@ -107,18 +108,24 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
 
    switch ( CurrentState )
    {
-       case GC_MOVE_BACKWARDS :       
+       case GC_MOVE_BACKWARDS : 
+         DB_printf("In GameCollect: GC_MOVE_BACKWARDS\r\n");
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
-                // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorRotateCCW(50, 50); // (angle, speed)
+                DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_ENTRY\r\n");
+                // Enable Tape Follow
+                TapeEnable();
+                
+                // Movebackward X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
+                MotorMoveBackward(50, 50); // (angle, speed)
                 break;
               
                 // Once we reach dsired distance -> Posted by motor module
               case ES_DISTANCE_MET :
+                DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_DISTANCE_MET\r\n");
                 //Stop Motor
                 MotorStop();
 
@@ -126,16 +133,24 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
+               
+              case ES_EXIT :
+                  DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_EXIT\r\n");
+                  // Disable Tape Follow
+                  TapeDisable();
+                  break;
             }
          }
        break;
 
-      case GC_COLLECTING_COAL :       
+      case GC_COLLECTING_COAL :
+        DB_printf("In GameCollect: GC_COLLECTING_COAL\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
+              DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_ENTRY\r\n");
               // Start FLywheel mechanism
 
               // Start COLLECTOR_TIMER -> 10 seconds
@@ -143,6 +158,8 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
               break;
 
             case ES_TIMEOUT:
+              DB_printf("\n\r\n");
+              DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_TIMEOUT\r\n");
               if (CurrentEvent.EventParam == COLLECTOR_TIMER)
                 {
                 // Stop Flywheel Servo Motor
@@ -150,9 +167,11 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                 // Raise Coal Arm like 45 degrees
 
                 // PostExit Condition;
+                  PostGamePlayHSM((ES_Event_t){ ES_COLLECT_DONE, 0 });
+                  ReturnEvent.EventType = ES_NO_EVENT;
                 break;
               }
-					    break;
+			break;
 
           }
         }
@@ -196,6 +215,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
 ****************************************************************************/
 void StartGameCollectFSM ( ES_Event_t CurrentEvent )
 {
+   DB_printf("In GameCollect: StartGameCollect\r\n");
    // to implement entry to a history state or directly to a substate
    // you can modify the initialization of the CurrentState variable
    // otherwise just start in the entry state every time the state machine

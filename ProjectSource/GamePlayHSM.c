@@ -43,6 +43,8 @@
 #include "GameCollectFSM.h"
 #include "GameTapeFSM.h"
 #include "GameBeaconFSM.h"
+
+#include "dbprintf.h"
 /*----------------------------- Module Defines ----------------------------*/
 #define ENTRY_STATE GAME_INIT
 /*---------------------------- Module Functions ---------------------------*/
@@ -96,6 +98,10 @@ bool InitGamePlayHSM ( uint8_t Priority )
 
   MyPriority = Priority;  // save our priority
 
+  // Set up motor and Encoders
+  motorInit();
+  EncoderInit();
+  
   ThisEvent.EventType = ES_ENTRY;
   // Start the Master State machine
 
@@ -158,6 +164,8 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
             // or consume the event
             CurrentEvent = DuringGameInit(CurrentEvent);
             //process any events
+            DB_printf("In GamePlayHSM: Game Init\r\n");
+            
             if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
             {
                 switch(CurrentEvent.EventType)
@@ -165,7 +173,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
                     case ES_INIT_DONE:
                             NextState = GAME_COLLECT;
                             MakeTransition = true;
-
+                            
                             // Consume
                             ReturnEvent.EventType = ES_NO_EVENT; 
                             break;
@@ -178,6 +186,8 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
         case GAME_COLLECT :
             CurrentEvent = DuringGameCollect(CurrentEvent);
             //process any events
+            DB_printf("In GamePlayHSM: Game Collect \r\n");
+            
             if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
             {
                 switch(CurrentEvent.EventType)
@@ -203,6 +213,8 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
         case GAME_TAPE :
             CurrentEvent = DuringGameTape(CurrentEvent);
             //process any events
+            DB_printf("In GamePlayHSM: Game Tape \r\n");
+            
             if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
             {
                 switch(CurrentEvent.EventType)
@@ -228,6 +240,8 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
         case GAME_BEACON :
             CurrentEvent = DuringGameBeacon(CurrentEvent);
             //process any events
+            DB_printf("In GamePlayHSM: Game Beacon \r\n");
+            
             if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
             {
                 switch(CurrentEvent.EventType)
@@ -321,6 +335,8 @@ MasterState_t  QueryGamePlayHSM ( void )
 
 static ES_Event_t DuringGameInit( ES_Event_t Event)
 {
+    DB_printf("In GamePlayHSM: DuringGameInit\r\n");
+    
     ES_Event_t ReturnEvent = Event; // assme no re-mapping or comsumption
 
     // process ES_ENTRY, ES_ENTRY_HISTORY & ES_EXIT events

@@ -65,12 +65,13 @@ int8_t GetCommandedSpeed_Right();
 // Variable for tape service to understand speed
 int8_t CommandedSpeed_Left;
 int8_t CommandedSpeed_Right;
+bool active = false; // bool for allowing run service to go
 
 /*----------------------------- Public Module Functions  ----------------------------*/
 
 void MotorStop() 
     {
-        DB_printf("STOP\r\n");
+        DB_printf("In Motor Module: STOP\r\n");
         
         // Set Speeds to 0
         motorSetSpeed(MOTOR_LEFT, 0);
@@ -78,12 +79,15 @@ void MotorStop()
 
         // Set commanded speed to be equal
         CommandedSpeed_Left = CommandedSpeed_Right = 0;
+        
+        //Set Active to false because if we stop we command to stop then we should no longer be trying to calcualte distance
+        active = false;
     }
 
     // Note if traveling backwards, person needs to write a negative value into it 
 void MotorEditSpeed(int8_t speed_left, int8_t speed_right)
     {
-        DB_printf("Changing MotorSpeed\r\n");
+        DB_printf("In Motor Module: Changing MotorSpeed\r\n");
         // Set spees
         motorSetSpeed(MOTOR_LEFT, speed_left);
         motorSetSpeed(MOTOR_RIGHT, speed_right);
@@ -96,7 +100,7 @@ void MotorEditSpeed(int8_t speed_left, int8_t speed_right)
     // Distance should be in mm
 void MotorMoveForward(uint32_t distance, int8_t speed) 
     {
-        DB_printf("Move FOrward\r\n");
+        DB_printf("In Motor Module: Move FOrward\r\n");
         
         if (distance != 0) {    // Code to run continousy 
             // Start the calcuation to get distance
@@ -114,7 +118,7 @@ void MotorMoveForward(uint32_t distance, int8_t speed)
 
 void MotorMoveBackward(uint32_t distance, int8_t speed) 
     {
-        DB_printf("Move Backward\r\n");
+        DB_printf("In Motor Module: Move Backward\r\n");
         
         if (distance != 0) {    // Distance = 0 = Code to run continousy 
             // Start the calcuation to get distance
@@ -131,7 +135,7 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
 
  void MotorRotateCW(uint32_t angle, int8_t speed) 
     {
-        DB_printf("Move Backward\r\n");
+        DB_printf("In Motor Module: Move Rotate CW\r\n");
         
         if (angle != 0) {    // Angle = 0 = Code to run continousy 
             // Start the calcuation to get distance
@@ -148,7 +152,7 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
 
  void MotorRotateCCW(uint32_t angle, int8_t speed) 
     {
-        DB_printf("Move Backward\r\n");
+        DB_printf("In Motor Module: Rotate CCW\r\n");
 
 
         if (angle != 0) {    // Angle = 0 = Code to run continousy  
@@ -183,8 +187,7 @@ static int32_t avg_Ticks = 0;
 
 
 static int32_t targetTicks = 0;       // Target amount of ticks based on x distance in mm
-bool active = false;        // bool for allowing run service to go
-
+//bool active = false; // bool for allowing run service to go
 
 
 /*------------------------------ Module Code ------------------------------*/
@@ -277,7 +280,7 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
         {
           if (active) {
             
-
+            DB_printf("In Motor Module: Run Function is Active\r\n");
             Local_RightTicks = Encoder_RightTicks();
             Local_LeftTicks = Encoder_LeftTicks();    
 
