@@ -280,6 +280,9 @@ typedef enum
    ES_MIDDLE_TAPE_ONLY,
    ES_MIDDLE_RIGHT_TAPE,
    ES_MIDDLE_LEFT_TAPE,
+   ES_BOTH_BACK_DETECTED,
+   ES_BACK_LEFT_DETECTED,
+   ES_BACK_RIGHT_DETECTED,
           
   // -------- Beacon Events -------- // 
   ES_NO_BEACON,
