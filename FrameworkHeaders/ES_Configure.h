@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 6
+#define NUM_SERVICES 7
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -348,8 +348,8 @@ typedef enum
 #define TIMER4_RESP_FUNC TIMER_UNUSED 
 #define TIMER5_RESP_FUNC TIMER_UNUSED       
 #define TIMER6_RESP_FUNC TIMER_UNUSED 
-//#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
-//#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
+#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
+#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
 #define TIMER7_RESP_FUNC PostMotorModuleService // Timer for polling to see if we have met the distance
 #define TIMER8_RESP_FUNC TIMER_UNUSED
 #define TIMER9_RESP_FUNC TIMER_UNUSED

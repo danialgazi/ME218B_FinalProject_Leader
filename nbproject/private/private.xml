@@ -4,6 +4,7 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/BeaconService.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/TestHarnessService.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/GameBeaconFSM.c</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkHeaders/ES_CheckEvents.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/EventCheckers.h</file>
@@ -21,14 +22,17 @@
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/BeaconService.c</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameCollectFSM.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/GameCollectFSM.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/TapeService.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/TestHarnessService.c</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/ADService.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/MotorModule.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkHeaders/ES_Configure.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkSource/ES_Framework.c</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/Motor_HAL.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameBeaconFSM.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameTapeFSM.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/PICLeader.h</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/TapeService.c</file>
         </group>
     </open-files>
 </project-private>
