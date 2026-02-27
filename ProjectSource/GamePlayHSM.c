@@ -67,12 +67,15 @@ static uint8_t beaconBucketCompleted = 0;
 
 /*---------------------------- Helper Functions ---------------------------*/
 uint8_t CurrentBucketCount() {
+    DB_printf("CurrentBucketCount called, Buckets Completed = %u\r\n", tapeBucketCompleted );
     return tapeBucketCompleted;
 }
 
-void IncreaseBucketCount() {
-    tapeBucketCompleted++;
-}
+//void IncreaseBucketCount() {
+//    tapeBucketCompleted++;
+//    DB_printf("IncreaseBucketCount called, New Buckets Completed = %u\r\n", tapeBucketCompleted);
+//}
+
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
  Function
@@ -221,6 +224,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
                 {
                     case ES_TAPE_BUCKET_DONE:
 						// Add to num of tape buckets done
+                        DB_printf("In GamePlayHSM: GAME_TAPE : IncreaseBucketCount called, New Buckets Completed = %u\r\n", tapeBucketCompleted);
 						tapeBucketCompleted++;
 
                         NextState = GAME_COLLECT;

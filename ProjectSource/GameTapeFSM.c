@@ -152,10 +152,11 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                   NextState = GT_ROTATING_CCW_90;
                   MakeTransition = true;
                   ReturnEvent.EventType = ES_NO_EVENT;
+                  break;
                   }
 
                 // Bucket 5
-                if (LJunctionsSeen == 1){
+                if (LJunctionsSeen == 1 && buckets == 3){
                   DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_RIGHT_TAPE: LJunctionsSeen = 1\r\n");
                   // Bucket 3 since its first L junction
                   MotorStop();
@@ -239,7 +240,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               } else {
                 // if On return path, this is last step before being in position for COllect Coal
                 // Increement Buckets compelted
-                IncreaseBucketCount();
+                //IncreaseBucketCount();
 
                 //PostExitCondtion
                 PostGamePlayHSM((ES_Event_t){ ES_TAPE_BUCKET_DONE, 0 });
@@ -249,7 +250,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               }
               MakeTransition = true;
               ReturnEvent.EventType = ES_NO_EVENT;
-					    break;
+              break;
           }
         }
         break;
@@ -275,14 +276,15 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
 
             case ES_TIMEOUT:
+              DB_printf("\n\r\n");
               DB_printf("In GameTape: GT_DISPENSING : ES_TIMEOUT\r\n");
               if (CurrentEvent.EventParam == DISPENSING_TIMER) {
                 MotorStop();
                 NextState = GT_MOVE_BACKWARDS;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
-                break;
               }
+            break;
           }
         }
         break;
@@ -327,13 +329,13 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 if (buckets == 1) {  
                   MotorStop();
                   // Increement Buckets compelted
-                  IncreaseBucketCount();
+                  //IncreaseBucketCount();
 
                   //PostExitCondtion
                   PostGamePlayHSM((ES_Event_t){ ES_TAPE_BUCKET_DONE, 0 });
                   ReturnEvent.EventType = ES_NO_EVENT;
-                  break;
                 }
+                break;
 
               case ES_EXIT :
                 DB_printf("In GameTape: MOVE_BACKWARDS : ES_EXIT\r\n");
