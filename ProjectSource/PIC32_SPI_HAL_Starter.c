@@ -601,6 +601,12 @@ void SPIOperate_SPI1_Send16( uint16_t TheData)
 {
     SPI1BUF = TheData;       
 }
+
+
+// Copy and paste just to make a function for SPI2
+void SPIOperate_SPI2_Send16(uint16_t TheData) {
+    SPI2BUF = TheData;
+}
 /****************************************************************************
  Function
     SPIOperate_SPI1_Send32
@@ -652,6 +658,24 @@ void SPIOperate_SPI1_Send16Wait( uint16_t TheData)
 {
   SPI1BUF = TheData;
   while(!SPIOperate_HasSS1_Risen()){};  // empty loop until SS1 rises
+}
+
+
+// Copy and paste but just logic for SPI 2
+void SPIOperate_SPI2_Send16Wait(uint16_t TheData) {
+    // Clear flags
+    IFS0CLR = _IFS0_INT1IF_MASK;
+
+    // Write the data
+    SPI2BUF = TheData;
+
+    // Wait for SS1 line to rise. IFS0 = "Interupt Flag Status Register 0"
+    // Borrowed syntax from SPIOperate_HasSS1_Risen() fxn
+    while (IFS0bits.INT1IF == false) // Look at "interrupt 4 flag until ON"
+    {
+        // Wait and do nothing until SS rises
+    }
+
 }
 /****************************************************************************
  Function
