@@ -35,6 +35,8 @@ Test harness for PIC Leader communication
 #define TAPE_MIDDLE_BITMASK    (1u << 4)
 #define TAPE_LEFT_BITMASK      (1u << 5)
 #define TAPE_RIGHT_BITMASK     (1u << 6)
+#define TAPE_BACKLEFT_BITMASK  (1u << 7)
+#define TAPE_BACKRIGHT_BITMASK (1u << 8)
 /*---------------------------- Module Functions ---------------------------*/
 
 
@@ -53,26 +55,21 @@ bool InitPICLeaderService(uint8_t Priority)
   ES_Event_t ThisEvent;
   //__builtin_disable_interrupts();
   MyPriority = Priority;
-  ANSELBbits.ANSB14 = 0;
+  ANSELBbits.ANSB15 = 0;
   
-  //IEC1bits.SPI1RXIE = 0; // disable interrupts in SPI
-  //IPC7bits.SPI1IP = 5; // high priority
-  SPISetup_DisableSPI(SPI_SPI1);
-  SPISetup_BasicConfig(SPI_SPI1);
-  SPISetup_SetLeader(SPI_SPI1, SPI_SMP_MID);
-  SPISetup_SetBitTime(SPI_SPI1, 10000); // max sample time
-  SPISetup_MapSDInput(SPI_SPI1, SPI_RPB5);  // RB5 SDI
-  SPISetup_MapSDOutput(SPI_SPI1, SPI_RPB13); // RB13 SDO
-  SPISetup_MapSSOutput(SPI_SPI1, SPI_RPB4);  // rb4 SS
-  SPISetup_SetClockIdleState(SPI_SPI1, SPI_CLK_HI);  // ckp = 1
-  SPISetup_SetActiveEdge(SPI_SPI1, SPI_SECOND_EDGE); // cke = 0
-  SPISetEnhancedBuffer(SPI_SPI1, false);
-  SPISetup_SetXferWidth(SPI_SPI1, SPI_8BIT);  // 8 bit transfer
-  SPISetup_EnableSPI(SPI_SPI1);
-  SPI1STATbits.SPIROV = 0;
-  //IFS1bits.SPI1RXIF = 0; // clear interrupts
-  //IEC1bits.SPI1RXIE = 1;  // enable interrupts
-  //__builtin_enable_interrupts();
+  SPISetup_DisableSPI(SPI_SPI2);
+  SPISetup_BasicConfig(SPI_SPI2);
+  SPISetup_SetLeader(SPI_SPI2, SPI_SMP_MID);
+  SPISetup_SetBitTime(SPI_SPI2, 10000); // max sample time
+  SPISetup_MapSDInput(SPI_SPI2, SPI_RPA4);  // RA4 SDI
+  SPISetup_MapSDOutput(SPI_SPI2, SPI_RPB13); // RB13 SDO
+  SPISetup_MapSSOutput(SPI_SPI2, SPI_RPA3);  // ra3 SS
+  SPISetup_SetClockIdleState(SPI_SPI2, SPI_CLK_HI);  // ckp = 1
+  SPISetup_SetActiveEdge(SPI_SPI2, SPI_SECOND_EDGE); // cke = 0
+  SPISetEnhancedBuffer(SPI_SPI2, false);
+  SPISetup_SetXferWidth(SPI_SPI2, SPI_16BIT);  // 8 bit transfer
+  SPISetup_EnableSPI(SPI_SPI2);
+  SPI2STATbits.SPIROV = 0;
   MyPriority = Priority;
   // init timer at chosen rate
   ES_Timer_InitTimer(QUERY_TIMER, 20);  // 20 ms for now
@@ -101,14 +98,12 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
   ES_Event_t ReturnEvent;
   ReturnEvent.EventType = ES_NO_EVENT; // assume no errors
   if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == QUERY_TIMER) {
-    SPI1STATbits.SPIROV = 0;
-    while (SPI1STATbits.SPIRBF) (void)SPI1BUF;
-    SPIOperate_SPI1_Send8(QUERY);
-    while (!SPI1STATbits.SPIRBF) { } // make sure a full byte is being written first
-    uint8_t ThisCode = (uint8_t)SPI1BUF;
+    SPI2STATbits.SPIROV = 0;
+    while (SPI2STATbits.SPIRBF) (void)SPI2BUF;
+    SPIOperate_SPI2_Send16(QUERY);
+    while (!SPI2STATbits.SPIRBF) { } // make sure a full byte is being written first
+    uint8_t ThisCode = (uint8_t)SPI2BUF;
     ReceivedCode = ThisCode;
-    //DB_printf("Received Code: %d \n", ReceivedCode);
-    // Reset timer
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
     // check received code is diff from last code with event checker
@@ -122,7 +117,6 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
           PostBeaconService(NewEvent);
        }
       else if (curCode & B_BEACON_BITMASK) {
-        DB_printf("Beacon B detected in PIc Leader");
         ES_Event_t NewEvent;
         NewEvent.EventType = ES_BEACON_B_DETECTED;
         PostBeaconService(NewEvent);
@@ -142,7 +136,7 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
             NewEvent.EventType = ES_NO_BEACON;
             PostBeaconService(NewEvent);
         }
-        // tapes
+        // front tapes
         if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_LEFT_BITMASK) && (curCode & TAPE_RIGHT_BITMASK)){
             ES_Event_t NewEvent;
             NewEvent.EventType = ES_TJUNCTION;
@@ -163,6 +157,22 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
             NewEvent.EventType = ES_MIDDLE_TAPE_ONLY;
             PostGamePlayHSM(NewEvent);
         }
+        // back tapes
+        if ((curCode & TAPE_BACKLEFT_BITMASK) && (curCode & TAPE_BACKRIGHT_BITMASK)){ // both back detected
+          ES_Event_t NewEvent;
+          NewEvent.EventType = ES_BOTH_BACK_DETECTED;
+          PostGamePlayHSM(NewEvent);
+        }
+        else if ((curCode & TAPE_BACKLEFT_BITMASK)){ // back left 
+          ES_Event_t NewEvent;
+          NewEvent.EventType = ES_BACK_LEFT_DETECTED;
+          PostGamePlayHSM(NewEvent);
+        }
+        else if ((curCode & TAPE_BACKRIGHT_BITMASK)){ // back right
+          ES_Event_t NewEvent;
+          NewEvent.EventType = ES_BACK_RIGHT_DETECTED;
+          PostGamePlayHSM(NewEvent);
+        }
     }
   return ReturnEvent;
 }
@@ -171,13 +181,6 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
  private functions
  ***************************************************************************/
 
-//void __ISR(_SPI_1_VECTOR, IPL5SOFT) SetDetection(void) {
-//    if (SPI1STATbits.SPIROV == 1) {SPI1STATbits.SPIROV = 0;}  // clear overflow flag
-//    if (SPI1STATbits.SPIRBF) {
-//      ReceivedCode = (uint8_t)SPI1BUF;
-//    }
-//    IFS1bits.SPI1RXIF = 0;  // clear flag 
-//}
 /*------------------------------- Footnotes -------------------------------*/
 /*------------------------------ End of file ------------------------------*/
 
