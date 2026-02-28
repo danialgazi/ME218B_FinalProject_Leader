@@ -26,7 +26,7 @@ Test harness for PIC Leader communication
 
 /*----------------------------- Module Defines ----------------------------*/
 #define QUERY_TIMER 3
-#define QUERY 0xFF
+#define QUERY 0xFFFF        // make a 16 bit word
 
 #define G_BEACON_BITMASK       (1u << 0)
 #define B_BEACON_BITMASK       (1u << 1)
@@ -102,15 +102,16 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
     while (SPI2STATbits.SPIRBF) (void)SPI2BUF;
     SPIOperate_SPI2_Send16(QUERY);
     while (!SPI2STATbits.SPIRBF) { } // make sure a full byte is being written first
-    uint8_t ThisCode = (uint8_t)SPI2BUF;
+    uint16_t ThisCode = (uint16_t)SPI2BUF;
     ReceivedCode = ThisCode;
+    //DB_printf("RAW=0x%04X\r\n", (unsigned)ReceivedCode);
+    
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
     // check received code is diff from last code with event checker
   if (ThisEvent.EventType == ES_NEW_CODE) {
-      DB_printf("New Code Received");
-        
-      uint8_t curCode = LastCode;
+      uint16_t curCode = LastCode;
+      DB_printf("New Code Received = %u\r\n", (unsigned) curCode);
       if (curCode & G_BEACON_BITMASK) {
           ES_Event_t NewEvent;
           NewEvent.EventType = ES_BEACON_G_DETECTED;
