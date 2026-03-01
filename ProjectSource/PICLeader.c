@@ -161,7 +161,7 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
         // back tapes
         if ((curCode & TAPE_BACKLEFT_BITMASK) && (curCode & TAPE_BACKRIGHT_BITMASK)){ // both back detected
           ES_Event_t NewEvent;
-          NewEvent.EventType = ES_BOTH_BACK_DETECTED;
+          NewEvent.EventType = ES_TJUNCTION;
           PostGamePlayHSM(NewEvent);
         }
         else if ((curCode & TAPE_BACKLEFT_BITMASK)){ // back left 

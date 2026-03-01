@@ -171,7 +171,10 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                   ReturnEvent.EventType = ES_NO_EVENT;
                 break;
               }
-			break;
+              break;
+              
+            case ES_EXIT :
+              break; 
 
           }
         }

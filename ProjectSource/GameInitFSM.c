@@ -145,6 +145,9 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
+                
+              case ES_EXIT :
+                break;
             }
          }
        break;
@@ -170,6 +173,8 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
               ReturnEvent.EventType = ES_NO_EVENT;
               break;
 
+            case ES_EXIT :
+              break;              
           }
         }
         break;
@@ -224,7 +229,9 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
               PostGamePlayHSM((ES_Event_t){ ES_INIT_DONE, 0 });
               ReturnEvent.EventType = ES_NO_EVENT;
               break;
-
+              
+            case ES_EXIT :
+              break; 
           }
         }
         break;

@@ -130,8 +130,8 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
                 break;
               
               // At first junction right out of dispenser
-              case ES_MIDDLE_RIGHT_TAPE :
-                DB_printf("In GameBeacon: GB_MOVE_FWD: ES_MIDDLE_RIGHT_TAPE\r\n");
+              case ES_BACK_RIGHT_DETECTED :
+                DB_printf("In GameBeacon: GB_MOVE_FWD: ES_BACK_RIGHT_DETECTED\r\n");
                 MotorStop();
                 NextState = GB_ROTATING_CW_90;
                 MakeTransition = true;
@@ -208,7 +208,9 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               MakeTransition = true;
               ReturnEvent.EventType = ES_NO_EVENT;
 					    break;
-
+            
+            case ES_EXIT :
+              break; 
           }
         }
         break;
@@ -282,6 +284,9 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
               }
+            
+            case ES_EXIT :
+              break; 
           }
         }
         break;

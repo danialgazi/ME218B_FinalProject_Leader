@@ -127,10 +127,10 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 // Move Forward Contioulsy
                 MotorMoveForward(0, 75);  // (angle, speed)
                 break;
-              
+
               // At first junction right out of dispenser
-              case ES_MIDDLE_RIGHT_TAPE :
-                DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_RIGHT_TAPE\r\n");
+              case ES_BACK_RIGHT_DETECTED :
+                DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_RIGHT_DETECTED\r\n");
                 // If not on first bucket
                 if (buckets != 1) {
                   MotorStop();
@@ -141,10 +141,10 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 break;
               
               // at junction righ before bucket
-              case ES_MIDDLE_LEFT_TAPE :
-                DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_LEFT_TAPE\r\n");
+              case ES_BACK_LEFT_DETECTED :
+                DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_LEFT_DETECTED\r\n");
                 if (LJunctionsSeen == 0){
-                  DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_RIGHT_TAPE: LJunctionsSeen = 0\r\n");
+                  DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_LEFT_DETECTED: LJunctionsSeen = 0\r\n");
                   // Bucket 3 since its first L junction
                   MotorStop();
                   // Increment variable to let system deal with it next time.
@@ -157,7 +157,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 
                 // Bucket 5
                 if (LJunctionsSeen == 1 && buckets == 3){
-                  DB_printf("In GameTape: GT_MOVE_FWD: ES_MIDDLE_RIGHT_TAPE: LJunctionsSeen = 1\r\n");
+                  DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_LEFT_DETECTED: LJunctionsSeen = 1\r\n");
                   // Bucket 3 since its first L junction
                   MotorStop();
                   // Increment variable to let system deal with it next time.
@@ -213,7 +213,9 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               MakeTransition = true;
               ReturnEvent.EventType = ES_NO_EVENT;
 			  break;
-
+            
+            case ES_EXIT:
+              break;
           }
         }
         break;
@@ -251,6 +253,10 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               MakeTransition = true;
               ReturnEvent.EventType = ES_NO_EVENT;
               break;
+              
+            case ES_EXIT:
+              break;
+                         
           }
         }
         break;
@@ -284,7 +290,10 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
               }
-            break;
+              break;
+            
+            case ES_EXIT:
+              break;
           }
         }
         break;
@@ -324,8 +333,8 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
 	              ReturnEvent.EventType = ES_NO_EVENT;
                 break;
               
-              case ES_MIDDLE_RIGHT_TAPE :
-                DB_printf("In GameTape: MOVE_BACKWARDS : ES_MIDDLE_RIGHT_TAPE\r\n");
+              case ES_BACK_RIGHT_DETECTED :
+                DB_printf("In GameTape: MOVE_BACKWARDS : ES_BACK_RIGHT_DETECTED\r\n");
                 if (buckets == 1) {  
                   MotorStop();
                   // Increement Buckets compelted
