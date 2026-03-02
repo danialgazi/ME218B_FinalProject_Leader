@@ -99,8 +99,8 @@ bool InitTestHarnessService(uint8_t Priority)
   DB_printf("  '1' -> ES_MIDDLE_TAPE_ONLY\n\r");
   DB_printf("  '2' -> ES_MIDDLE_LEFT_TAPE\n\r");
   DB_printf("  '3' -> ES_MIDDLE_RIGHT_TAPE\n\r");
-  DB_printf("  '4' -> ES_LEFT_TAPE_ONLY\n\r");
-  DB_printf("  '5' -> ES_RIGHT_TAPE_ONLY\n\r");
+  DB_printf("  '4' -> ES_BACK_LEFT_DETECTED;\n\r");
+  DB_printf("  '5' -> ES_BACK_RIGHT_DETECTED\n\r");
   DB_printf("  '6' -> ES_TJUNCTION\n\r");
 
   DB_printf("Encoder data -> Distance completed:\n\r");
@@ -299,17 +299,17 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
             PostGamePlayHSM(NewEvent);
             break;
 
-          case '4':  // Left only
-            NewEvent.EventType = ES_LEFT_TAPE_ONLY;
+          case '4':  // L junction on left
+            NewEvent.EventType = ES_BACK_LEFT_DETECTED;
             DB_printf("\n\r\n");
-            DB_printf("TEST: Left tape only\n\r");
+            DB_printf("TEST: ES_BACK_LEFT_DETECTED\n\r");
             PostGamePlayHSM(NewEvent);
             break;
 
-          case '5':  // Right only
-            NewEvent.EventType = ES_RIGHT_TAPE_ONLY;
+          case '5': // L junction on right
+            NewEvent.EventType = ES_BACK_RIGHT_DETECTED;
             DB_printf("\n\r\n");
-            DB_printf("TEST: Right tape only\n\r");
+            DB_printf("TEST: ES_BACK_RIGHT_DETECTED \n\r");
             PostGamePlayHSM(NewEvent);
             break;
 

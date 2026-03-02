@@ -289,12 +289,15 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
 
             if (avg_Ticks >= targetTicks) {
                 // Stop motors
+                DB_printf("In Motor Module: Run Function : AVG_TICKs = target Ticks \r\n");
                 MotorStop();
 
                 // Turn off loop
                 active = false;
 
                 // Post to services that need it -> post ES_DISTANCE_MET
+                ES_Event_t DistanceDone = {.EventType = ES_DISTANCE_MET, .EventParam = 0};
+                PostGamePlayHSM(DistanceDone);
                 // Post
 
                 break;
