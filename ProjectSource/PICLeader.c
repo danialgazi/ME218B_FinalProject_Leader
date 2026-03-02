@@ -37,7 +37,26 @@ Test harness for PIC Leader communication
 #define TAPE_RIGHT_BITMASK     (1u << 6)
 #define TAPE_BACKLEFT_BITMASK  (1u << 7)
 #define TAPE_BACKRIGHT_BITMASK (1u << 8)
+
 /*---------------------------- Module Functions ---------------------------*/
+
+static ES_EventType_t FrontTapeEventFromCode(uint16_t code) {
+    bool M = (code & TAPE_MIDDLE_BITMASK) != 0;
+    bool L = (code & TAPE_LEFT_BITMASK) != 0;
+    bool R = (code & TAPE_RIGHT_BITMASK) != 0;
+
+    // If all three are hit (blob / wide tape / intersection), DON'T jerk:
+    // treat as centered so PD doesn't "fight" it.
+    if (M && L && R) return ES_MIDDLE_TAPE_ONLY;
+
+    if (M && L) return ES_MIDDLE_LEFT_TAPE;
+    if (M && R) return ES_MIDDLE_RIGHT_TAPE;
+    if (M) return ES_MIDDLE_TAPE_ONLY;
+    if (R) return ES_RIGHT_TAPE_ONLY;
+    if (L) return ES_LEFT_TAPE_ONLY;
+
+    return ES_NO_EVENT;
+}
 
 
 /*---------------------------- Module Variables ---------------------------*/
@@ -104,8 +123,14 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
     while (!SPI2STATbits.SPIRBF) { } // make sure a full byte is being written first
     uint16_t ThisCode = (uint16_t)SPI2BUF;
     ReceivedCode = ThisCode;
-    //DB_printf("RAW=0x%04X\r\n", (unsigned)ReceivedCode);
     
+    // Post tape Events to tape service ONLY
+    ES_Event_t TapeEvt;
+    TapeEvt.EventType = FrontTapeEventFromCode(ThisCode);
+    if (TapeEvt.EventType != ES_NO_EVENT) {
+        PostTapeService(TapeEvt);
+    }
+
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
   
@@ -119,11 +144,11 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
           NewEvent.EventType = ES_BEACON_G_DETECTED;
           PostBeaconService(NewEvent);
        }
-      else if (curCode & B_BEACON_BITMASK) {
-        DB_printf("PICLeader: ES_BEACON_B_DETECTED\r\n");
-        ES_Event_t NewEvent;
-        NewEvent.EventType = ES_BEACON_B_DETECTED;
-        PostBeaconService(NewEvent);
+        else if (curCode & B_BEACON_BITMASK) {
+            DB_printf("PICLeader: ES_BEACON_B_DETECTED\r\n");
+            ES_Event_t NewEvent;
+            NewEvent.EventType = ES_BEACON_B_DETECTED;
+            PostBeaconService(NewEvent);
         }
         else if (curCode & L_BEACON_BITMASK) {
             DB_printf("PICLeader: ES_BEACON_L_DETECTED\r\n");
@@ -143,42 +168,42 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
             PostBeaconService(NewEvent);
         }
         // front tapes
-        if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_LEFT_BITMASK) && (curCode & TAPE_RIGHT_BITMASK)){
-            DB_printf("PICLeader: No event, three front sensors detected something\r\n");
-            //ES_Event_t NewEvent;
-            //NewEvent.EventType = ES_TJUNCTION;
-            //PostGamePlayHSM(NewEvent);
-        }
-        else if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_LEFT_BITMASK)) {
-            DB_printf("PICLeader: ES_MIDDLE_LEFT_TAPE\r\n");
-            ES_Event_t NewEvent;
-            NewEvent.EventType = ES_MIDDLE_LEFT_TAPE;
-            PostGamePlayHSM(NewEvent);
-        }
-        else if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_RIGHT_BITMASK)) {
-            DB_printf("PICLeader: ES_MIDDLE_RIGHT_TAPE\r\n");
-            ES_Event_t NewEvent;
-            NewEvent.EventType = ES_MIDDLE_RIGHT_TAPE;
-            PostGamePlayHSM(NewEvent);
-        }
-        else if ((curCode & TAPE_MIDDLE_BITMASK)) {
-            DB_printf("PICLeader: ES_MIDDLE_TAPE_ONLY\r\n");
-            ES_Event_t NewEvent;
-            NewEvent.EventType = ES_MIDDLE_TAPE_ONLY;
-            PostGamePlayHSM(NewEvent);
-        }
-        else if ((curCode & TAPE_RIGHT_BITMASK)) {
-            DB_printf("PICLeader: ES_RIGHT_ONLY\r\n");
-            ES_Event_t NewEvent;
-            NewEvent.EventType = ES_RIGHT_TAPE_ONLY;
-            PostGamePlayHSM(NewEvent);
-        }
-        else if ((curCode & TAPE_LEFT_BITMASK)) {
-            DB_printf("PICLeader: ES_LEFT_ONLY\r\n");
-            ES_Event_t NewEvent;
-            NewEvent.EventType = ES_LEFT_TAPE_ONLY;
-            PostGamePlayHSM(NewEvent);
-        }
+//        if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_LEFT_BITMASK) && (curCode & TAPE_RIGHT_BITMASK)){
+//            DB_printf("PICLeader: No event, three front sensors detected something\r\n");
+//            //ES_Event_t NewEvent;
+//            //NewEvent.EventType = ES_TJUNCTION;
+//            //PostGamePlayHSM(NewEvent);
+//        }
+//        else if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_LEFT_BITMASK)) {
+//            DB_printf("PICLeader: ES_MIDDLE_LEFT_TAPE\r\n");
+//            ES_Event_t NewEvent;
+//            NewEvent.EventType = ES_MIDDLE_LEFT_TAPE;
+//            PostGamePlayHSM(NewEvent);
+//        }
+//        else if ((curCode & TAPE_MIDDLE_BITMASK) && (curCode & TAPE_RIGHT_BITMASK)) {
+//            DB_printf("PICLeader: ES_MIDDLE_RIGHT_TAPE\r\n");
+//            ES_Event_t NewEvent;
+//            NewEvent.EventType = ES_MIDDLE_RIGHT_TAPE;
+//            PostGamePlayHSM(NewEvent);
+//        }
+//        else if ((curCode & TAPE_MIDDLE_BITMASK)) {
+//            DB_printf("PICLeader: ES_MIDDLE_TAPE_ONLY\r\n");
+//            ES_Event_t NewEvent;
+//            NewEvent.EventType = ES_MIDDLE_TAPE_ONLY;
+//            PostGamePlayHSM(NewEvent);
+//        }
+//        else if ((curCode & TAPE_RIGHT_BITMASK)) {
+//            DB_printf("PICLeader: ES_RIGHT_ONLY\r\n");
+//            ES_Event_t NewEvent;
+//            NewEvent.EventType = ES_RIGHT_TAPE_ONLY;
+//            PostGamePlayHSM(NewEvent);
+//        }
+//        else if ((curCode & TAPE_LEFT_BITMASK)) {
+//            DB_printf("PICLeader: ES_LEFT_ONLY\r\n");
+//            ES_Event_t NewEvent;
+//            NewEvent.EventType = ES_LEFT_TAPE_ONLY;
+//            PostGamePlayHSM(NewEvent);
+//        }
         // back tapes
         if ((curCode & TAPE_BACKLEFT_BITMASK) && (curCode & TAPE_BACKRIGHT_BITMASK)){ // both back detected
           DB_printf("PICLeader: ES_TJUNCTION\r\n");

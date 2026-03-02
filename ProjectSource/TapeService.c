@@ -39,6 +39,8 @@
 #define Kp_num  12    // numerator for fixed-point gain
 #define Kd_num  25
 #define Gain_den 10   // denominator
+
+#define U_MAX 35
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine.They should be functions
    relevant to the behavior of this state machine
@@ -191,7 +193,9 @@ ES_Event_t RunTapeService(ES_Event_t ThisEvent)
 
         // fixed-point PD: u = (Kp*err + Kd*derr)/den
         int16_t u = (Kp_num * err + Kd_num * derr) / Gain_den;
-
+        // Clamp you to not over correct
+        u = CLAMP(u, -U_MAX, U_MAX);
+        
         int16_t left = (int16_t) baseLeft + u;
         int16_t right = (int16_t) baseRight - u;
 
@@ -200,8 +204,6 @@ ES_Event_t RunTapeService(ES_Event_t ThisEvent)
 
         MotorEditSpeed((int8_t) left, (int8_t) right);
     }
-    break;
-    
     break;
     // repeat state pattern as required for other states
     default:
