@@ -66,7 +66,7 @@
 // and any other local defines
 
 #define ENTRY_STATE GI_ROTATING_CCW
-
+#define MOTOR_SET_SPEED 30
 
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine, things like during
@@ -121,7 +121,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
               case ES_ENTRY : 
                 DB_printf("In GameInit: GI_ROTATING_CCW: ES_ENTRY \r\n");
                 // ROtate continously
-                MotorRotateCCW(0, 50); // (angle, speed)
+                MotorRotateCCW(0, MOTOR_SET_SPEED); // (angle, speed)
                 break;
               
               case ES_IN_ARENA_GREEN :
@@ -161,7 +161,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
               // Rotate Clockwise contiously
-              MotorRotateCW(0, 50); // (angle, speed)
+              MotorRotateCW(0, MOTOR_SET_SPEED); // (angle, speed)
               break;
 
             case ES_MIDDLE_TAPE_ONLY:
@@ -188,7 +188,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameInit: GI_MOVE_FWD: ES_ENTRY \r\n");
               // Move Forward Contioulsy
-              MotorMoveForward(0, 75);  // (angle, speed)
+              MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
               TapeEnable();
               break;
 
@@ -219,7 +219,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameInit: GI_ROTATING_CW_90: ES_ENTRY \r\n");
               // Rotate Clockwise contiously
-              MotorRotateCW(90, 50); // (angle, speed)
+              MotorRotateCW(90, MOTOR_SET_SPEED); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:

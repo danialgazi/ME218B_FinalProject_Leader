@@ -66,6 +66,7 @@
 // and any other local defines
 
 #define ENTRY_STATE GC_MOVE_BACKWARDS
+#define MOTOR_SET_SPEED 30
 // Initalize timers
 #define COLLECTOR_TIMER 5
 #define COLLECTING_TIME 10000     // 10 seconds
@@ -120,7 +121,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                 TapeEnable();
                 
                 // Movebackward X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorMoveBackward(50, 50); // (angle, speed)
+                MotorMoveBackward(50, MOTOR_SET_SPEED); // (angle, speed)
                 break;
               
                 // Once we reach dsired distance -> Posted by motor module

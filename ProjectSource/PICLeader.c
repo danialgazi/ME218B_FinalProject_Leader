@@ -108,6 +108,7 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
     
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
+  
     // check received code is diff from last code with event checker
   if (ThisEvent.EventType == ES_NEW_CODE) {
       uint16_t curCode = LastCode;

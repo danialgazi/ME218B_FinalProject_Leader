@@ -67,6 +67,7 @@
 // and any other local defines
 
 #define ENTRY_STATE GT_MOVE_FWD
+#define MOTOR_SET_SPEED 30
 // Initalize timers
 #define DISPENSING_TIMER 6
 #define DISPENSING_TIME 5000     // 5 seconds
@@ -125,7 +126,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 // Enable Tape Follow
                 TapeEnable();
                 // Move Forward Contioulsy
-                MotorMoveForward(0, 75);  // (angle, speed)
+                MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
                 break;
 
               // At first junction right out of dispenser
@@ -197,7 +198,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameTape: GT_ROTATING_CW_90: ES_ENTRY\r\n");
               // Rotate Clockwise contiously
-              MotorRotateCW(90, 50); // (angle, speed)
+              MotorRotateCW(90, MOTOR_SET_SPEED); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
@@ -229,7 +230,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameTape: GT_ROTATING_CCW_90: ES_ENTRY\r\n");
               // Rotate Clockwise contiously
-              MotorRotateCCW(90, 50); // (angle, speed)
+              MotorRotateCCW(90, MOTOR_SET_SPEED); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
@@ -310,7 +311,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 TapeEnable();
                 
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorMoveBackward(0, 75); // (distance, speed)
+                MotorMoveBackward(0, MOTOR_SET_SPEED); // (distance, speed)
                 break;
               
               case ES_TJUNCTION:
