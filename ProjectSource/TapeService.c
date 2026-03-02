@@ -34,13 +34,18 @@
 #define bias_up 105
 #define bias_down 95
 #define CLAMP(x, lo, hi)  (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
+
+// PD gains (start small)
+#define Kp_num  12    // numerator for fixed-point gain
+#define Kd_num  25
+#define Gain_den 10   // denominator
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine.They should be functions
    relevant to the behavior of this state machine
  */
-static int8_t ApplyBias(int8_t speed, int16_t scalePercent);
 void TapeEnable();
 void TapeDisable();
+static bool EventToErr(ES_EventType_t t, int8_t *outErr);
 
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well.
@@ -57,6 +62,13 @@ static int8_t updatedSpeed_right;
 static int16_t tempLeft;
 static int16_t tempRight;
 static bool EnableFlag = false;
+
+// PD variables
+static int8_t baseLeft = 0;
+static int8_t baseRight = 0;
+
+static int8_t prevErr = 0;
+
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
  Function
@@ -157,111 +169,38 @@ ES_Event_t RunTapeService(ES_Event_t ThisEvent)
    // ES_LEFT_TAPE_ONLY,
    // ES_MIDDLE_TAPE_ONLY
 
-    case WaitForEvents:        
-    {
-      if (EnableFlag) 
-      {
-        switch (ThisEvent.EventType)
+    case WaitForEvents:
         {
-          case ES_MIDDLE_RIGHT_TAPE:  
-            DB_printf("Middle and Right tape\n");
+        if (!EnableFlag) break;
 
-            // Grab Current Speed
-            currentSpeed_left = GetCommandedSpeed_Left();
-            currentSpeed_right = GetCommandedSpeed_Right();
+        int8_t err;
+        if (!EventToErr(ThisEvent.EventType, &err)) break;
 
-            // Updated Speed with bias -> drifitng left -> Move slightly right
-            updatedSpeed_left  = ApplyBias(currentSpeed_left, bias_up);
-            updatedSpeed_right = ApplyBias(currentSpeed_right, bias_down);
-            
-            // Change motor speed with updated values
-            MotorEditSpeed(updatedSpeed_left, updatedSpeed_right); 
-            
-            // Go wait for correction to work
-            CurrentState = WaitForMiddleTape;
-
+        // update base speeds when centered (prevents drift)
+        if (err == 0) {
+            baseLeft = GetCommandedSpeed_Left();
+            baseRight = GetCommandedSpeed_Right();
+            prevErr = 0;
+            // Optionally: set exact base (no correction)
+            MotorEditSpeed(baseLeft, baseRight);
             break;
-
-          case ES_MIDDLE_LEFT_TAPE:
-            DB_printf("Beacon L detected First");
-
-            // Grab Current Speed
-            currentSpeed_left = GetCommandedSpeed_Left();
-            currentSpeed_right = GetCommandedSpeed_Right();
-
-            // Updated Speed with bias -> drifitng right -> Move slightly left
-            updatedSpeed_left  = ApplyBias(currentSpeed_left, bias_down);
-            updatedSpeed_right = ApplyBias(currentSpeed_right, bias_up);
-
-            // Change motor speed with updated values
-            MotorEditSpeed(updatedSpeed_left, updatedSpeed_right);
-
-            // Go wait for correction to work
-            CurrentState = WaitForMiddleTape;
-            break;
-
-          case ES_RIGHT_TAPE_ONLY:  
-            DB_printf("Middle and Right tape\n");
-
-            // Grab Current Speed
-            currentSpeed_left = GetCommandedSpeed_Left();
-            currentSpeed_right = GetCommandedSpeed_Right();
-
-            // Updated Speed with bias -> drifitng left -> Move slightly right
-            updatedSpeed_left  = ApplyBias(currentSpeed_left, bias_up);
-            updatedSpeed_right = ApplyBias(currentSpeed_right, bias_down);
-
-            // Change motor speed with updated values
-            MotorEditSpeed(updatedSpeed_left, updatedSpeed_right);
-
-            // Go wait for correction to work
-            CurrentState = WaitForMiddleTape;
-            break;
-          
-          case ES_LEFT_TAPE_ONLY:
-            DB_printf("Beacon L detected First");
-
-            // Grab Current Speed
-            currentSpeed_left = GetCommandedSpeed_Left();
-            currentSpeed_right = GetCommandedSpeed_Right();
-
-            // Updated Speed with bias -> drifitng right -> Move slightly left
-            updatedSpeed_left  = ApplyBias(currentSpeed_left, bias_down);
-            updatedSpeed_right = ApplyBias(currentSpeed_right, bias_up);
-
-            // Change motor speed with updated values
-            MotorEditSpeed(updatedSpeed_left, updatedSpeed_right);
-
-            // Go wait for correction to work
-            CurrentState = WaitForMiddleTape;
-            break;
-          
-          
-          break;
-
-          // repeat cases as required for relevant events
-          default:
-            ;
         }
-      }  // end switch on CurrentEvent
+
+        int8_t derr = err - prevErr;
+        prevErr = err;
+
+        // fixed-point PD: u = (Kp*err + Kd*derr)/den
+        int16_t u = (Kp_num * err + Kd_num * derr) / Gain_den;
+
+        int16_t left = (int16_t) baseLeft + u;
+        int16_t right = (int16_t) baseRight - u;
+
+        left = CLAMP(left, -100, 100);
+        right = CLAMP(right, -100, 100);
+
+        MotorEditSpeed((int8_t) left, (int8_t) right);
     }
     break;
-
-    case WaitForMiddleTape:
-      if (EnableFlag) {
-        switch (ThisEvent.EventType)
-        {
-          case ES_MIDDLE_TAPE_ONLY :  
-            DB_printf("Middle Tape\n");
-
-            // Reset to be back to normal speed -> Moving straigh hoepfully
-            MotorEditSpeed(currentSpeed_left, currentSpeed_right);
-
-            // Go back to wait for off course events
-            CurrentState = WaitForEvents;
-            break;
-        }
-      }
     
     break;
     // repeat state pattern as required for other states
@@ -274,18 +213,30 @@ ES_Event_t RunTapeService(ES_Event_t ThisEvent)
 /***************************************************************************
  private functions
  ***************************************************************************/
-static int8_t ApplyBias(int8_t speed, int16_t scalePercent)
-{
-    int16_t temp = ((int16_t)speed * scalePercent) / 100;
-    temp = CLAMP(temp, -100, 100);
-    return (int8_t)temp;
-}
-
 void TapeEnable() {
-  CurrentState = WaitForEvents;
-  EnableFlag = true;
+    CurrentState = WaitForEvents;
+    EnableFlag = true;
+    baseLeft = GetCommandedSpeed_Left();
+    baseRight = GetCommandedSpeed_Right();
+    prevErr = 0;
 }
 
 void TapeDisable() {
   EnableFlag = false;
+}
+
+static bool EventToErr(ES_EventType_t t, int8_t *outErr) {
+    switch (t) {
+        case ES_LEFT_TAPE_ONLY: *outErr = -2;
+            return true;
+        case ES_MIDDLE_LEFT_TAPE: *outErr = -1;
+            return true;
+        case ES_MIDDLE_TAPE_ONLY: *outErr = 0;
+            return true;
+        case ES_MIDDLE_RIGHT_TAPE: *outErr = +1;
+            return true;
+        case ES_RIGHT_TAPE_ONLY: *outErr = +2;
+            return true;
+        default: return false;
+    }
 }

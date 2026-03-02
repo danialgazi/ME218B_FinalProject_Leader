@@ -87,6 +87,8 @@ static uint8_t buckets = 0;   // Current Bucket Count returns # of tape buckets 
 static uint8_t LJunctionsSeen = 0; // number of L junction (i.e junctions where once you turn you have a direct line of sight of the bucket)
 static bool returning = false;    // Bool for whether we are going to or returning from the bucket
 static bool FirstT = true;       // BOol for which T junction we are on when moving backwards
+static uint8_t Stage = 1;        // Stage of FSM (i.e which event is suppose to happen)
+
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
  Function
@@ -133,51 +135,67 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               case ES_BACK_RIGHT_DETECTED :
                 DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_RIGHT_DETECTED\r\n");
                 // If not on first bucket
-                if (buckets != 1) {
-                  MotorStop();
-                  NextState = GT_ROTATING_CW_90;
-                  MakeTransition = true;
-                  ReturnEvent.EventType = ES_NO_EVENT;
+                if (Stage == 1) {
+                    if (buckets != 1) {
+                      MotorStop();
+                      NextState = GT_ROTATING_CW_90;
+                      MakeTransition = true;
+                      ReturnEvent.EventType = ES_NO_EVENT;
+                    }
+                    // INcrement stage
+                    Stage += 1;
                 }
                 break;
               
               // at junction righ before bucket
               case ES_BACK_LEFT_DETECTED :
                 DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_LEFT_DETECTED\r\n");
-                if (LJunctionsSeen == 0){
-                  DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_LEFT_DETECTED: LJunctionsSeen = 0\r\n");
-                  // Bucket 3 since its first L junction
-                  MotorStop();
-                  // Increment variable to let system deal with it next time.
-                  LJunctionsSeen += 1;
-                  NextState = GT_ROTATING_CCW_90;
-                  MakeTransition = true;
-                  ReturnEvent.EventType = ES_NO_EVENT;
-                  break;
-                  }
+                if (Stage == 3) {
+                    if (LJunctionsSeen == 0){
+                      DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_LEFT_DETECTED: LJunctionsSeen = 0\r\n");
+                      // Bucket 3 since its first L junction
+                      MotorStop();
+                      // Increment variable to let system deal with it next time.
+                      LJunctionsSeen += 1;
+                      NextState = GT_ROTATING_CCW_90;
+                      MakeTransition = true;
+                      ReturnEvent.EventType = ES_NO_EVENT;
+                      break;
+                      }
 
-                // Bucket 5
-                if (LJunctionsSeen == 1 && buckets == 3){
-                  DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_LEFT_DETECTED: LJunctionsSeen = 1\r\n");
-                  // Bucket 3 since its first L junction
-                  MotorStop();
-                  // Increment variable to let system deal with it next time.
-                  LJunctionsSeen = 0;
-                  NextState = GT_ROTATING_CCW_90;										;
-                  MakeTransition = true;
-                  ReturnEvent.EventType = ES_NO_EVENT;
+                    // Bucket 5
+                    if (LJunctionsSeen == 1 && buckets == 3){
+                      DB_printf("In GameTape: GT_MOVE_FWD: ES_BACK_LEFT_DETECTED: LJunctionsSeen = 1\r\n");
+                      // Bucket 3 since its first L junction
+                      MotorStop();
+                      // Increment variable to let system deal with it next time.
+                      LJunctionsSeen = 0;
+                      NextState = GT_ROTATING_CCW_90;										;
+                      MakeTransition = true;
+                      ReturnEvent.EventType = ES_NO_EVENT;
+                    }
+                    // INcrement stage
+                    Stage += 1;
                 }
                 break;
 
 
               case ES_TJUNCTION:
                 DB_printf("In GameTape: GT_MOVE_FWD: ES_TJUNCTION\r\n");
-                
-                MotorStop();
+                if (Stage == 1 || Stage == 5) {
+                    MotorStop();
 
-                NextState = GT_DISPENSING;
-                MakeTransition = true;
-                ReturnEvent.EventType = ES_NO_EVENT;
+                    NextState = GT_DISPENSING;
+                    MakeTransition = true;
+                    ReturnEvent.EventType = ES_NO_EVENT;
+                    
+                    // Increase stage
+                    if (Stage == 1) {
+                        Stage = 6;
+                    } else {
+                        Stage += 1;
+                    }
+                }
                 break;
 
               case ES_EXIT:
@@ -213,6 +231,9 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               }
               MakeTransition = true;
               ReturnEvent.EventType = ES_NO_EVENT;
+              
+              // INcrement stage
+              Stage += 1;
 			  break;
             
             case ES_EXIT:
@@ -253,6 +274,9 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               }
               MakeTransition = true;
               ReturnEvent.EventType = ES_NO_EVENT;
+
+              // INcrement stage
+              Stage += 1;
               break;
               
             case ES_EXIT:
@@ -291,6 +315,8 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
               }
+              // INcrement stage
+              Stage += 1;
               break;
             
             case ES_EXIT:
@@ -316,22 +342,26 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               
               case ES_TJUNCTION:
                 DB_printf("In GameTape: MOVE_BACKWARDS : ES_TJUNCTION\r\n");
-                MotorStop();
+                
+                // Make sure it isnt bucket 1.
+                if (buckets != 1) {
+                    MotorStop();
 
-                // Check which junction
-                if (FirstT) {   // Junction straight back from bucket
-                  DB_printf("In GameTape: MOVE_BACKWARDS : ES_TJUNCTION : First T junction\r\n");
-                  NextState = GT_ROTATING_CW_90;
-                  FirstT = false;
-                } else {    // Junction right in front of dispenser
-                  DB_printf("In GameTape: MOVE_BACKWARDS : ES_TJUNCTION : Second T junction\r\n");
-                  NextState = GT_ROTATING_CCW_90;
-                  //Reset
-                  FirstT = true;
+                    // Check which junction
+                    if (FirstT) {   // Junction straight back from bucket
+                      DB_printf("In GameTape: MOVE_BACKWARDS : ES_TJUNCTION : First T junction\r\n");
+                      NextState = GT_ROTATING_CW_90;
+                      FirstT = false;
+                    } else {    // Junction right in front of dispenser
+                      DB_printf("In GameTape: MOVE_BACKWARDS : ES_TJUNCTION : Second T junction\r\n");
+                      NextState = GT_ROTATING_CCW_90;
+                      //Reset
+                      FirstT = true;
+                    }
+                
+                    MakeTransition = true;
+                    ReturnEvent.EventType = ES_NO_EVENT;
                 }
-
-                MakeTransition = true;
-	              ReturnEvent.EventType = ES_NO_EVENT;
                 break;
               
               case ES_BACK_RIGHT_DETECTED :
@@ -350,7 +380,9 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               case ES_EXIT :
                 DB_printf("In GameTape: MOVE_BACKWARDS : ES_EXIT\r\n");
                 // Turn off any like Tape Follower stuff etc.
+                // Increment Stage
                 TapeDisable();
+                Stage += 1;
                 break;
               }
             }
@@ -401,6 +433,8 @@ void StartGameTapeFSM( ES_Event_t CurrentEvent )
    {
         CurrentState = ENTRY_STATE;
         buckets = CurrentBucketCount() + 1;
+        // Reset Stage
+        Stage = 1;
     }
     // Print which bucket we on
     DB_printf("In GameTape: GT_MOVE_FWD. Buckets: %u\r\n", buckets);
