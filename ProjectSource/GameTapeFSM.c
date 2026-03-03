@@ -220,11 +220,11 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameTape: GT_ROTATING_CW_90: ES_ENTRY\r\n");
               // Rotate Clockwise contiously
-              MotorRotateCW(90, MOTOR_SET_SPEED); // (angle, speed)
+              MotorRotateCW(0, MOTOR_SET_SPEED); // (angle, speed)
               break;
 
-            case ES_DISTANCE_MET:
-              DB_printf("In GameTape: GT_ROTATING_CW_90: ES_DISTANCE_MET\r\n");
+            case ES_MIDDLE_TAPE_ONLY:
+              DB_printf("In GameTape: GT_ROTATING_CW_90: ES_MIDDLE_TAPE_ONLY\r\n");
               MotorStop();
 
               if (returning == false) 
@@ -255,11 +255,11 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameTape: GT_ROTATING_CCW_90: ES_ENTRY\r\n");
               // Rotate Clockwise contiously
-              MotorRotateCCW(90, MOTOR_SET_SPEED); // (angle, speed)
+              MotorRotateCCW(0, MOTOR_SET_SPEED); // (angle, speed)
               break;
 
-            case ES_DISTANCE_MET:
-              DB_printf("In GameTape: GT_ROTATING_CCW_90: ES_DISTANCE_MET\r\n");
+            case ES_MIDDLE_TAPE_ONLY:
+              DB_printf("In GameTape: GT_ROTATING_CCW_90: ES_MIDDLE_TAPE_ONLY\r\n");
               MotorStop();
 
               if (returning == false) 

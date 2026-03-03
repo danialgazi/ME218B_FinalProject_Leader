@@ -285,10 +285,10 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
             
             DB_printf("In Motor Module: Run Function is Active\r\n");
             Local_RightTicks = Encoder_RightTicks();
-            Local_LeftTicks = Encoder_LeftTicks();    
+            //Local_LeftTicks = Encoder_LeftTicks();    
 
 
-            avg_Ticks = (Local_LeftTicks + Local_RightTicks)/2;
+            avg_Ticks = (Local_RightTicks);
 
             if (avg_Ticks >= targetTicks) {
                 // Stop motors

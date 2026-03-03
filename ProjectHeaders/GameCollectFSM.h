@@ -10,7 +10,7 @@
 
 // typedefs for the states
 // State definitions for use with the query function
-typedef enum { GC_MOVE_BACKWARDS, GC_COLLECTING_COAL } GameCollectState_t ;
+typedef enum { GC_MOVE_FWD, GC_MOVE_BACKWARDS, GC_COLLECTING_COAL } GameCollectState_t ;
 
 
 // Public Function Prototypes

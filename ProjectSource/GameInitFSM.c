@@ -66,7 +66,8 @@
 // and any other local defines
 
 #define ENTRY_STATE GI_ROTATING_CCW
-#define MOTOR_SET_SPEED 30
+#define MOTOR_SET_SPEED 40
+#define MOTOR_TURN_SPEED 30
 
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine, things like during
@@ -121,7 +122,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
               case ES_ENTRY : 
                 DB_printf("In GameInit: GI_ROTATING_CCW: ES_ENTRY \r\n");
                 // ROtate continously
-                MotorRotateCCW(0, MOTOR_SET_SPEED); // (angle, speed)
+                MotorRotateCCW(0, MOTOR_TURN_SPEED); // (angle, speed)
                 break;
               
               case ES_IN_ARENA_GREEN :
@@ -161,7 +162,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
               // Rotate Clockwise contiously
-              MotorRotateCW(0, MOTOR_SET_SPEED); // (angle, speed)
+              MotorRotateCW(0, MOTOR_TURN_SPEED); // (angle, speed)
               break;
 
             case ES_MIDDLE_TAPE_ONLY:
@@ -219,11 +220,11 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameInit: GI_ROTATING_CW_90: ES_ENTRY \r\n");
               // Rotate Clockwise contiously
-              MotorRotateCW(90, MOTOR_SET_SPEED); // (angle, speed)
+              MotorRotateCW(0, MOTOR_TURN_SPEED); // (angle, speed)
               break;
 
-            case ES_DISTANCE_MET:
-              DB_printf("In GameInit: GI_ROTATING_CW_90: ES_DISTANCE_MET\r\n");
+            case ES_MIDDLE_TAPE_ONLY :
+              DB_printf("In GameInit: GI_ROTATING_CW_90: ES_MIDDLE_TAPE_ONLY\r\n");
               MotorStop();
               //PostExit Condition;
               PostGamePlayHSM((ES_Event_t){ ES_INIT_DONE, 0 });

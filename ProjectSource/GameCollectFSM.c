@@ -65,7 +65,7 @@
 // define constants for the states for this machine
 // and any other local defines
 
-#define ENTRY_STATE GC_MOVE_BACKWARDS
+#define ENTRY_STATE GC_MOVE_FWD
 #define MOTOR_SET_SPEED 30
 // Initalize timers
 #define COLLECTOR_TIMER 5
@@ -109,6 +109,37 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
 
    switch ( CurrentState )
    {
+       case GC_MOVE_FWD : 
+         DB_printf("In GameCollect: GC_MOVE_FWD\r\n");
+         
+         if(CurrentEvent.EventType != ES_NO_EVENT) //If an event is active
+            {
+            switch (CurrentEvent.EventType) {
+                case ES_ENTRY: 
+                    DB_printf("In GameTape: GT_MOVE_FWD: ES_ENTRY\r\n");
+                    // Enable Tape Follow
+                    TapeEnable();
+                    // Move Forward Contioulsy
+                    MotorMoveForward(0, MOTOR_SET_SPEED); // (angle, speed)
+                    break;
+                    
+                case ES_TJUNCTION :
+                    DB_printf("In GameTape: GT_MOVE_FWD: ES_TJUNCTION\r\n");
+                    MotorStop();
+
+                    NextState = GC_MOVE_BACKWARDS;
+                    MakeTransition = true;
+                    ReturnEvent.EventType = ES_NO_EVENT;
+                    break;
+                
+                case ES_EXIT:
+                    DB_printf("In GameTape: GT_MOVE_FWD: ES_EXIT\r\n");
+                    // Turn Off Tape Follow Service
+                    TapeDisable();
+                    break;
+            }
+         }
+         
        case GC_MOVE_BACKWARDS : 
          DB_printf("In GameCollect: GC_MOVE_BACKWARDS\r\n");
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
@@ -121,7 +152,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                 TapeEnable();
                 
                 // Movebackward X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorMoveBackward(50, MOTOR_SET_SPEED); // (angle, speed)
+                MotorMoveBackward(200, MOTOR_SET_SPEED); // (angle, speed)
                 break;
               
                 // Once we reach dsired distance -> Posted by motor module

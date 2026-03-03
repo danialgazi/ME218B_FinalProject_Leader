@@ -36,7 +36,7 @@
 #define CLAMP(x, lo, hi)  (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
 // PD gains (start small)
-#define Kp_num  18    // numerator for fixed-point gain
+#define Kp_num  25    // numerator for fixed-point gain
 #define Kd_num  25
 #define Gain_den 10   // denominator
 
