@@ -71,11 +71,12 @@
 #if NUM_SERVICES > 2
 // the header file with the public function prototypes
 #define SERV_2_HEADER "TestHarnessService.h"
-// the name of the Init function
 #define SERV_2_INIT InitTestHarnessService
-// the name of the run function
 #define SERV_2_RUN RunTestHarnessService
-// How big should this services Queue be?
+//#define SERV_2_HEADER "TemplateService.h"
+//#define SERV_2_INIT InitTemplateService
+//#define SERV_2_RUN RunTemplateService
+
 #define SERV_2_QUEUE_SIZE 3
 #endif
 

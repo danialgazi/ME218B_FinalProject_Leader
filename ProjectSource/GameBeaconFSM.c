@@ -184,7 +184,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               if (returning == false && first)  // Going for cloest beacon
               {
                 //Enable Tape Follow for this Event
-                TapeEnable();
+                //TapeEnable();
                 
                 // Move Forward Cuntil you reach half way, calculate but about 460 mm
                 MotorMoveForward(460, MOTOR_SET_SPEED);  // (distane, speed)
@@ -192,7 +192,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
                 first = false;
               } else if (returning == false && first == false) {   // Going for second beacon
                 //Enable Tape Follow for this Event
-                TapeEnable();
+                //TapeEnable();
                 
                 MotorMoveForward(1400, MOTOR_SET_SPEED);  // (distane, speed)
                 // Reset first
@@ -301,7 +301,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               case ES_ENTRY : 
                 DB_printf("In GameBeacon: GB_MOVE_BACKWARDS: ES_ENTRY\r\n");
                 if (FirstT == false) {
-                  TapeEnable();
+                  //TapeEnable();
                 }
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
                 MotorMoveBackward(0, MOTOR_SET_SPEED); // (distance speed)

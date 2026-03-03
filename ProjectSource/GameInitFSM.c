@@ -138,7 +138,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                 break;
 
               case ES_IN_ARENA_BLUE :
-                DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_GREEN \r\n");
+                DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_BLUE \r\n");
                 //Stop Motor
                 MotorStop();
                 //Send command to servo to raise Blue Flag
@@ -161,13 +161,13 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
-              DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
+              DB_printf("In GameInit: GI_ROTATING_CCW: ES_ENTRY \r\n");
               // Rotate Clockwise contiously
               MotorRotateCCW(0, MOTOR_TURN_SPEED); // (angle, speed)
               break;
 
             case ES_MIDDLE_TAPE_ONLY:
-              DB_printf("In GameInit: GI_ROTATING_CW: ES_MIDDLE_TAPE_ONLY:\r\n");
+              DB_printf("In GameInit: GI_ROTATING_CCW: ES_MIDDLE_TAPE_ONLY:\r\n");
               MotorStop();
 
               NextState = GI_MOVE_FWD;
@@ -191,7 +191,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
               DB_printf("In GameInit: GI_MOVE_FWD: ES_ENTRY \r\n");
               // Move Forward Contioulsy
               MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
-              TapeEnable();
+              TapeEnable(0);
               break;
 
             case ES_TJUNCTION:

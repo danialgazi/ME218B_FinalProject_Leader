@@ -31,8 +31,6 @@
 #include "Motor_HAL.h"
 
 /*----------------------------- Module Defines ----------------------------*/
-#define bias_up 105
-#define bias_down 95
 #define CLAMP(x, lo, hi)  (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
 // PD gains (start small)
@@ -41,13 +39,19 @@
 #define Gain_den 10   // denominator
 
 #define U_MAX 5
+
+typedef enum {
+  TAPE_DIR_FWD = 0,
+  TAPE_DIR_REV = 1
+} TapeDir_t;
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine.They should be functions
    relevant to the behavior of this state machine
  */
-void TapeEnable();
+void TapeEnable(uint8_t dir);
 void TapeDisable();
 static bool EventToErr(ES_EventType_t t, int8_t *outErr);
+static TapeDir_t TapeDir = TAPE_DIR_FWD;
 
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well.
@@ -200,6 +204,10 @@ ES_Event_t RunTapeService(ES_Event_t ThisEvent)
         // Clamp you to not over correct
         u = CLAMP(u, -U_MAX, U_MAX);
         
+        if (TapeDir == TAPE_DIR_REV) {
+            u = -u;
+        }
+        
         int16_t left = (int16_t) baseLeft + u;
         int16_t right = (int16_t) baseRight - u;
 
@@ -222,16 +230,28 @@ ES_Event_t RunTapeService(ES_Event_t ThisEvent)
   }                                   // end switch on Current State
   return ReturnEvent;
 }
-
 /***************************************************************************
  private functions
  ***************************************************************************/
-void TapeEnable() {
+void TapeEnable(uint8_t dir) {
     CurrentState = WaitForEvents;
     EnableFlag = true;
+
+    // Set direction
+    if (dir == 0) {
+        TapeDir = TAPE_DIR_FWD;
+    } else {
+        TapeDir = TAPE_DIR_REV;
+    }
+
     baseLeft = GetCommandedSpeed_Left();
     baseRight = GetCommandedSpeed_Right();
+
     prevErr = 0;
+
+    // Force first write
+    old_Left = 1000;
+    old_Right = 1000;
 }
 
 void TapeDisable() {

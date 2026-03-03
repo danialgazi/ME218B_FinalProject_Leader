@@ -326,7 +326,7 @@ static void moveDistance_mm(uint32_t distance_angle, bool turning)
     Encoder_Reset();
 
     // Allow the run service to start
-    active = true;
+    //active = true;
 
     if (turning == false) {
         // Calaculte targegt distance in terms of ticks

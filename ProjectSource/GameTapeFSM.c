@@ -126,7 +126,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               case ES_ENTRY:
                 DB_printf("In GameTape: GT_MOVE_FWD: ES_ENTRY\r\n");
                 // Enable Tape Follow
-                TapeEnable();
+                TapeEnable(0);
                 // Move Forward Contioulsy
                 MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
                 break;
@@ -338,7 +338,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               case ES_ENTRY : 
                 DB_printf("In GameTape: MOVE_BACKWARDS: ES_ENTRY\r\n");
                 // Enable Tape FOllow
-                TapeEnable();
+                TapeEnable(1);
                 
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
                 MotorMoveBackward(0, MOTOR_SET_SPEED); // (distance, speed)

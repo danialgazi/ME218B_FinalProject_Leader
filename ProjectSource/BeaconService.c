@@ -172,7 +172,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
         case ES_BEACON_G_DETECTED:  
           DB_printf("Beacon Service: Beacon G detected First\r\n");
           //FirstBeacon = 1;
-          //CurrentState = WaitForSecondBeacon;
+          //CurrentState = Chill_State;
           
           // For Check POint -> Move Forward 200 mm
           //MotorMoveForward(200, 98);
@@ -194,7 +194,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
         {
           DB_printf("Beacon Service: Beacon L detected First\r\n");
           FirstBeacon = 3;
-          //CurrentState = WaitForSecondBeacon;
+          CurrentState = Chill_State;
           DB_printf("BeaconService: Sending Arena Green\r\n");
           // Post to GamePLayHSM
           ES_Event_t Arena = {.EventType = ES_IN_ARENA_GREEN, .EventParam = 0};
@@ -208,7 +208,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
         case ES_BEACON_R_DETECTED: {
           DB_printf("Beacon Service: Beacon R detected First\r\n");
           FirstBeacon = 4;
-          //CurrentState = WaitForSecondBeacon;
+          CurrentState = Chill_State;
           
           DB_printf("BeaconService: Sending Arena BLUE\r\n");
           // Post to GamePLayHSM

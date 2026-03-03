@@ -118,7 +118,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                 case ES_ENTRY: 
                     DB_printf("In GameTape: GT_MOVE_FWD: ES_ENTRY\r\n");
                     // Enable Tape Follow
-                    TapeEnable();
+                    TapeEnable(0);
                     // Move Forward Contioulsy
                     MotorMoveForward(0, MOTOR_SET_SPEED); // (angle, speed)
                     break;
@@ -150,15 +150,18 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
               case ES_ENTRY : 
                 DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_ENTRY\r\n");
                 // Enable Tape Follow
-                TapeEnable();
+                TapeEnable(1);
                 
                 // Movebackward X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorMoveBackward(200, MOTOR_SET_SPEED); // (angle, speed)
+                MotorMoveBackward(0, MOTOR_SET_SPEED); // (angle, speed)
+                
+                // Start Backwards -> 10 seconds
+                ES_Timer_InitTimer(COLLECTOR_TIMER, 10000); 
                 break;
               
                 // Once we reach dsired distance -> Posted by motor module
-              case ES_DISTANCE_MET :
-                DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_DISTANCE_MET\r\n");
+              case ES_TIMEOUT :
+                DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_TIMEOUT\r\n");
                 //Stop Motor
                 MotorStop();
 

@@ -24,7 +24,7 @@ bool InitTapeService(uint8_t Priority);
 bool PostTapeService(ES_Event_t ThisEvent);
 ES_Event_t RunTapeService(ES_Event_t ThisEvent);
 
-void TapeEnable();
+void TapeEnable(uint8_t dir);
 void TapeDisable();
 #endif /* BeaconService */
 
