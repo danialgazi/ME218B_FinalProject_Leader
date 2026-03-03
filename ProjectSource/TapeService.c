@@ -36,11 +36,11 @@
 #define CLAMP(x, lo, hi)  (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
 // PD gains (start small)
-#define Kp_num  12    // numerator for fixed-point gain
+#define Kp_num  18    // numerator for fixed-point gain
 #define Kd_num  25
 #define Gain_den 10   // denominator
 
-#define U_MAX 35
+#define U_MAX 5
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine.They should be functions
    relevant to the behavior of this state machine
@@ -70,6 +70,10 @@ static int8_t baseLeft = 0;
 static int8_t baseRight = 0;
 
 static int8_t prevErr = 0;
+
+// Variables for not spamming print
+volatile int16_t old_Left = 1000;        // Impossibe inital value
+volatile int16_t old_Right = 1000;       // Impossible Inital value
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -201,8 +205,15 @@ ES_Event_t RunTapeService(ES_Event_t ThisEvent)
 
         left = CLAMP(left, -100, 100);
         right = CLAMP(right, -100, 100);
-
-        MotorEditSpeed((int8_t) left, (int8_t) right);
+        
+        // Prevent spamming of motor edit speed
+        if (old_Left != left || old_Right != right) {
+            MotorEditSpeed((int8_t) left, (int8_t) right);
+            
+            // Reset variables
+            old_Left = left;
+            old_Right = right;
+        }
     }
     break;
     // repeat state pattern as required for other states
@@ -230,14 +241,19 @@ void TapeDisable() {
 static bool EventToErr(ES_EventType_t t, int8_t *outErr) {
     switch (t) {
         case ES_LEFT_TAPE_ONLY: *outErr = -2;
+            DB_printf("In Tape Service: ES_LEFT_TAPE_ONLY\r\n");
             return true;
         case ES_MIDDLE_LEFT_TAPE: *outErr = -1;
+            DB_printf("In Tape Service: ES_MIDDLE_LEFT_TAPE\r\n");
             return true;
         case ES_MIDDLE_TAPE_ONLY: *outErr = 0;
+            DB_printf("In Tape Service: ES_MIDDLE_TAPE_ONLY\r\n");
             return true;
         case ES_MIDDLE_RIGHT_TAPE: *outErr = +1;
+            DB_printf("In Tape Service: ES_MIDDLE_RIGHT_TAPE\r\n");
             return true;
         case ES_RIGHT_TAPE_ONLY: *outErr = +2;
+            DB_printf("In Tape Service: ES_RIGHT_TAPE_ONLY\r\n");
             return true;
         default: return false;
     }

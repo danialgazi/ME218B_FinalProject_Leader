@@ -91,6 +91,7 @@ bool InitBeaconService(uint8_t Priority)
   // put us into the Initial PseudoState
   CurrentState = InitBeaconState;
   
+  MotorStop();
   //DB_printf("Check Check Check\n");
   
   // post the initial transition event

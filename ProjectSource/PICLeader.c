@@ -93,6 +93,10 @@ bool InitPICLeaderService(uint8_t Priority)
   // init timer at chosen rate
   ES_Timer_InitTimer(QUERY_TIMER, 20);  // 20 ms for now
   ThisEvent.EventType = ES_INIT;
+  
+  // Intalize encoder
+  EncoderInit();
+          
   if (ES_PostToService(MyPriority, ThisEvent) == true)
   {
     return true;
@@ -128,9 +132,16 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
     ES_Event_t TapeEvt;
     TapeEvt.EventType = FrontTapeEventFromCode(ThisCode);
     if (TapeEvt.EventType != ES_NO_EVENT) {
+        //DB_printf("PICLeader: Posting TapeEvt type = %d\n\r",TapeEvt.EventType);
         PostTapeService(TapeEvt);
     }
-
+    
+    
+    // test for NUM of encoder ticks per one revolution
+    uint32_t Current_Left = Encoder_LeftTicks();
+    uint32_t Current_Right = Encoder_RightTicks();
+    DB_printf("PICLeader: LeftCount = %d  RightCount = %d\n\r", Current_Left, Current_Right);
+    
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
   

@@ -141,9 +141,10 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                       NextState = GT_ROTATING_CW_90;
                       MakeTransition = true;
                       ReturnEvent.EventType = ES_NO_EVENT;
+                    
+                      // INcrement stage
+                      Stage += 1;
                     }
-                    // INcrement stage
-                    Stage += 1;
                 }
                 break;
               
@@ -160,6 +161,9 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                       NextState = GT_ROTATING_CCW_90;
                       MakeTransition = true;
                       ReturnEvent.EventType = ES_NO_EVENT;
+                      
+                      // INcrement stage
+                      Stage += 1;
                       break;
                       }
 
@@ -361,6 +365,9 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                 
                     MakeTransition = true;
                     ReturnEvent.EventType = ES_NO_EVENT;
+                    
+                    // Increment Stage
+                    Stage += 1;
                 }
                 break;
               
@@ -374,15 +381,17 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
                   //PostExitCondtion
                   PostGamePlayHSM((ES_Event_t){ ES_TAPE_BUCKET_DONE, 0 });
                   ReturnEvent.EventType = ES_NO_EVENT;
+                  
+                  // Increment Stage
+                  Stage += 1;
                 }
                 break;
 
               case ES_EXIT :
                 DB_printf("In GameTape: MOVE_BACKWARDS : ES_EXIT\r\n");
                 // Turn off any like Tape Follower stuff etc.
-                // Increment Stage
+               
                 TapeDisable();
-                Stage += 1;
                 break;
               }
             }
