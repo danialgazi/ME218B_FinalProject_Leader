@@ -65,9 +65,10 @@
 // define constants for the states for this machine
 // and any other local defines
 
-#define ENTRY_STATE GI_ROTATING_CCW
+#define ENTRY_STATE GI_ROTATING_CW
 #define MOTOR_SET_SPEED 40
 #define MOTOR_TURN_SPEED 30
+#define MOTOR_BEACON_TURN_SPEED 25
 
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine, things like during
@@ -108,8 +109,8 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
 
    switch ( CurrentState )
    {
-       case GI_ROTATING_CCW :       // If current state is state one
-         DB_printf("In GameInit: GI_ROTATING_CCW\r\n");
+       case GI_ROTATING_CW :       // If current state is state one
+         DB_printf("In GameInit: GI_ROTATING_CW\r\n");
          // Execute During function for state one. ES_ENTRY & ES_EXIT are
          // processed here allow the lower level state machines to re-map
          // or consume the event
@@ -120,29 +121,29 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
-                DB_printf("In GameInit: GI_ROTATING_CCW: ES_ENTRY \r\n");
+                DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
                 // ROtate continously
-                MotorRotateCCW(0, MOTOR_TURN_SPEED); // (angle, speed)
+                MotorRotateCW(0, MOTOR_BEACON_TURN_SPEED); // (angle, speed)
                 break;
               
               case ES_IN_ARENA_GREEN :
-                DB_printf("In GameInit: GI_ROTATING_CCW: ES_IN_ARENA_GREEN \r\n");
+                DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_GREEN \r\n");
                 //Stop Motor
                 MotorStop();
                 //Send command to servo to raise Green Flag
 
-                NextState = GI_ROTATING_CW;
+                NextState = GI_ROTATING_CCW;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
 
               case ES_IN_ARENA_BLUE :
-                DB_printf("In GameInit: GI_ROTATING_CCW: ES_IN_ARENA_GREEN \r\n");
+                DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_GREEN \r\n");
                 //Stop Motor
                 MotorStop();
                 //Send command to servo to raise Blue Flag
 
-                NextState = GI_ROTATING_CW;
+                NextState = GI_ROTATING_CCW;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
                 break;
@@ -153,8 +154,8 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
          }
        break;
 
-      case GI_ROTATING_CW : 
-        DB_printf("In GameInit: GI_ROTATING_CW\r\n");
+      case GI_ROTATING_CCW : 
+        DB_printf("In GameInit: GI_ROTATING_CCW\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
@@ -162,7 +163,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             case ES_ENTRY:
               DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
               // Rotate Clockwise contiously
-              MotorRotateCW(0, MOTOR_TURN_SPEED); // (angle, speed)
+              MotorRotateCCW(0, MOTOR_TURN_SPEED); // (angle, speed)
               break;
 
             case ES_MIDDLE_TAPE_ONLY:

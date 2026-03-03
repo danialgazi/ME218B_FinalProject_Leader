@@ -197,13 +197,13 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
         DB_printf("\n\r\n");
         DB_printf("TEST: Drive reverse @ half speed \n\r");
       } else if (ThisEvent.EventParam == 'c') {    // Rotate clockwise
-        motorSetSpeed(MOTOR_LEFT, 100);
-        motorSetSpeed(MOTOR_RIGHT, -100);
+        motorSetSpeed(MOTOR_LEFT, 30);
+        motorSetSpeed(MOTOR_RIGHT, -30);
         DB_printf("\n\r\n");
         DB_printf("TEST: Rotate CW \n\r");
       } else if (ThisEvent.EventParam == 't') {    // Rotate counter-clockwise
-        motorSetSpeed(MOTOR_LEFT, -100);
-        motorSetSpeed(MOTOR_RIGHT, 100);
+        motorSetSpeed(MOTOR_LEFT, -30);
+        motorSetSpeed(MOTOR_RIGHT, 30);
         DB_printf("\n\r\n");
         DB_printf("TEST: Rotate CCW \n\r");
       } else if (ThisEvent.EventParam == 's') {    // Stop drive motors

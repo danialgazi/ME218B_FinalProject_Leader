@@ -10,7 +10,7 @@
 
 // typedefs for the states
 // State definitions for use with the query function
-typedef enum { GI_ROTATING_CCW, GI_ROTATING_CW, GI_MOVE_FWD, GI_ROTATING_CW_90 } GameInitState_t ;
+typedef enum { GI_ROTATING_CW, GI_ROTATING_CCW, GI_MOVE_FWD, GI_ROTATING_CW_90 } GameInitState_t ;
 
 
 // Public Function Prototypes
