@@ -139,6 +139,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                     break;
             }
          }
+         break;
          
        case GC_MOVE_BACKWARDS : 
          DB_printf("In GameCollect: GC_MOVE_BACKWARDS\r\n");
