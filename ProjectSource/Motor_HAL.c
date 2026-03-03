@@ -43,10 +43,10 @@
 static volatile int32_t LeftTicks  = 0;
 static volatile int32_t RightTicks = 0;
 
-// Set OCxRS channels for Pins 1 and 2 on each motor
+// Set OCxRS channels for each motor
 static MotorSetup_t Motors[] = {
-  {&OC4RS, &OC1RS},   // Left Motor (index 0)
-  {&OC2RS, &OC3RS}    // Right Motor (index 1)
+  {&OC4RS},   // Left Motor (index 0)
+  {&OC3RS}    // Right Motor (index 1)
 };
 
 
@@ -65,7 +65,12 @@ static MotorSetup_t Motors[] = {
   None
 
  Description
-  Takes in motor (left or right) and sets the speed accordingly.
+  Takes in motor (left or right) and sets the speed accordingly. 
+  This drive brake method uses 1 PWM pin and 1 I/O pin per motor.
+  FORWARD: I/O pin is set to high, so drive happens during low-portion
+  of duty cycle
+  REVERSE: I/O pin is set to low, so drive happens during high-portion 
+  of duty cycle
 
  Notes
 
@@ -80,23 +85,48 @@ void motorSetSpeed(Motor_t whichMotor, int8_t dutyCycle) {
   if (dutyCycle < -100) dutyCycle = -100; // Min DC = -100%
 
   // Set speed from duty cycle
-  uint32_t speed = (int32_t)((PR2 * abs(dutyCycle)) / 100);
+  uint32_t fwdSpeed = (int32_t)((PR2 * abs(100 - dutyCycle)) / 100);
+  uint32_t reverseSpeed = (int32_t)((PR2 * abs(dutyCycle)) / 100);
 
   // Make a pointer to the chosen motor's pin addresses
   const MotorSetup_t *currentMotor = &Motors[whichMotor];
 
   // Set motor direction and speed
-  if (dutyCycle > 0) {            // Forward
-    *currentMotor->pin1_OCxRS = speed;
-    *currentMotor->pin2_OCxRS = 0;
+  switch(whichMotor) {
+    case MOTOR_LEFT:
+    {
+      if (dutyCycle > 0) {            // Forward
+        *currentMotor->pin_OCxRS = fwdSpeed;
+        LATBbits.LATB3 = 1;
 
-  } else if (dutyCycle == 0) {    // Stop
-    *currentMotor->pin1_OCxRS = 0;
-    *currentMotor->pin2_OCxRS = 0;
+      } else if (dutyCycle == 0) {    // Stop
+        *currentMotor->pin_OCxRS = 0;
+        LATBbits.LATB3 = 0;
+      } else {                        // Reverse
+        *currentMotor->pin_OCxRS = reverseSpeed;
+        LATBbits.LATB3 = 0;
+      }
+    }
+    break;
 
-  } else {                        // Reverse
-    *currentMotor->pin1_OCxRS = 0;
-    *currentMotor->pin2_OCxRS = speed;
+    case MOTOR_RIGHT:
+    {
+      if (dutyCycle > 0) {            // Forward
+        *currentMotor->pin_OCxRS = fwdSpeed;
+        LATBbits.LATB11 = 1;
+
+      } else if (dutyCycle == 0) {    // Stop
+        *currentMotor->pin_OCxRS = 0;
+        LATBbits.LATB11 = 0;
+      } else {                        // Reverse
+        *currentMotor->pin_OCxRS = reverseSpeed;
+        LATBbits.LATB11 = 0;
+      }
+    }
+    break;
+
+    default:
+      ;
   }
 
 }
@@ -149,32 +179,22 @@ void motorInit(void) {
   Each pin uses a diff OCx.
   */
 
-  // Turn off OC1-OC4 during setup
-  OC1CONbits.ON = 0; 
-  OC2CONbits.ON = 0; 
+  // Turn off OC 3 and 4 during setup
   OC3CONbits.ON = 0; 
   OC4CONbits.ON = 0; 
 
-  // Set OC1-OC4 as PWM mode
-  OC1CONbits.OCM = 0b110;   
-  OC2CONbits.OCM = 0b110;
+  // Set OC3 and OC4 as PWM mode
   OC3CONbits.OCM = 0b110;
   OC4CONbits.OCM = 0b110;
 
-  // Use timer 2 for OC1-OC4
-  OC1CONbits.OCTSEL = 0;
-  OC2CONbits.OCTSEL = 0;
+  // Use timer 2 for OC 3 and 4
   OC3CONbits.OCTSEL = 0;
   OC4CONbits.OCTSEL = 0;
 
-  // Initialize OCxR and OCxRS for 1-4
-  OC1R = 0;
-  OC2R = 0;
+  // Initialize OCxR and OCxRS for 3 and 4
   OC3R = 0;
   OC4R = 0;
 
-  OC1RS = 0;
-  OC2RS = 0;
   OC3RS = 0;
   OC4RS = 0;
 
@@ -188,13 +208,9 @@ void motorInit(void) {
   */
 
   RPB2R = 0b0101;     // Map OC4 to RB2 (Left Motor Pin 1)
-  RPB3R = 0b0101;     // Map OC1 to RB3 (Left Motor Pin 2)
   RPB10R = 0b0101;    // Map OC3 to RB10 (Right Motor Pin 1)
-  RPB11R = 0b0101;    // Map OC2 to RB11 (Right Motor Pin 2)
 
-  // Turn on OC1-OC4 to finish setup
-  OC1CONbits.ON = 1;
-  OC2CONbits.ON = 1;
+  // Turn on OC3 and OC4 to finish setup
   OC3CONbits.ON = 1;
   OC4CONbits.ON = 1;
 }

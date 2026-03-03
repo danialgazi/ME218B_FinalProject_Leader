@@ -28,8 +28,7 @@ typedef enum {
 } Motor_t;
 
 typedef struct {
-  volatile uint32_t * const pin1_OCxRS;       // Motor Pin1 duty cycle OC
-  volatile uint32_t * const pin2_OCxRS;        // Motor Pin2 duty cycle OC
+  volatile uint32_t * const pin_OCxRS;       // Motor Pin duty cycle OC
 } MotorSetup_t;
 
 // ******************** PUBLIC FUNCTIONS ***********************

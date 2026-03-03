@@ -58,6 +58,7 @@
       <itemPath>ProjectHeaders/MotorModule.h</itemPath>
       <itemPath>ProjectHeaders/BeaconService.h</itemPath>
       <itemPath>ProjectHeaders/TapeService.h</itemPath>
+      <itemPath>ProjectHeaders/Servo_HAL.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -90,6 +91,7 @@
       <itemPath>ProjectSource/BeaconService.c</itemPath>
       <itemPath>ProjectSource/TemplateService.c</itemPath>
       <itemPath>ProjectSource/TapeService.c</itemPath>
+      <itemPath>ProjectSource/Servo_HAL.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
