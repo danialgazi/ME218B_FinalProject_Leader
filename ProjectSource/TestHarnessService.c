@@ -367,6 +367,13 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
             servoSetAngle(SERVO_ARM, 180);
             DB_printf("\n\rTEST: Set servo flag to 180 deg\n\r");
             break;
+
+          case '/' :    // Speed control on arm servo with param = angle
+            ES_Event_t ServoArmTestEvent;
+            ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
+            ServoArmTestEvent.EventParam = 90;
+            DB_printf("\n\rTEST: Speed control on arm servo\n\r");
+            break;
           
 
         default:

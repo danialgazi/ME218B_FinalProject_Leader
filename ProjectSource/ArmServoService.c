@@ -24,8 +24,14 @@
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "ArmServoService.h"
+#include "Servo_HAL.h"
 
 /*----------------------------- Module Defines ----------------------------*/
+#define DEADBAND_ANGLE 2   // [degrees] allowable error, to filter noise
+#define SLOW_ZONE      10  // [degrees] dist from target angle before starting to slow down
+#define MAX_SPEED      10  // [degrees/tick] = degrees per timeout (100 ms)
+#define SLOW_SPEED     1   // speed to turn servo while in slow zone
+#define SPEED_TIMER_PERIOD 100  // [ms], timer period
 
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this service.They should be functions
@@ -35,6 +41,10 @@
 /*---------------------------- Module Variables ---------------------------*/
 // with the introduction of Gen2, we need a module level Priority variable
 static uint8_t MyPriority;
+
+static int16_t targetAngle = 0;
+static int16_t currentAngle = 0;
+static int16_t currentSpeed = 0;
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -63,6 +73,9 @@ bool InitArmServoService(uint8_t Priority)
   /********************************************
    in here you write your initialization code
    *******************************************/
+
+  InitServos();
+
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
   if (ES_PostToService(MyPriority, ThisEvent) == true)
@@ -112,7 +125,7 @@ bool PostArmServoService(ES_Event_t ThisEvent)
  Notes
 
  Author
-   J. Edward Carryer, 01/15/12, 15:23
+   Dani Algazi, 3/04/26, 00:56
 ****************************************************************************/
 ES_Event_t RunArmServoService(ES_Event_t ThisEvent)
 {
@@ -121,6 +134,57 @@ ES_Event_t RunArmServoService(ES_Event_t ThisEvent)
   /********************************************
    in here you write your service code
    *******************************************/
+
+  switch(ThisEvent.EventType) {
+    case ES_NEW_SERVO_ANGLE_REQUESTED: 
+    {
+      targetAngle = ThisEvent.EventParam;
+      ES_TimerInit(SERVO_SPEED_TIMER, SPEED_TIMER_PERIOD);
+    }
+    break;
+
+    case ES_TIMEOUT:    // Speed timer expires
+    {
+      int16_t angleDiff = targetAngle - currentAngle;
+      uint16_t absDiff = abs(angleDiff);
+      int8_t dir = (angleDiff > 0) ? 1: -1;  // direction = 1 if diff > 0, -1 if diff < 0
+
+      if (absDiff > SLOW_ZONE) {  // far from slow zone -> speed up
+        currentSpeed += 1;
+      } else {                    // within slow zone -> slow down
+        // Stop if within deadband
+        if (absDiff < DEADBAND_ANGLE) {
+          currentSpeed = 0;
+          break;       // exit early and don't restart timer
+        } else {
+          currentSpeed -= 1;
+          if (currentSpeed < SLOW_SPEED) currentSpeed = SLOW_SPEED;
+        }
+      }
+      // Cap speed to maximum and to never exceed error
+      if (currentSpeed > MAX_SPEED) currentSpeed = MAX_SPEED;
+      if (currentSpeed > absDiff) currentSpeed = absDiff;
+
+      // Set the speed with sign
+      currentAngle += dir * currentSpeed;
+
+      // Tell the servo to move to the angle
+      setServoAngle(SERVO_ARM, currentAngle);  // speed up
+
+      // Restart the timer
+      ES_Timer_InitTimer(SERVO_SPEED_TIMER, SPEED_TIMER_PERIOD);
+    }
+    break;
+
+    default:
+      ;
+  }
+}
+
+
+
+
+
   return ReturnEvent;
 }
 

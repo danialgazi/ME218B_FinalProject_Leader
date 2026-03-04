@@ -161,11 +161,11 @@
 // These are the definitions for Service 9
 #if NUM_SERVICES > 9
 // the header file with the public function prototypes
-#define SERV_9_HEADER "TestHarnessService9.h"
+#define SERV_9_HEADER "ArmServoService.h"
 // the name of the Init function
-#define SERV_9_INIT InitTestHarnessService9
+#define SERV_9_INIT InitArmServoService
 // the name of the run function
-#define SERV_9_RUN RunTestHarnessService9
+#define SERV_9_RUN RunArmServoService
 // How big should this services Queue be?
 #define SERV_9_QUEUE_SIZE 3
 #endif
@@ -300,7 +300,11 @@ typedef enum
   ES_IN_ARENA_BLUE,
           
    // -------- Motor Module Events -------- //           
-   ES_DISTANCE_MET       
+   ES_DISTANCE_MET,
+   
+   // -------- Servo Events -------- //
+   ES_NEW_SERVO_ANGLE_REQUESTED
+   
 }ES_EventType_t;
 
 /****************************************************************************/
@@ -354,7 +358,7 @@ typedef enum
 //#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
 //#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
 #define TIMER7_RESP_FUNC PostMotorModuleService // Timer for polling to see if we have met the distance
-#define TIMER8_RESP_FUNC TIMER_UNUSED
+#define TIMER8_RESP_FUNC PostArmServoService      // Timer for arm servo speed control
 #define TIMER9_RESP_FUNC TIMER_UNUSED
 #define TIMER10_RESP_FUNC TIMER_UNUSED
 #define TIMER11_RESP_FUNC TIMER_UNUSED
@@ -376,4 +380,5 @@ typedef enum
 #define COLLECTOR_TIMER 5
 #define DISPENSING_TIMER 6
 #define DistanceTimer 7
+#define SERVO_SPEED_TIMER 8
 #endif /* ES_CONFIGURE_H */
