@@ -22,43 +22,43 @@
 #include <stdbool.h> 
 #include <stdint.h>
 
-// typedef enum { 
-//   SERVO_ = 0,   // Robot's left motor
-//   MOTOR_RIGHT = 1   // Robot's right motor
-// } Motor_t;
+typedef enum { 
+  SERVO_ARM = 0,      
+  SERVO_PADDLE = 1,  
+  SERVO_FLAG = 2
+} Servo_t;
 
-// typedef struct {
-//   volatile uint32_t * const pin1_OCxRS;       // Motor Pin1 duty cycle OC
-//   volatile uint32_t * const pin2_OCxRS;        // Motor Pin2 duty cycle OC
-// } MotorSetup_t;
+typedef struct {
+  volatile uint32_t * const pin_OCxRS;   // Servo Pin duty cycle OC
+} ServoSetup_t;
+
 
 // ******************** PUBLIC FUNCTIONS ***********************
 
 /****************************************************************************
  Function
-  motorSetSpeed
+  servoSetAngle
 
  Parameters
-  Motor_t motor (MOTOR_LEFT or MOTOR_RIGHT), dutyCycle (unsigned).
-  DC < 0: backwards
-  DC = 0: stopped
-  DC > 0: forwards
+  Servo_t servo (SERVO_ARM, SERVO_PADDLE, or SERVO_FLAG), angle (unsigned).
+  Arm servo range: 0-270 deg
+  Other servos (micro): 0-180 deg
 
  Returns
   None
 
  Description
-  Takes in motor (left or right) and sets the duty cycle accordingly.
+  Takes in servo motor and angle and sets the appropriate motor to that angle
    
 Example
-  motorSetSpeed(MOTOR_LEFT, -20);
+  servoSetAngle(SERVO_ARM, 210);
 ****************************************************************************/
-// void motorSetSpeed(Motor_t whichMotor, int8_t dutyCycle);
+void servoSetAngle(Servo_t whichServo, int16_t angle);
 
 
 /****************************************************************************
  Function
-  motorInit
+  servoInit
 
  Parameters
   None
@@ -72,7 +72,6 @@ Example
 Example
   
 ****************************************************************************/
-// void motorInit(void);
+void servoInit(void);
 
-
-#endif //Motor_HAL defined
+#endif //Servo_HAL defined

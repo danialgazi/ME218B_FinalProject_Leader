@@ -26,6 +26,7 @@
 #include "TestHarnessService.h"
 #include "dbprintf.h"
 #include "Motor_HAL.h"
+#include "Servo_HAL.h"
 #include "BeaconService.h"
 #include "GamePlayHSM.h"
 
@@ -70,6 +71,9 @@ bool InitTestHarnessService(uint8_t Priority)
 
   // Init the motors
   motorInit();
+
+  // Init the servos
+  servoInit();
   
   // When doing testing, it is useful to announce just which program
   // is running.
@@ -332,7 +336,23 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
             DB_printf("\n\rTEST: Tape-follow stopped\n\r");
             break;
             
-            
+          
+          // Servo testing
+          case 'z' :
+            servoSetAngle(SERVO_FLAG, 0);
+            DB_printf("\n\rTEST: Set servo flag to 0 deg\n\r");
+            break;
+          
+          case 'x' :
+            servoSetAngle(SERVO_FLAG, 90);
+            DB_printf("\n\rTEST: Set servo flag to 90 deg\n\r");
+            break;
+
+          case 'c' :
+            servoSetAngle(SERVO_FLAG, 180);
+            DB_printf("\n\rTEST: Set servo flag to 180 deg\n\r");
+            break;
+
         default:
         // ignore other keys
         break;
