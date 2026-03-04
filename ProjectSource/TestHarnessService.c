@@ -337,21 +337,37 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
             break;
             
           
-          // Servo testing
-          case 'z' :
-            servoSetAngle(SERVO_FLAG, 0);
+          // Servo testing'
+            case 'z' :
+            servoSetAngle(SERVO_PADDLE, 60);
             DB_printf("\n\rTEST: Set servo flag to 0 deg\n\r");
             break;
           
           case 'x' :
-            servoSetAngle(SERVO_FLAG, 90);
+            servoSetAngle(SERVO_PADDLE, 90);
             DB_printf("\n\rTEST: Set servo flag to 90 deg\n\r");
             break;
 
-          case 'c' :
-            servoSetAngle(SERVO_FLAG, 180);
+          case 'q' :
+            servoSetAngle(SERVO_PADDLE, 180);
             DB_printf("\n\rTEST: Set servo flag to 180 deg\n\r");
             break;
+
+          case '.' :
+            servoSetAngle(SERVO_ARM, 0);
+            DB_printf("\n\rTEST: Set servo flag to 0 deg\n\r");
+            break;
+          
+          case ';' :
+            servoSetAngle(SERVO_ARM, 90);
+            DB_printf("\n\rTEST: Set servo flag to 90 deg\n\r");
+            break;
+
+          case '[' :
+            servoSetAngle(SERVO_ARM, 180);
+            DB_printf("\n\rTEST: Set servo flag to 180 deg\n\r");
+            break;
+          
 
         default:
         // ignore other keys

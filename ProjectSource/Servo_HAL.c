@@ -31,7 +31,7 @@
 /*----------------------------- Module Defines ----------------------------*/
 #define ARM_SERVO_MAX_ANGLE   270  // Degrees
 #define MICRO_SERVO_MAX_ANGLE 180  // Degrees
-#define MICRO_SERVO_TICK_RANGE 2500
+#define MICRO_SERVO_TICK_RANGE 5000
 #define ARM_SERVO_TICK_RANGE 5000 
 
 
@@ -59,8 +59,8 @@ Pre-Scaler: 1:8
 uint16_t armServoMinTicks = 1250;	   // 500 us / 0.4 us/tick
 uint16_t armServoMaxTicks = 6250;    // 2500 us / 0.4 us/tick
 
-uint16_t microServoMinTicks = 2500;	   // 1000 us / 0.4 us/tick
-uint16_t microServoMaxTicks = 5000;    // 2000 us / 0.4 us/tick
+uint16_t microServoMinTicks = 1250;
+uint16_t microServoMaxTicks = 6250;
 
 // Set OCs for the servos
 static ServoSetup_t Servos[] = {
@@ -134,7 +134,7 @@ void servoInit(void) {
 
   // ---------- Timer 3 Setup -------------
   T3CONbits.ON = 0;         // Stop Timer
-  T3CONbits.TCKPS = 0b001;  // 1:8 prescaler
+  T3CONbits.TCKPS = 0b011;   // 1:8 prescaler
   PR3 = 49999;              // 20MHZ / (8*(PR2+1)) = 50 Hz (recommended for these servos)
   TMR3 = 0;                 // Set timer to 0 at start (note: previously set tmr2=pr2 which worked)
   T3CONbits.ON = 1;         // Start Timer
@@ -212,15 +212,17 @@ uint16_t servoAngleToTicks(Servo_t whichServo, uint16_t angle) {
 
   if (whichServo == SERVO_ARM) {
     // Guard against out of bounds angles
-    if ((angle < 0) || (angle > ARM_SERVO_MAX_ANGLE)) return 0;
+    if (angle < 0) angle = 0;
+    if (angle > ARM_SERVO_MAX_ANGLE) angle = ARM_SERVO_MAX_ANGLE;
     // Convert angles to ticks
-    ticks = armServoMinTicks + (uint32_t) angle * ARM_SERVO_TICK_RANGE / ARM_SERVO_MAX_ANGLE;
+    ticks = armServoMinTicks + ((uint32_t) angle * ARM_SERVO_TICK_RANGE) / ARM_SERVO_MAX_ANGLE;
 
   } else if ((whichServo == SERVO_PADDLE) || (whichServo == SERVO_FLAG)) {
     // Guard against out of bounds angles
-    if ((angle < 0) || (angle > MICRO_SERVO_MAX_ANGLE)) return;
+    if (angle < 0) angle = 0;
+    if (angle > MICRO_SERVO_MAX_ANGLE) angle = MICRO_SERVO_MAX_ANGLE;
     // Convert angles to ticks
-    ticks = microServoMinTicks + (uint32_t) angle * MICRO_SERVO_TICK_RANGE / MICRO_SERVO_MAX_ANGLE;
+    ticks = microServoMinTicks + ((uint32_t) angle * MICRO_SERVO_TICK_RANGE) / MICRO_SERVO_MAX_ANGLE;
 
   } else {
     return 0;
