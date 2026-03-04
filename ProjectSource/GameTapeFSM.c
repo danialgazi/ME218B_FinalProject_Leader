@@ -61,6 +61,8 @@
 #include "MotorModule.h"
 #include "TapeService.h"
 #include "dbprintf.h"
+#include "Servo_HAL.h"
+#include "ArmServoService.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 // define constants for the states for this machine
@@ -301,7 +303,11 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               DB_printf("In GameTape: GT_DISPENSING : ES_ENTRY\r\n");
               MotorStop();
               // Move dispensing Arm to dispensing angle
-
+              ES_Event_t ServoArmTestEvent;
+              ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
+              ServoArmTestEvent.EventParam = 180;
+              PostArmServoService(ServoArmTestEvent);
+              DB_printf("\n\rIn GameTape: Moving Arm to 180\n\r");
               // We are now going to return
               returning = true;
 
@@ -338,7 +344,7 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
               case ES_ENTRY : 
                 DB_printf("In GameTape: MOVE_BACKWARDS: ES_ENTRY\r\n");
                 // Enable Tape FOllow
-                TapeEnable(1);
+                //TapeEnable(1);
                 
                 // Movebackwards X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
                 MotorMoveBackward(0, MOTOR_SET_SPEED); // (distance, speed)

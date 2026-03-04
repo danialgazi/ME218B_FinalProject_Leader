@@ -353,14 +353,15 @@ typedef enum
 #define TIMER0_RESP_FUNC PostADService        // AD (analog/digital) Timer
 #define TIMER1_RESP_FUNC TIMER_UNUSED    
 #define TIMER2_RESP_FUNC TIMER_UNUSED       
-#define TIMER4_RESP_FUNC TIMER_UNUSED 
-#define TIMER5_RESP_FUNC TIMER_UNUSED       
-#define TIMER6_RESP_FUNC TIMER_UNUSED 
-//#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
-//#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
+// #define TIMER4_RESP_FUNC TIMER_UNUSED 
+// #define TIMER5_RESP_FUNC TIMER_UNUSED       
+// #define TIMER6_RESP_FUNC TIMER_UNUSED
+#define TIMER4_RESP_FUNC PostGamePlayHSM   
+#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
+#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
 #define TIMER7_RESP_FUNC PostMotorModuleService // Timer for polling to see if we have met the distance
 #define TIMER8_RESP_FUNC PostArmServoService      // Timer for arm servo speed control
-#define TIMER9_RESP_FUNC TIMER_UNUSED
+#define TIMER9_RESP_FUNC PostGamePlayHSM 
 #define TIMER10_RESP_FUNC TIMER_UNUSED
 #define TIMER11_RESP_FUNC TIMER_UNUSED
 #define TIMER12_RESP_FUNC TIMER_UNUSED
@@ -382,4 +383,6 @@ typedef enum
 #define DISPENSING_TIMER 6
 #define DistanceTimer 7
 #define SERVO_SPEED_TIMER 8
+#define AllPurpose_TIMER 4
+#define Reset_TIMER 9
 #endif /* ES_CONFIGURE_H */

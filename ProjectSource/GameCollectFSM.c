@@ -62,6 +62,8 @@
 #include "TapeService.h"
 #include "dbprintf.h"
 #include "Motor_HAL.h"
+#include "Servo_HAL.h"
+#include "ArmServoService.h"
 /*----------------------------- Module Defines ----------------------------*/
 // define constants for the states for this machine
 // and any other local defines
@@ -71,6 +73,9 @@
 // Initalize timers
 #define COLLECTOR_TIMER 5
 #define COLLECTING_TIME 10000     // 10 seconds
+#define AllPurpose_TIMER 4
+#define Reset_TIMER 9
+#define Rate_OF_Collect 500       // 0.5 seconds
 
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine, things like during
@@ -82,7 +87,7 @@
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well
 static GameCollectState_t CurrentState;
-
+static NUM_OF_WACKS = 0;
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
  Function
@@ -117,7 +122,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
             {
             switch (CurrentEvent.EventType) {
                 case ES_ENTRY: 
-                    DB_printf("In GameTape: GT_MOVE_FWD: ES_ENTRY\r\n");
+                    DB_printf("In GameCollect: GT_MOVE_FWD: ES_ENTRY\r\n");
                     // Enable Tape Follow
                     TapeEnable(0);
                     // Move Forward Contioulsy
@@ -125,8 +130,15 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                     break;
                     
                 case ES_TJUNCTION :
-                    DB_printf("In GameTape: GT_MOVE_FWD: ES_TJUNCTION\r\n");
+                    DB_printf("In GameCollect: GT_MOVE_FWD: ES_TJUNCTION\r\n");
                     MotorStop();
+
+                    // Lower Arm
+                    ES_Event_t ServoArmTestEvent;
+                    ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
+                    ServoArmTestEvent.EventParam = 0;
+                    PostArmServoService(ServoArmTestEvent);
+                    DB_printf("\n\rIn GameCollect: Moving Arm to 0\n\r");
 
                     NextState = GC_MOVE_CLOCKWISE_TINY;
                     MakeTransition = true;
@@ -134,7 +146,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                     break;
                 
                 case ES_EXIT:
-                    DB_printf("In GameTape: GT_MOVE_FWD: ES_EXIT\r\n");
+                    DB_printf("In GameCollect: GT_MOVE_FWD: ES_EXIT\r\n");
                     // Turn Off Tape Follow Service
                     TapeDisable();
                     break;
@@ -148,14 +160,14 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
             {
                 switch (CurrentEvent.EventType) {
                     case ES_ENTRY:
-                     DB_printf("In GameTape: GC_MOVE_CLOCKWISE_TINY: ES_ENTRY\r\n");
+                     DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_ENTRY\r\n");
                      // Move Forward Contioulsy
                      MotorRotateCW(0, MOTOR_SET_SPEED);
                      ES_Timer_InitTimer(COLLECTOR_TIMER, 500); 
                      break;
 
                  case ES_TIMEOUT :
-                     DB_printf("In GameTape: GC_MOVE_CLOCKWISE_TINY: ES_TIMEOUT\r\n");
+                     DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_TIMEOUT\r\n");
                      if (CurrentEvent.EventParam == COLLECTOR_TIMER) {
                          MotorStop();
 
@@ -166,7 +178,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                      break;
 
                  case ES_EXIT:
-                     DB_printf("In GameTape: GC_MOVE_CLOCKWISE_TINY: ES_EXIT\r\n");
+                     DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_EXIT\r\n");
                      // Turn Off Tape Follow Service
                      TapeDisable();
                      break;
@@ -223,10 +235,11 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
           {
             case ES_ENTRY:
               DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_ENTRY\r\n");
-              // Start FLywheel mechanism
-
-              // Start COLLECTOR_TIMER -> 10 seconds
-              ES_Timer_InitTimer(COLLECTOR_TIMER, COLLECTING_TIME); 
+              // Set NUM_OF_WACKS to 0;
+              NUM_OF_WACKS = 0;
+              // Start AllPurpose_TIMER -> 0.500 seconds
+              ES_Timer_InitTimer(AllPurpose_TIMER, Rate_OF_Collect); ; 
+              
               break;
 
             case ES_TIMEOUT:
@@ -234,13 +247,30 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
               DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_TIMEOUT\r\n");
               if (CurrentEvent.EventParam == COLLECTOR_TIMER)
                 {
-                // Stop Flywheel Servo Motor
-
-                // Raise Coal Arm like 45 degrees
-
                 // PostExit Condition;
                   PostGamePlayHSM((ES_Event_t){ ES_COLLECT_DONE, 0 });
                   ReturnEvent.EventType = ES_NO_EVENT;
+                break;
+              }
+              if (CurrentEvent.EventParam == AllPurpose_TIMER)
+                {
+                  // Check if number of wacks is less than 7
+                if (NUM_OF_WACKS < 7) {
+                  // move dispensing arm
+                  servoSetAngle(SERVO_PADDLE, 180);
+                  // INcrement count so you only do this like 7 times
+                  NUM_OF_WACKS += 1;
+                  // Start AllPurpose_TIMER -> 0.500 seconds
+                  ES_Timer_InitTimer(Reset_TIMER, Rate_OF_Collect);
+                }
+                break;
+              }
+              if (CurrentEvent.EventParam == Reset_TIMER)
+                {
+                // move dispensing arm
+                servoSetAngle(SERVO_PADDLE, 0);
+                // Start AllPurpose_TIMER -> 0.500 seconds
+                ES_Timer_InitTimer(AllPurpose_TIMER, Rate_OF_Collect);
                 break;
               }
               break;

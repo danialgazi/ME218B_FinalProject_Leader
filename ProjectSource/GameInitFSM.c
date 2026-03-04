@@ -60,6 +60,8 @@
 #include "GameInitFSM.h"
 #include "MotorModule.h"
 #include "TapeService.h"
+#include "Servo_HAL.h"
+#include "ArmServoService.h"
 
 /*----------------------------- Module Defines ----------------------------*/
 // define constants for the states for this machine
@@ -123,6 +125,9 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             {
               case ES_ENTRY : 
                 DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
+                // INtalize Flag Servo to 90
+                servoSetAngle(SERVO_FLAG, 90);
+
                 // ROtate continously
                 MotorRotateCW(0, MOTOR_BEACON_TURN_SPEED); // (angle, speed)
                 break;
@@ -132,6 +137,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                 //Stop Motor
                 MotorStop();
                 //Send command to servo to raise Green Flag
+                servoSetAngle(SERVO_FLAG, 0);
 
                 NextState = GI_ROTATING_CCW;
                 MakeTransition = true;
@@ -143,7 +149,8 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                 //Stop Motor
                 MotorStop();
                 //Send command to servo to raise Blue Flag
-
+                servoSetAngle(SERVO_FLAG, 180);
+                
                 NextState = GI_ROTATING_CCW;
                 MakeTransition = true;
                 ReturnEvent.EventType = ES_NO_EVENT;
@@ -203,6 +210,13 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                 if (CurrentEvent.EventParam == COLLECTOR_TIMER) {
                     // Set TJunction Allowed variable -> prevent false T Junction calls
                     Allow_Ts = true;
+
+                    // Start moving the arm up
+                    ES_Event_t ServoArmTestEvent;
+                    ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
+                    ServoArmTestEvent.EventParam = 120;
+                    PostArmServoService(ServoArmTestEvent);
+                    DB_printf("\n\rIn GameINit: Moving Arm to 120\n\r");
                 }
                 break;
                 
