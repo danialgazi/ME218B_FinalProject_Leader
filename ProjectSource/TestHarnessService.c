@@ -321,8 +321,8 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
             break;
         
           case 'u' :
-            TapeEnable();
-            MotorMoveForward(0, 40); // or MotorEditSpeed(30,30) depending on your stack
+            TapeEnable(1);
+            MotorMoveBackward(0, 40); // or MotorEditSpeed(30,30) depending on your stack
             DB_printf("\n\rTEST: Tape-follow forward enabled\n\r");
             break;
             
