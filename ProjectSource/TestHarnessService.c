@@ -26,6 +26,7 @@
 #include "TestHarnessService.h"
 #include "dbprintf.h"
 #include "Motor_HAL.h"
+#include "Servo_HAL.h"
 #include "BeaconService.h"
 #include "GamePlayHSM.h"
 
@@ -70,6 +71,9 @@ bool InitTestHarnessService(uint8_t Priority)
 
   // Init the motors
   motorInit();
+
+  // Init the servos
+  servoInit();
   
   // When doing testing, it is useful to announce just which program
   // is running.
@@ -338,7 +342,69 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
             DB_printf("\n\rTEST: Tape-follow stopped\n\r");
             break;
             
-            
+          
+          // Servo testing'
+            case 'z' :
+            servoSetAngle(SERVO_PADDLE, 60);
+            DB_printf("\n\rTEST: Set servo flag to 0 deg\n\r");
+            break;
+          
+          case 'x' :
+            servoSetAngle(SERVO_PADDLE, 90);
+            DB_printf("\n\rTEST: Set servo flag to 90 deg\n\r");
+            break;
+
+          case 'q' :
+            servoSetAngle(SERVO_PADDLE, 180);
+            DB_printf("\n\rTEST: Set servo flag to 180 deg\n\r");
+            break;
+
+          case '.' :
+            servoSetAngle(SERVO_ARM, 0);
+            DB_printf("\n\rTEST: Set servo flag to 0 deg\n\r");
+            break;
+          
+          case ';' :
+            servoSetAngle(SERVO_ARM, 90);
+            DB_printf("\n\rTEST: Set servo flag to 90 deg\n\r");
+            break;
+
+          case '[' :
+            servoSetAngle(SERVO_ARM, 180);
+            DB_printf("\n\rTEST: Set servo flag to 180 deg\n\r");
+            break;
+
+          case '/' :    // Speed control 90 deg on arm servo with param = angle
+          {
+            ES_Event_t ServoArmTestEvent;
+            ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
+            ServoArmTestEvent.EventParam = 90;
+            PostArmServoService(ServoArmTestEvent);
+            DB_printf("\n\rTEST: Speed control on arm servo\n\r");
+          }
+          break;
+
+          case '?' :    // Speed control 0 deg on arm servo with param = angle
+          {
+            ES_Event_t ServoArmTestEvent;
+            ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
+            ServoArmTestEvent.EventParam = 0;
+            PostArmServoService(ServoArmTestEvent);
+            DB_printf("\n\rTEST: Speed control on arm servo 0 degrees \n\r");
+          }
+          break;
+
+          case '>' :    // Speed control 180 deg on arm servo with param = angle
+          {
+            ES_Event_t ServoArmTestEvent;
+            ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
+            ServoArmTestEvent.EventParam = 180;
+            PostArmServoService(ServoArmTestEvent);
+            DB_printf("\n\rTEST: Speed control on arm servo 180 degrees \n\r");
+          }
+          break;
+          
+
         default:
         // ignore other keys
         break;

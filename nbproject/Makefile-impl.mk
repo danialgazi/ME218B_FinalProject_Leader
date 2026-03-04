@@ -24,7 +24,7 @@ CLEAN_SUBPROJECTS=${CLEAN_SUBPROJECTS_${SUBPROJECTS}}
 
 
 # Project Name
-PROJECTNAME=LeaderPic
+PROJECTNAME=ME218B_Final_Project
 
 # Active Configuration
 DEFAULTCONF=default
