@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 8
+#define NUM_SERVICES 7
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -70,12 +70,12 @@
 // These are the definitions for Service 2
 #if NUM_SERVICES > 2
 // the header file with the public function prototypes
-#define SERV_2_HEADER "TestHarnessService.h"
-#define SERV_2_INIT InitTestHarnessService
-#define SERV_2_RUN RunTestHarnessService
-//#define SERV_2_HEADER "TemplateService.h"
-//#define SERV_2_INIT InitTemplateService
-//#define SERV_2_RUN RunTemplateService
+#define SERV_2_HEADER "ArmServoService.h"
+// the name of the Init function
+#define SERV_2_INIT InitArmServoService
+// the name of the run function
+#define SERV_2_RUN RunArmServoService
+// How big should this services Queue be?
 
 #define SERV_2_QUEUE_SIZE 3
 #endif
@@ -122,26 +122,23 @@
 /****************************************************************************/
 // These are the definitions for Service 6
 #if NUM_SERVICES > 6
-// the header file with the public function prototypes
-#define SERV_6_HEADER "GamePlayHSM.h"
-// the name of the Init function
-#define SERV_6_INIT InitGamePlayHSM
-// the name of the run function
-#define SERV_6_RUN RunGamePlayHSM
-// How big should this services Queue be?
+//#define SERV_6_HEADER "GamePlayHSM.h"
+//#define SERV_6_INIT InitGamePlayHSM
+//#define SERV_6_RUN RunGamePlayHSM
+
+#define SERV_6_HEADER "TestHarnessService.h"
+#define SERV_6_INIT InitTestHarnessService
+#define SERV_6_RUN RunTestHarnessService
+
 #define SERV_6_QUEUE_SIZE 3
 #endif
 
 /****************************************************************************/
 // These are the definitions for Service 7
 #if NUM_SERVICES > 7
-// the header file with the public function prototypes
-#define SERV_7_HEADER "ArmServoService.h"
-// the name of the Init function
-#define SERV_7_INIT InitArmServoService
-// the name of the run function
-#define SERV_7_RUN RunArmServoService
-// How big should this services Queue be?
+#define SERV_7_HEADER "TestHarnessService.h"
+#define SERV_7_INIT InitTestHarnessService
+#define SERV_7_RUN RunTestHarnessService
 #define SERV_7_QUEUE_SIZE 3
 #endif
 
@@ -353,15 +350,16 @@ typedef enum
 #define TIMER0_RESP_FUNC PostADService        // AD (analog/digital) Timer
 #define TIMER1_RESP_FUNC TIMER_UNUSED    
 #define TIMER2_RESP_FUNC TIMER_UNUSED       
-// #define TIMER4_RESP_FUNC TIMER_UNUSED 
-// #define TIMER5_RESP_FUNC TIMER_UNUSED       
-// #define TIMER6_RESP_FUNC TIMER_UNUSED
-#define TIMER4_RESP_FUNC PostGamePlayHSM   
-#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
-#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
+ #define TIMER4_RESP_FUNC TIMER_UNUSED 
+ #define TIMER5_RESP_FUNC TIMER_UNUSED       
+ #define TIMER6_RESP_FUNC TIMER_UNUSED
+//#define TIMER4_RESP_FUNC PostGamePlayHSM   
+//#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
+//#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
 #define TIMER7_RESP_FUNC PostMotorModuleService // Timer for polling to see if we have met the distance
 #define TIMER8_RESP_FUNC PostArmServoService      // Timer for arm servo speed control
-#define TIMER9_RESP_FUNC PostGamePlayHSM 
+#define TIMER9_RESP_FUNC TIMER_UNUSED
+//#define TIMER9_RESP_FUNC PostGamePlayHSM 
 #define TIMER10_RESP_FUNC TIMER_UNUSED
 #define TIMER11_RESP_FUNC TIMER_UNUSED
 #define TIMER12_RESP_FUNC TIMER_UNUSED

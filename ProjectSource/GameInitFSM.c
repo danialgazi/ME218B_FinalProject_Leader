@@ -68,7 +68,7 @@
 // and any other local defines
 
 #define ENTRY_STATE GI_ROTATING_CW
-#define MOTOR_SET_SPEED 40
+#define MOTOR_SET_SPEED 45
 #define MOTOR_TURN_SPEED 30
 #define MOTOR_BEACON_TURN_SPEED 30
 #define COLLECTOR_TIMER 5
@@ -200,8 +200,8 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
               // Move Forward Contioulsy
               MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
               TapeEnable(0);
-              
-              ES_Timer_InitTimer(COLLECTOR_TIMER, 6000); 
+              // blinding timer 
+              ES_Timer_InitTimer(COLLECTOR_TIMER, 8000); 
               break;
 
               

@@ -127,10 +127,11 @@ ES_Event_t RunGameTapeFSM ( ES_Event_t CurrentEvent )
             {
               case ES_ENTRY:
                 DB_printf("In GameTape: GT_MOVE_FWD: ES_ENTRY\r\n");
-                // Enable Tape Follow
-                TapeEnable(0);
                 // Move Forward Contioulsy
                 MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
+
+                // Enable Tape Follow
+                TapeEnable(0);
                 break;
 
               // At first junction right out of dispenser

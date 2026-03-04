@@ -93,7 +93,13 @@ bool InitPICLeaderService(uint8_t Priority)
   // init timer at chosen rate
   ES_Timer_InitTimer(QUERY_TIMER, 20);  // 20 ms for now
   ThisEvent.EventType = ES_INIT;
-  
+
+    // Init the motors
+    motorInit();
+
+    // Init the servos
+    servoInit();
+    
   // Intalize encoder
   EncoderInit();
           
@@ -142,7 +148,7 @@ ES_Event_t RunPICLeaderService(ES_Event_t ThisEvent)
 //    uint32_t Current_Left = Encoder_LeftTicks();
 //    uint32_t Current_Right = Encoder_RightTicks();
 //    DB_printf("PICLeader: LeftCount = %d  RightCount = %d\n\r", Current_Left, Current_Right);
-//    
+////    
     ES_Timer_InitTimer(QUERY_TIMER, 20);
   }
   

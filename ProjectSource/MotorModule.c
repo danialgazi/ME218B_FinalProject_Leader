@@ -34,7 +34,7 @@
 #include <xc.h>
 
 /*----------------------------- Module Defines ----------------------------*/
-#define TICKS_PER_REV 50 // Needs to be updated
+#define TICKS_PER_REV 150 // Needs to be updated
 #define M_PI 3.1415926535897932384
 #define WHEEL_DIAMETER_MM 80
 #define TRACK_WIDTH_MM 280 // 280 mm is measured distance between inner part of the two wheels.

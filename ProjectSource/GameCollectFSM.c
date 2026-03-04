@@ -72,7 +72,7 @@
 #define MOTOR_SET_SPEED 30
 // Initalize timers
 #define COLLECTOR_TIMER 5
-#define COLLECTING_TIME 10000     // 10 seconds
+#define COLLECTING_TIME 8000     // 8 seconds
 #define AllPurpose_TIMER 4
 #define Reset_TIMER 9
 #define Rate_OF_Collect 500       // 0.5 seconds
@@ -163,7 +163,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                      DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_ENTRY\r\n");
                      // Move Forward Contioulsy
                      MotorRotateCW(0, MOTOR_SET_SPEED);
-                     ES_Timer_InitTimer(COLLECTOR_TIMER, 500); 
+                     ES_Timer_InitTimer(COLLECTOR_TIMER, 300); 
                      break;
 
                  case ES_TIMEOUT :
@@ -237,8 +237,12 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
               DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_ENTRY\r\n");
               // Set NUM_OF_WACKS to 0;
               NUM_OF_WACKS = 0;
+              
+              MotorMoveForward(0, 30);
+              
+              ES_Timer_InitTimer(COLLECTOR_TIMER, COLLECTING_TIME); 
               // Start AllPurpose_TIMER -> 0.500 seconds
-              ES_Timer_InitTimer(AllPurpose_TIMER, Rate_OF_Collect); ; 
+              ES_Timer_InitTimer(AllPurpose_TIMER, 200); ; 
               
               break;
 
@@ -254,6 +258,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
               }
               if (CurrentEvent.EventParam == AllPurpose_TIMER)
                 {
+                MotorStop();
                   // Check if number of wacks is less than 7
                 if (NUM_OF_WACKS < 7) {
                   // move dispensing arm
