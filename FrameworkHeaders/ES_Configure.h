@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 6
+#define NUM_SERVICES 8
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -135,11 +135,11 @@
 // These are the definitions for Service 7
 #if NUM_SERVICES > 7
 // the header file with the public function prototypes
-#define SERV_7_HEADER "GameBeaconFSM.h"
+#define SERV_7_HEADER "ArmServoService.h"
 // the name of the Init function
-#define SERV_7_INIT StartGameBeaconFSM
+#define SERV_7_INIT InitArmServoService
 // the name of the run function
-#define SERV_7_RUN RunGameBeaconFSM
+#define SERV_7_RUN RunArmServoService
 // How big should this services Queue be?
 #define SERV_7_QUEUE_SIZE 3
 #endif
