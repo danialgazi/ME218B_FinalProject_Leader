@@ -133,7 +133,7 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
         motorSetSpeed(MOTOR_RIGHT, -speed);
 
         // Set commanded speed to be equal
-        CommandedSpeed_Left = CommandedSpeed_Right = speed;
+        CommandedSpeed_Left = CommandedSpeed_Right = -speed;
     }
 
  void MotorRotateCW(uint32_t angle, int8_t speed) 
@@ -150,7 +150,9 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
         motorSetSpeed(MOTOR_RIGHT, -speed);
 
         // Set commanded speed to be equal
-        CommandedSpeed_Left = CommandedSpeed_Right = speed;
+        CommandedSpeed_Left = speed;
+        CommandedSpeed_Right = -speed;
+                
     }   
 
  void MotorRotateCCW(uint32_t angle, int8_t speed) 
@@ -168,7 +170,8 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
         motorSetSpeed(MOTOR_RIGHT, speed);
 
         // Set commanded speed to be equal
-        CommandedSpeed_Left = CommandedSpeed_Right = speed;
+        CommandedSpeed_Left = -speed;
+        CommandedSpeed_Right = speed;
     }   
 
 

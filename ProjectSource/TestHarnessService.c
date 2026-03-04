@@ -192,8 +192,8 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
         DB_printf("\n\r\n");
         DB_printf("TEST: Drive reverse @ full speed \n\r");
       } else if (ThisEvent.EventParam == 'v') {    // Reverse half speed
-        motorSetSpeed(MOTOR_LEFT, -50);
-        motorSetSpeed(MOTOR_RIGHT, -50);
+        motorSetSpeed(MOTOR_LEFT, -40);
+        motorSetSpeed(MOTOR_RIGHT, -40);
         DB_printf("\n\r\n");
         DB_printf("TEST: Drive reverse @ half speed \n\r");
       } else if (ThisEvent.EventParam == 'c') {    // Rotate clockwise
@@ -321,8 +321,14 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
             break;
         
           case 'u' :
+            MotorMoveBackward(0, 30);
             TapeEnable(1);
-            MotorMoveBackward(0, 40); // or MotorEditSpeed(30,30) depending on your stack
+            DB_printf("\n\rTEST: Tape-follow forward enabled\n\r");
+            break;
+            
+         case 'w':
+            MotorMoveForward(0, 40);
+            TapeEnable(0);
             DB_printf("\n\rTEST: Tape-follow forward enabled\n\r");
             break;
             

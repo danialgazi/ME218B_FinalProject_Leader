@@ -61,6 +61,7 @@
 #include "MotorModule.h"
 #include "TapeService.h"
 #include "dbprintf.h"
+#include "Motor_HAL.h"
 /*----------------------------- Module Defines ----------------------------*/
 // define constants for the states for this machine
 // and any other local defines
@@ -120,14 +121,14 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                     // Enable Tape Follow
                     TapeEnable(0);
                     // Move Forward Contioulsy
-                    MotorMoveForward(0, MOTOR_SET_SPEED); // (angle, speed)
+                    MotorMoveForward(0, 40); // (angle, speed)
                     break;
                     
                 case ES_TJUNCTION :
                     DB_printf("In GameTape: GT_MOVE_FWD: ES_TJUNCTION\r\n");
                     MotorStop();
 
-                    NextState = GC_MOVE_BACKWARDS;
+                    NextState = GC_MOVE_CLOCKWISE_TINY;
                     MakeTransition = true;
                     ReturnEvent.EventType = ES_NO_EVENT;
                     break;
@@ -140,7 +141,39 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
             }
          }
          break;
-         
+       
+       case GC_MOVE_CLOCKWISE_TINY:
+           DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY\r\n");
+            if (CurrentEvent.EventType != ES_NO_EVENT) //If an event is active
+            {
+                switch (CurrentEvent.EventType) {
+                    case ES_ENTRY:
+                     DB_printf("In GameTape: GC_MOVE_CLOCKWISE_TINY: ES_ENTRY\r\n");
+                     // Move Forward Contioulsy
+                     MotorRotateCW(0, MOTOR_SET_SPEED);
+                     ES_Timer_InitTimer(COLLECTOR_TIMER, 500); 
+                     break;
+
+                 case ES_TIMEOUT :
+                     DB_printf("In GameTape: GC_MOVE_CLOCKWISE_TINY: ES_TIMEOUT\r\n");
+                     if (CurrentEvent.EventParam == COLLECTOR_TIMER) {
+                         MotorStop();
+
+                         NextState = GC_MOVE_BACKWARDS;
+                         MakeTransition = true;
+                         ReturnEvent.EventType = ES_NO_EVENT;
+                     }
+                     break;
+
+                 case ES_EXIT:
+                     DB_printf("In GameTape: GC_MOVE_CLOCKWISE_TINY: ES_EXIT\r\n");
+                     // Turn Off Tape Follow Service
+                     TapeDisable();
+                     break;
+                }
+            }
+           break;
+           
        case GC_MOVE_BACKWARDS : 
          DB_printf("In GameCollect: GC_MOVE_BACKWARDS\r\n");
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
@@ -150,11 +183,12 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
               case ES_ENTRY : 
                 DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_ENTRY\r\n");
                 // Enable Tape Follow
-                TapeEnable(1);
+                //TapeEnable(1);
                 
                 // Movebackward X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
-                MotorMoveBackward(0, MOTOR_SET_SPEED); // (angle, speed)
-                
+                //MotorMoveBackward(0, MOTOR_SET_SPEED); // (angle, speed)
+                motorSetSpeed(MOTOR_LEFT, -40);
+                motorSetSpeed(MOTOR_RIGHT, -40);
                 // Start Backwards -> 10 seconds
                 ES_Timer_InitTimer(COLLECTOR_TIMER, 10000); 
                 break;
@@ -162,12 +196,14 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                 // Once we reach dsired distance -> Posted by motor module
               case ES_TIMEOUT :
                 DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_TIMEOUT\r\n");
-                //Stop Motor
-                MotorStop();
+                if (CurrentEvent.EventParam == COLLECTOR_TIMER) {
+                    //Stop Motor
+                    MotorStop();
 
-                NextState = GC_COLLECTING_COAL;
-                MakeTransition = true;
-                ReturnEvent.EventType = ES_NO_EVENT;
+                    NextState = GC_COLLECTING_COAL;
+                    MakeTransition = true;
+                    ReturnEvent.EventType = ES_NO_EVENT;
+                }
                 break;
                
               case ES_EXIT :

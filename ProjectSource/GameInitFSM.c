@@ -68,8 +68,8 @@
 #define ENTRY_STATE GI_ROTATING_CW
 #define MOTOR_SET_SPEED 40
 #define MOTOR_TURN_SPEED 30
-#define MOTOR_BEACON_TURN_SPEED 25
-
+#define MOTOR_BEACON_TURN_SPEED 30
+#define COLLECTOR_TIMER 5
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine, things like during
    functions, entry & exit functions.They should be functions relevant to the
@@ -80,6 +80,7 @@
 /*---------------------------- Module Variables ---------------------------*/
 // everybody needs a state variable, you may need others as well
 static GameInitState_t CurrentState;
+bool Allow_Ts = false;
 
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
@@ -192,16 +193,30 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
               // Move Forward Contioulsy
               MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
               TapeEnable(0);
+              
+              ES_Timer_InitTimer(COLLECTOR_TIMER, 6000); 
               break;
 
-            case ES_TJUNCTION:
-              DB_printf("In GameInit: GI_MOVE_FWD: ES_TJUNCTION:\r\n");
               
-              MotorStop();
+            case ES_TIMEOUT: 
+                DB_printf("In GameInit: GI_MOVE_FWD: ES_TIMEOUT -> Allowing TJUNCTIONS now:\r\n");
+                if (CurrentEvent.EventParam == COLLECTOR_TIMER) {
+                    // Set TJunction Allowed variable -> prevent false T Junction calls
+                    Allow_Ts = true;
+                }
+                break;
+                
+                
+            case ES_TJUNCTION:
+              if (Allow_Ts) {
+                DB_printf("In GameInit: GI_MOVE_FWD: ES_TJUNCTION:\r\n");
 
-              NextState = GI_ROTATING_CW_90;
-              MakeTransition = true;
-              ReturnEvent.EventType = ES_NO_EVENT;
+                MotorStop();
+
+                NextState = GI_ROTATING_CW_90;
+                MakeTransition = true;
+                ReturnEvent.EventType = ES_NO_EVENT;
+              }
               break;
 
             case ES_EXIT:
@@ -285,6 +300,7 @@ void StartGameInitFSM ( ES_Event_t CurrentEvent )
    if ( ES_ENTRY_HISTORY != CurrentEvent.EventType )
    {
         CurrentState = ENTRY_STATE;
+        Allow_Ts = false;
    }
    // call the entry function (if any) for the ENTRY_STATE
    RunGameInitFSM(CurrentEvent);
