@@ -256,6 +256,7 @@ uint16_t Ready;
 ES_Return_t ES_Initialize(TimerRate_t NewRate)
 {
   uint8_t i;
+  DB_printf("ES initalize  \r\n");
   ES_Timer_Init(NewRate);  // start up the timer subsystem
   // loop through the list testing for NULL pointers and
   for (i = 0; i < ARRAY_SIZE(ServDescList); i++)

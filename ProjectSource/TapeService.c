@@ -113,6 +113,7 @@ bool InitTapeService(uint8_t Priority)
   // put us into the Initial PseudoState
   CurrentState = InitTapeState;
   
+  DB_printf("In Tape Service: Test \r\n");
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
   if (ES_PostToService(MyPriority, ThisEvent) == true)

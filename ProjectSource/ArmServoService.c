@@ -74,7 +74,7 @@ bool InitArmServoService(uint8_t Priority)
   /********************************************
    in here you write your initialization code
    *******************************************/
-
+  DB_printf("Arm Servo \r\n");
   servoInit();
 
   // post the initial transition event

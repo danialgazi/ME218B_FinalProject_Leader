@@ -100,14 +100,14 @@ bool InitGamePlayHSM ( uint8_t Priority )
   ES_Event_t ThisEvent;
 
   MyPriority = Priority;  // save our priority
-
+DB_printf("Game Play\r\n");
   // Set up motor and Encoders
   motorInit();
-  //EncoderInit();
+  EncoderInit();
   
   ThisEvent.EventType = ES_ENTRY;
   // Start the Master State machine
-
+    DB_printf("In GamePlayHSM: TEST TEST \r\n");
   StartGamePlayHSM( ThisEvent );
 
   return true;

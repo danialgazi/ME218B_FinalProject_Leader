@@ -104,7 +104,7 @@ bool Allow_Ts = false;
 ****************************************************************************/
 ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
 {
-   //DB_printf("In GameInit: RunGameInit\r\n");
+   DB_printf("In GameInit: RunGameInit\r\n");
    bool MakeTransition = false;/* are we making a state transition? */
    GameInitState_t NextState = CurrentState;
    ES_Event_t EntryEventKind = { ES_ENTRY, 0 };// default to normal entry to new state
@@ -113,7 +113,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
    switch ( CurrentState )
    {
        case GI_ROTATING_CW :       // If current state is state one
-         //DB_printf("In GameInit: GI_ROTATING_CW\r\n");
+         DB_printf("In GameInit: GI_ROTATING_C%u\r\n", CurrentState);
          // Execute During function for state one. ES_ENTRY & ES_EXIT are
          // processed here allow the lower level state machines to re-map
          // or consume the event
@@ -124,7 +124,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
-                //DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
+                DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
                 // INtalize Flag Servo to 90
                 servoSetAngle(SERVO_FLAG, 90);
 
@@ -133,7 +133,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                 break;
               
               case ES_IN_ARENA_GREEN :
-                //DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_GREEN \r\n");
+                DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_GREEN \r\n");
                 //Stop Motor
                 MotorStop();
                 //Send command to servo to raise Green Flag

@@ -93,12 +93,13 @@ bool InitPICLeaderService(uint8_t Priority)
   // init timer at chosen rate
   ES_Timer_InitTimer(QUERY_TIMER, 20);  // 20 ms for now
   ThisEvent.EventType = ES_INIT;
-
+  
+  DB_printf("PIC leader \r\n");
     // Init the motors
-    motorInit();
+  motorInit();
 
     // Init the servos
-    servoInit();
+  servoInit();
     
   // Intalize encoder
   //EncoderInit();

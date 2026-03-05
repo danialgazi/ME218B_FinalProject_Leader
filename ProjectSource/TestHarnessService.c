@@ -79,43 +79,43 @@ bool InitTestHarnessService(uint8_t Priority)
   // is running.
   clrScrn();
   puts("\rStarting Test Harness for \r");
-  //DB_printf("ME 218b Final Project \r\n");
-  //DB_printf("compiled at %s on %s\n", __TIME__, __DATE__);
-  //DB_printf("\n\r\n");
-  ////DB_printf("Motor Movement keys:\n\r");
-  ////DB_printf("Press 'f' to drive forward @ full\n\r");
-  ////DB_printf("Press 'h' to drive forward @ half\n\r");
-  ////DB_printf("Press 'b' to drive backward @ full\n\r");
-  ////DB_printf("Press 'v' to drive backward @half\n\r");
-  ////DB_printf("Press 'c' to drive clockwise\n\r");
-  ////DB_printf("Press 't' drive counter-clockwise\n\r");
-  ////DB_printf("Press 's' to stop motors\n\r");
+  DB_printf("ME 218b Final Project \r\n");
+  DB_printf("compiled at %s on %s\n", __TIME__, __DATE__);
+  DB_printf("\n\r\n");
+  DB_printf("Motor Movement keys:\n\r");
+  DB_printf("Press 'f' to drive forward @ full\n\r");
+  DB_printf("Press 'h' to drive forward @ half\n\r");
+  DB_printf("Press 'b' to drive backward @ full\n\r");
+  DB_printf("Press 'v' to drive backward @half\n\r");
+  DB_printf("Press 'c' to drive clockwise\n\r");
+  DB_printf("Press 't' drive counter-clockwise\n\r");
+  DB_printf("Press 's' to stop motors\n\r");
   
-  ////DB_printf("\n\r--- Perception/Event Injection Keys ---\n\r");
-  //DB_printf("Beacons:\n\r");
-  //DB_printf("  'o' -> ES_BEACON_G_DETECTED\n\r");
-  //DB_printf("  'p' -> ES_BEACON_B_DETECTED\n\r");
-  //DB_printf("  'k' -> ES_BEACON_L_DETECTED\n\r");
-  //DB_printf("  'l' -> ES_BEACON_R_DETECTED\n\r");
-  //DB_printf("  'n' -> ES_NO_BEACON\n\r");
+  DB_printf("\n\r--- Perception/Event Injection Keys ---\n\r");
+  DB_printf("Beacons:\n\r");
+  DB_printf("  'o' -> ES_BEACON_G_DETECTED\n\r");
+  DB_printf("  'p' -> ES_BEACON_B_DETECTED\n\r");
+  DB_printf("  'k' -> ES_BEACON_L_DETECTED\n\r");
+  DB_printf("  'l' -> ES_BEACON_R_DETECTED\n\r");
+  DB_printf("  'n' -> ES_NO_BEACON\n\r");
   
-  //DB_printf("Tape sensor patterns:\n\r");
-  //DB_printf("  '1' -> ES_MIDDLE_TAPE_ONLY\n\r");
-  //DB_printf("  '2' -> ES_MIDDLE_LEFT_TAPE\n\r");
-  //DB_printf("  '3' -> ES_MIDDLE_RIGHT_TAPE\n\r");
-  //DB_printf("  '4' -> ES_BACK_LEFT_DETECTED;\n\r");
-  //DB_printf("  '5' -> ES_BACK_RIGHT_DETECTED\n\r");
-  //DB_printf("  '6' -> ES_TJUNCTION\n\r");
+  DB_printf("Tape sensor patterns:\n\r");
+  DB_printf("  '1' -> ES_MIDDLE_TAPE_ONLY\n\r");
+  DB_printf("  '2' -> ES_MIDDLE_LEFT_TAPE\n\r");
+  DB_printf("  '3' -> ES_MIDDLE_RIGHT_TAPE\n\r");
+  DB_printf("  '4' -> ES_BACK_LEFT_DETECTED;\n\r");
+  DB_printf("  '5' -> ES_BACK_RIGHT_DETECTED\n\r");
+  DB_printf("  '6' -> ES_TJUNCTION\n\r");
 
-  //DB_printf("Encoder data -> Distance completed:\n\r");
-  //DB_printf("  '7' -> ES_DISTANCE_MET\n\r");
+  DB_printf("Encoder data -> Distance completed:\n\r");
+  DB_printf("  '7' -> ES_DISTANCE_MET\n\r");
 
-  //DB_printf("Arena location :\n\r");
-  //DB_printf("  '8' -> ES_IN_ARENA_GREEN\n\r");
-  //DB_printf("  '9' -> ES_IN_ARENA_BLUE\n\r");
-    
-  //DB_printf("\n\rTip: Use these to drive GamePlay transitions without the follower PIC.\n\r");
-  //DB_printf("------------------------------------------------\n\r");
+  DB_printf("Arena location :\n\r");
+  DB_printf("  '8' -> ES_IN_ARENA_GREEN\n\r");
+  DB_printf("  '9' -> ES_IN_ARENA_BLUE\n\r");
+   
+  DB_printf("\n\rTip: Use these to drive GamePlay transitions without the follower PIC.\n\r");
+  DB_printf("------------------------------------------------\n\r");
 
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;

@@ -93,7 +93,7 @@ bool InitBeaconService(uint8_t Priority)
   
   MotorStop();
   ////DB_printf("Check Check Check\n");
-  
+  DB_printf("Beacon \r\n");
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
   if (ES_PostToService(MyPriority, ThisEvent) == true)
