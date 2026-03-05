@@ -43,7 +43,7 @@
 #include "MotorService.h"
 #include "PICLeader.h"
 
-#include "dbprintf.h"     // For DB_printf()
+#include "dbprintf.h"     // For //DB_printf()
 #include <string.h>   // For memset
 #include <stdlib.h>
 
@@ -118,7 +118,7 @@ bool Check4Keystroke(void)
 
   if (IsNewKeyReady())   // new key waiting?
   {
-    //DB_printf("In IF Statemeht");
+    ////DB_printf("In IF Statemeht");
     ES_Event_t ThisEvent;
     ThisEvent.EventType   = ES_NEW_KEY;
     ThisEvent.EventParam  = GetNewKey();
@@ -133,10 +133,13 @@ bool CheckNewCode(void) {
     extern volatile uint16_t LastCode;
     
     if (ReceivedCode != LastCode) {  // code changed
+        __builtin_disable_interrupts();
         LastCode = ReceivedCode;
+        __builtin_enable_interrupts();
         ES_Event_t ThisEvent;
         ThisEvent.EventType = ES_NEW_CODE;
         PostPICLeaderService(ThisEvent);
+        
         return true;
     }
     return false;

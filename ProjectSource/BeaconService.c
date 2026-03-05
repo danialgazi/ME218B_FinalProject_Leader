@@ -92,7 +92,7 @@ bool InitBeaconService(uint8_t Priority)
   CurrentState = InitBeaconState;
   
   MotorStop();
-  //DB_printf("Check Check Check\n");
+  ////DB_printf("Check Check Check\n");
   
   // post the initial transition event
   ThisEvent.EventType = ES_INIT;
@@ -170,7 +170,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
       {
         // BEacon G detected first
         case ES_BEACON_G_DETECTED:  
-          DB_printf("Beacon Service: Beacon G detected First\r\n");
+          //DB_printf("Beacon Service: Beacon G detected First\r\n");
           //FirstBeacon = 1;
           //CurrentState = Chill_State;
           
@@ -180,7 +180,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
 
         // BEacon G detected first
         case ES_BEACON_B_DETECTED:  
-          DB_printf("Beacon Service: Beacon B detected First\r\n");
+          //DB_printf("Beacon Service: Beacon B detected First\r\n");
           //FirstBeacon = 2;
           //CurrentState = WaitForSecondBeacon;
           
@@ -192,10 +192,10 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
         // Beacon 
         case ES_BEACON_L_DETECTED:
         {
-          DB_printf("Beacon Service: Beacon L detected First\r\n");
+          //DB_printf("Beacon Service: Beacon L detected First\r\n");
           FirstBeacon = 3;
           CurrentState = Chill_State;
-          DB_printf("BeaconService: Sending Arena Green\r\n");
+          //DB_printf("BeaconService: Sending Arena Green\r\n");
           // Post to GamePLayHSM
           ES_Event_t Arena = {.EventType = ES_IN_ARENA_GREEN, .EventParam = 0};
           PostGamePlayHSM(Arena);
@@ -206,11 +206,11 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
         }
         // Beacon 
         case ES_BEACON_R_DETECTED: {
-          DB_printf("Beacon Service: Beacon R detected First\r\n");
+          //DB_printf("Beacon Service: Beacon R detected First\r\n");
           FirstBeacon = 4;
           CurrentState = Chill_State;
           
-          DB_printf("BeaconService: Sending Arena BLUE\r\n");
+          //DB_printf("BeaconService: Sending Arena BLUE\r\n");
           // Post to GamePLayHSM
           ES_Event_t Arena = {.EventType = ES_IN_ARENA_BLUE, .EventParam = 0};
           PostGamePlayHSM(Arena);
@@ -233,13 +233,13 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
       {
         // BEacon G detected second
         case ES_BEACON_G_DETECTED:  
-          DB_printf("BeaconService: Beacon G detected second\r\n");
+          //DB_printf("BeaconService: Beacon G detected second\r\n");
           
           if (FirstBeacon == 3) {   // L beacon detected first
             //Set Local variable
             BlueArena = false;
             // Debug print
-            DB_printf("BeaconService: Sending Arena Green\r\n");
+            //DB_printf("BeaconService: Sending Arena Green\r\n");
             // Post to GamePLayHSM
             //ES_Event_t Arena = {.EventType = ES_IN_ARENA_GREEN, .EventParam = 0};
             //PostGamePlayHSM(Arena);
@@ -248,7 +248,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
             //Set Local variable
             BlueArena = true;
             // Debug print
-            DB_printf("BeaconService: Sending Arena Blue\r\n");
+            //DB_printf("BeaconService: Sending Arena Blue\r\n");
             // Post to GamePLayHSM
             //ES_Event_t Arena = {.EventType = ES_IN_ARENA_BLUE, .EventParam = 0};
             //PostGamePlayHSM(Arena);
@@ -259,13 +259,13 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
 
           // BEacon B detected second
         case ES_BEACON_B_DETECTED:  
-          DB_printf("BeaconService: Beacon B detected second\r\n");
+          //DB_printf("BeaconService: Beacon B detected second\r\n");
           if (FirstBeacon == 1) {   // G beacon detcted first
             //Set Local variable
             BlueArena = false;
             
             // Debug print
-            DB_printf("BeaconService: Sending Arena Green\r\n");
+            //DB_printf("BeaconService: Sending Arena Green\r\n");
             
             // Post to GamePLayHSM
             //ES_Event_t Arena = {.EventType = ES_IN_ARENA_GREEN, .EventParam = 0};
@@ -275,7 +275,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
             //Set Local variable
             BlueArena = true;
             // Debug print
-            DB_printf("BeaconService: Sending Arena Blue\r\n");
+            //DB_printf("BeaconService: Sending Arena Blue\r\n");
                     
             // Post to GamePLayHSM
             //ES_Event_t Arena = {.EventType = ES_IN_ARENA_BLUE, .EventParam = 0};
@@ -288,13 +288,13 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
 
         // BEacon L detected second
         case ES_BEACON_L_DETECTED:  
-          DB_printf("BeaconService: Beacon L detected second\r\n");
+          //DB_printf("BeaconService: Beacon L detected second\r\n");
           if (FirstBeacon == 4) {   // R beacon detcted first
             //Set Local variable
             BlueArena = false;
             
             // Debug print
-            DB_printf("BeaconService: Sending Arena Green\r\n");
+            //DB_printf("BeaconService: Sending Arena Green\r\n");
             // Post to GamePLayHSM
 //            ES_Event_t Arena = {.EventType = ES_IN_ARENA_GREEN, .EventParam = 0};
 //            PostGamePlayHSM(Arena);
@@ -303,7 +303,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
             //Set Local variable
             BlueArena = true;
             // Debug print
-            DB_printf("BeaconService: Sending Arena Blue\r\n");
+            //DB_printf("BeaconService: Sending Arena Blue\r\n");
             // Post to GamePLayHSM
 //            ES_Event_t Arena = {.EventType = ES_IN_ARENA_BLUE, .EventParam = 0};
 //            PostGamePlayHSM(Arena);
@@ -317,13 +317,13 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
 
         // BEacon R detected second
         case ES_BEACON_R_DETECTED:  
-          DB_printf("BeaconService: Beacon R detected second\r\n");
+          //DB_printf("BeaconService: Beacon R detected second\r\n");
           if (FirstBeacon == 2) {   // B beacon detcted first
             //Set Local variable
             BlueArena = false;
             
             // Debug print
-            DB_printf("BeaconService: Sending Arena Green\r\n");
+            //DB_printf("BeaconService: Sending Arena Green\r\n");
                         
             // Post to GamePLayHSM
 //            ES_Event_t Arena = {.EventType = ES_IN_ARENA_GREEN, .EventParam = 0};
@@ -334,7 +334,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
             BlueArena = true;
             
             // Debug print
-            DB_printf("BeaconService: Sending Arena Blue\r\n");
+            //DB_printf("BeaconService: Sending Arena Blue\r\n");
             
             // Post to GamePLayHSM
 //            ES_Event_t Arena = {.EventType = ES_IN_ARENA_BLUE, .EventParam = 0};
@@ -348,7 +348,7 @@ ES_Event_t RunBeaconService(ES_Event_t ThisEvent)
     break;
     
     case Chill_State:
-      DB_printf("BeaconService: Chill State, should no longer see events from Beacon Service\r\n");
+      //DB_printf("BeaconService: Chill State, should no longer see events from Beacon Service\r\n");
       break;
     
     break;

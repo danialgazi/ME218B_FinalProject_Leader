@@ -70,7 +70,7 @@
 #define ENTRY_STATE GI_ROTATING_CW
 #define MOTOR_SET_SPEED 45
 #define MOTOR_TURN_SPEED 30
-#define MOTOR_BEACON_TURN_SPEED 30
+#define MOTOR_BEACON_TURN_SPEED 28
 #define COLLECTOR_TIMER 5
 /*---------------------------- Module Functions ---------------------------*/
 /* prototypes for private functions for this machine, things like during
@@ -104,7 +104,7 @@ bool Allow_Ts = false;
 ****************************************************************************/
 ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
 {
-   DB_printf("In GameInit: RunGameInit\r\n");
+   //DB_printf("In GameInit: RunGameInit\r\n");
    bool MakeTransition = false;/* are we making a state transition? */
    GameInitState_t NextState = CurrentState;
    ES_Event_t EntryEventKind = { ES_ENTRY, 0 };// default to normal entry to new state
@@ -113,7 +113,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
    switch ( CurrentState )
    {
        case GI_ROTATING_CW :       // If current state is state one
-         DB_printf("In GameInit: GI_ROTATING_CW\r\n");
+         //DB_printf("In GameInit: GI_ROTATING_CW\r\n");
          // Execute During function for state one. ES_ENTRY & ES_EXIT are
          // processed here allow the lower level state machines to re-map
          // or consume the event
@@ -124,7 +124,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
-                DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
+                //DB_printf("In GameInit: GI_ROTATING_CW: ES_ENTRY \r\n");
                 // INtalize Flag Servo to 90
                 servoSetAngle(SERVO_FLAG, 90);
 
@@ -133,7 +133,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                 break;
               
               case ES_IN_ARENA_GREEN :
-                DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_GREEN \r\n");
+                //DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_GREEN \r\n");
                 //Stop Motor
                 MotorStop();
                 //Send command to servo to raise Green Flag
@@ -145,7 +145,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                 break;
 
               case ES_IN_ARENA_BLUE :
-                DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_BLUE \r\n");
+                //DB_printf("In GameInit: GI_ROTATING_CW: ES_IN_ARENA_BLUE \r\n");
                 //Stop Motor
                 MotorStop();
                 //Send command to servo to raise Blue Flag
@@ -163,19 +163,19 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
        break;
 
       case GI_ROTATING_CCW : 
-        DB_printf("In GameInit: GI_ROTATING_CCW\r\n");
+        //DB_printf("In GameInit: GI_ROTATING_CCW\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
-              DB_printf("In GameInit: GI_ROTATING_CCW: ES_ENTRY \r\n");
+              //DB_printf("In GameInit: GI_ROTATING_CCW: ES_ENTRY \r\n");
               // Rotate Clockwise contiously
               MotorRotateCCW(0, MOTOR_TURN_SPEED); // (angle, speed)
               break;
 
             case ES_MIDDLE_TAPE_ONLY:
-              DB_printf("In GameInit: GI_ROTATING_CCW: ES_MIDDLE_TAPE_ONLY:\r\n");
+              //DB_printf("In GameInit: GI_ROTATING_CCW: ES_MIDDLE_TAPE_ONLY:\r\n");
               MotorStop();
 
               NextState = GI_MOVE_FWD;
@@ -190,13 +190,13 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
         break;
 
       case GI_MOVE_FWD:       
-        DB_printf("In GameInit: GI_MOVE_FWD:\r\n");
+        //DB_printf("In GameInit: GI_MOVE_FWD:\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
-              DB_printf("In GameInit: GI_MOVE_FWD: ES_ENTRY \r\n");
+              //DB_printf("In GameInit: GI_MOVE_FWD: ES_ENTRY \r\n");
               // Move Forward Contioulsy
               MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
               TapeEnable(0);
@@ -206,7 +206,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
 
               
             case ES_TIMEOUT: 
-                DB_printf("In GameInit: GI_MOVE_FWD: ES_TIMEOUT -> Allowing TJUNCTIONS now:\r\n");
+                //DB_printf("In GameInit: GI_MOVE_FWD: ES_TIMEOUT -> Allowing TJUNCTIONS now:\r\n");
                 if (CurrentEvent.EventParam == COLLECTOR_TIMER) {
                     // Set TJunction Allowed variable -> prevent false T Junction calls
                     Allow_Ts = true;
@@ -216,14 +216,14 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
                     ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
                     ServoArmTestEvent.EventParam = 120;
                     PostArmServoService(ServoArmTestEvent);
-                    DB_printf("\n\rIn GameINit: Moving Arm to 120\n\r");
+                    //DB_printf("\n\rIn GameINit: Moving Arm to 120\n\r");
                 }
                 break;
                 
                 
             case ES_TJUNCTION:
               if (Allow_Ts) {
-                DB_printf("In GameInit: GI_MOVE_FWD: ES_TJUNCTION:\r\n");
+                //DB_printf("In GameInit: GI_MOVE_FWD: ES_TJUNCTION:\r\n");
 
                 MotorStop();
 
@@ -242,19 +242,19 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
         break;
 
       case GI_ROTATING_CW_90 :  
-        DB_printf("In GameInit: GI_ROTATING_CW_90\r\n");
+        //DB_printf("In GameInit: GI_ROTATING_CW_90\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
-              DB_printf("In GameInit: GI_ROTATING_CW_90: ES_ENTRY \r\n");
+              //DB_printf("In GameInit: GI_ROTATING_CW_90: ES_ENTRY \r\n");
               // Rotate Clockwise contiously
               MotorRotateCW(0, MOTOR_TURN_SPEED); // (angle, speed)
               break;
 
             case ES_MIDDLE_TAPE_ONLY :
-              DB_printf("In GameInit: GI_ROTATING_CW_90: ES_MIDDLE_TAPE_ONLY\r\n");
+              //DB_printf("In GameInit: GI_ROTATING_CW_90: ES_MIDDLE_TAPE_ONLY\r\n");
               MotorStop();
               //PostExit Condition;
               PostGamePlayHSM((ES_Event_t){ ES_INIT_DONE, 0 });
@@ -305,7 +305,7 @@ ES_Event_t RunGameInitFSM ( ES_Event_t CurrentEvent )
 ****************************************************************************/
 void StartGameInitFSM ( ES_Event_t CurrentEvent )
 {
-    DB_printf("In Game INIT: StartGameInit\r\n");
+    //DB_printf("In Game INIT: StartGameInit\r\n");
     
    // to implement entry to a history state or directly to a substate
    // you can modify the initialization of the CurrentState variable

@@ -108,7 +108,7 @@ bool FirstT = true;       // BOol for which T junction we are on when moving bac
 ****************************************************************************/
 ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 {
-   //DB_printf("In GameBeacon: RunGameBeacon\r\n");
+   ////DB_printf("In GameBeacon: RunGameBeacon\r\n");
    bool MakeTransition = false;/* are we making a state transition? */
    GameBeaconState_t NextState = CurrentState;
    ES_Event_t EntryEventKind = { ES_ENTRY, 0 };// default to normal entry to new state
@@ -117,13 +117,13 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
    switch ( CurrentState )
    {
        case GB_MOVE_FWD :    
-         DB_printf("In GameBeacon: GB_MOVE_FWD\r\n");
+         //DB_printf("In GameBeacon: GB_MOVE_FWD\r\n");
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY:
-                DB_printf("In GameBeacon: GB_MOVE_FWD: ES_ENTRY\r\n");
+                //DB_printf("In GameBeacon: GB_MOVE_FWD: ES_ENTRY\r\n");
                 // Enable Tape Service before entering this mode. Only certain cases you want it on.
                 // Move Forward Contioulsy
                 MotorMoveForward(0, MOTOR_SET_SPEED);  // (angle, speed)
@@ -132,7 +132,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               
               // At first junction right out of dispenser
               case ES_BACK_RIGHT_DETECTED :
-                DB_printf("In GameBeacon: GB_MOVE_FWD: ES_BACK_RIGHT_DETECTED\r\n");
+                //DB_printf("In GameBeacon: GB_MOVE_FWD: ES_BACK_RIGHT_DETECTED\r\n");
                 MotorStop();
                 NextState = GB_ROTATING_CW_90;
                 MakeTransition = true;
@@ -141,7 +141,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
               
               // at junction righ before bucket
               case ES_DISTANCE_MET :
-                DB_printf("In GameBeacon: GB_MOVE_FWD: ES_DISTANCE_MET\r\n");
+                //DB_printf("In GameBeacon: GB_MOVE_FWD: ES_DISTANCE_MET\r\n");
                 MotorStop();
                 
                 if (atBucket == false) {
@@ -157,7 +157,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
                 break;
 
             case ES_EXIT:
-              DB_printf("In GameBeacon: GB_MOVE_FWD: ES_EXIT\r\n");
+              //DB_printf("In GameBeacon: GB_MOVE_FWD: ES_EXIT\r\n");
               // Turn Off Tape Follow Service
               TapeDisable();
               break;
@@ -166,19 +166,19 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
        break;
 
       case GB_ROTATING_CW_90 :    
-        DB_printf("In GameBeacon: GB_ROTATING_CW_90\r\n");
+        //DB_printf("In GameBeacon: GB_ROTATING_CW_90\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
-              DB_printf("In GameBeacon: GB_ROTATING_CW_90: ES_ENTRY\r\n");
+              //DB_printf("In GameBeacon: GB_ROTATING_CW_90: ES_ENTRY\r\n");
               // Rotate Clockwise contiously
               MotorRotateCW(90, MOTOR_SET_SPEED); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
-              DB_printf("In GameBeacon: GB_ROTATING_CW_90: ES_DISTANCE_MET\r\n");
+              //DB_printf("In GameBeacon: GB_ROTATING_CW_90: ES_DISTANCE_MET\r\n");
               MotorStop();
 
               if (returning == false && first)  // Going for cloest beacon
@@ -217,19 +217,19 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
         break;
 
       case GB_ROTATING_CCW_90 :  
-        DB_printf("In GameBeacon: GB_ROTATING_CCW_90\r\n");
+        //DB_printf("In GameBeacon: GB_ROTATING_CCW_90\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
-              DB_printf("In GameBeacon: GB_ROTATING_CCW_90: ES_ENTRY\r\n");
+              //DB_printf("In GameBeacon: GB_ROTATING_CCW_90: ES_ENTRY\r\n");
               // Rotate Clockwise contiously
               MotorRotateCCW(90, MOTOR_SET_SPEED); // (angle, speed)
               break;
 
             case ES_DISTANCE_MET:
-              DB_printf("In GameBeacon: GB_ROTATING_CCW_90: ES_DISTANCE_MET\r\n");
+              //DB_printf("In GameBeacon: GB_ROTATING_CCW_90: ES_DISTANCE_MET\r\n");
               MotorStop();
 
               if (returning == false) 
@@ -250,7 +250,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 					    break;
             
             case ES_EXIT :
-              DB_printf("In GameBeacon: GB_ROTATING_CCW_90: ES_EXIT\r\n");
+              //DB_printf("In GameBeacon: GB_ROTATING_CCW_90: ES_EXIT\r\n");
               break;
           }
         }
@@ -258,13 +258,13 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 
 
       case GB_DISPENSING :
-        DB_printf("In GameBeacon: GB_DISPENSING\r\n");
+        //DB_printf("In GameBeacon: GB_DISPENSING\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
-              DB_printf("In GameBeacon: GB_DISPENSING: ES_ENTRY\r\n");
+              //DB_printf("In GameBeacon: GB_DISPENSING: ES_ENTRY\r\n");
               MotorStop();
               // Move dispensing Arm to dispensing angle
 
@@ -277,7 +277,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 
 
             case ES_TIMEOUT:
-              DB_printf("In GameBeacon: GB_DISPENSING: ES_TIMEOUT\r\n");
+              //DB_printf("In GameBeacon: GB_DISPENSING: ES_TIMEOUT\r\n");
               if (CurrentEvent.EventParam == DISPENSING_TIMER) {
                 MotorStop();
                 NextState = GB_MOVE_BACKWARDS;
@@ -293,13 +293,13 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
         break;
 
       case GB_MOVE_BACKWARDS :   
-         DB_printf("In GameBeacon: GB_MOVE_BACKWARDS\r\n");
+         //DB_printf("In GameBeacon: GB_MOVE_BACKWARDS\r\n");
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
-                DB_printf("In GameBeacon: GB_MOVE_BACKWARDS: ES_ENTRY\r\n");
+                //DB_printf("In GameBeacon: GB_MOVE_BACKWARDS: ES_ENTRY\r\n");
                 if (FirstT == false) {
                   //TapeEnable();
                 }
@@ -308,7 +308,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
                 break;
               
               case ES_TJUNCTION:
-                DB_printf("In GameBeacon: GB_MOVE_BACKWARDS: ES_TJUNCTION\r\n");
+                //DB_printf("In GameBeacon: GB_MOVE_BACKWARDS: ES_TJUNCTION\r\n");
                 MotorStop();
 
                 // Check which junction
@@ -325,7 +325,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
                 break;
 
               case ES_EXIT :
-                DB_printf("In GameBeacon: GB_MOVE_BACKWARDS: ES_EXIT\r\n");
+                //DB_printf("In GameBeacon: GB_MOVE_BACKWARDS: ES_EXIT\r\n");
                 // Turn off any like Tape Follower stuff etc.
                 TapeDisable();
                 break;
@@ -369,7 +369,7 @@ ES_Event_t RunGameBeaconFSM ( ES_Event_t CurrentEvent )
 ****************************************************************************/
 void StartGameBeaconFSM( ES_Event_t CurrentEvent )
 {
-   DB_printf("In GameBeacon: StartGameBeacon\r\n");
+   //DB_printf("In GameBeacon: StartGameBeacon\r\n");
    // to implement entry to a history state or directly to a substate
    // you can modify the initialization of the CurrentState variable
    // otherwise just start in the entry state every time the state machine

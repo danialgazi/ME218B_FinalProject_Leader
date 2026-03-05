@@ -12,7 +12,7 @@
     Floats must be explicitly  cast to int before printing.
 
   Notes
-    The maximum line length from a single call to DB_printf() is LINE_LEN
+    The maximum line length from a single call to //DB_printf() is LINE_LEN
     characters. This is the size of an allocated buffer. If you exceed this,
     you will overrun the stack. The length of any number field in the
     resulting line can not be longer than FIELD_LEN.
@@ -50,7 +50,7 @@ static void uitoa(char **buf, unsigned int i, unsigned int baseNum);
 /*------------------------------ Module Code ------------------------------*/
 /****************************************************************************
  Function
-    DB_printf
+    //DB_printf
 
  Parameters
     a char * format string, followed by a variable number of arguments
@@ -206,35 +206,35 @@ void main(void)
   unsigned long LongOne = 123456789;
 
   Terminal_HWInit();
-  DB_printf("\nBeginning DB_printf() test compiled at %s on %s\n\n", __TIME__, __DATE__);
+  //DB_printf("\nBeginning //DB_printf() test compiled at %s on %s\n\n", __TIME__, __DATE__);
 
-   DB_printf("Printing an unsigned char UCHAR_MIN, Decimal mode(%%u): %u, Hex mode: %x\n\n",ucl, ucl);
+   //DB_printf("Printing an unsigned char UCHAR_MIN, Decimal mode(%%u): %u, Hex mode: %x\n\n",ucl, ucl);
 
-   DB_printf("Printing an unsigned char UCHAR_MAX, Decimal mode(%%u): %u, Hex mode: %x\n\n",uch, uch);
+   //DB_printf("Printing an unsigned char UCHAR_MAX, Decimal mode(%%u): %u, Hex mode: %x\n\n",uch, uch);
 
-   DB_printf("Printing an unsigned int UINT_MIN, Decimal mode(%%u): %u, Hex mode: %x\n\n",uil,uil);
+   //DB_printf("Printing an unsigned int UINT_MIN, Decimal mode(%%u): %u, Hex mode: %x\n\n",uil,uil);
 
-   DB_printf("Printing an unsigned int UINT_MAX, Decimal mode(%%u): %u\n",uih);
-   DB_printf("Printing an unsigned int UIINT_MAX, Hex mode: %x\n\n",uih);
+   //DB_printf("Printing an unsigned int UINT_MAX, Decimal mode(%%u): %u\n",uih);
+   //DB_printf("Printing an unsigned int UIINT_MAX, Hex mode: %x\n\n",uih);
 
-   DB_printf("Printing an signed char SCHAR_MIN, Decimal mode(%%d): %d\n",cl);
-   DB_printf("Printing an signed char SCHAR_MAX, Decimal mode(%%d):  %d\n\n",ch);
+   //DB_printf("Printing an signed char SCHAR_MIN, Decimal mode(%%d): %d\n",cl);
+   //DB_printf("Printing an signed char SCHAR_MAX, Decimal mode(%%d):  %d\n\n",ch);
    
-   DB_printf("Printing an signed int INT_MIN, Decimal mode(%%d): %d\n",il);
-   DB_printf("Printing an signed int INT_MAX, Decimal mode(%%d):  %d\n\n",ih);
+   //DB_printf("Printing an signed int INT_MIN, Decimal mode(%%d): %d\n",il);
+   //DB_printf("Printing an signed int INT_MAX, Decimal mode(%%d):  %d\n\n",ih);
 
-   DB_printf("Printing a char as a single character: %c\n", c);
-   DB_printf("Printing a string w/ embedded NL: %s\n\n", String);
+   //DB_printf("Printing a char as a single character: %c\n", c);
+   //DB_printf("Printing a string w/ embedded NL: %s\n\n", String);
 
-   DB_printf("Attempting to print a long: %l\n",LongOne);
-   DB_printf("Attempting to print a float: %f\n",Floater);
-//   DB_printf("A way to print a long value: %x%x\n", HIWORD(LongOne),LOWORD(LongOne));
+   //DB_printf("Attempting to print a long: %l\n",LongOne);
+   //DB_printf("Attempting to print a float: %f\n",Floater);
+//   //DB_printf("A way to print a long value: %x%x\n", HIWORD(LongOne),LOWORD(LongOne));
 
 #else
    Terminal_HWInit();
-  DB_printf("\nBeginning DB_printf() test:\n");
-  DB_printf( "compiled at %s on %s\n", __TIME__, __DATE__);
-   DB_printf("Hello World!\n");
+  //DB_printf("\nBeginning //DB_printf() test:\n");
+  //DB_printf( "compiled at %s on %s\n", __TIME__, __DATE__);
+   //DB_printf("Hello World!\n");
 #endif  //LONGTEST
 
   while(1) //hang out in this loop forever, moving bytes to UART until finished

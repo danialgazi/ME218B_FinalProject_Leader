@@ -333,6 +333,8 @@
         <C32Global>
         </C32Global>
       </item>
+      <item path="ProjectSource/ADService.c" ex="true" overriding="false">
+      </item>
       <item path="ProjectSource/CommandGenerator.c" ex="true" overriding="false">
         <C32>
         </C32>

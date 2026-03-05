@@ -33,7 +33,7 @@
 /****************************************************************************/
 // This macro determines that nuber of services that are *actually* used in
 // a particular application. It will vary in value from 1 to MAX_NUM_SERVICES
-#define NUM_SERVICES 7
+#define NUM_SERVICES 6
 
 /****************************************************************************/
 // These are the definitions for Service 0, the lowest priority service.
@@ -57,13 +57,11 @@
 // These are the definitions for Service 1
 #if NUM_SERVICES > 1
 // the header file with the public function prototypes
-#define SERV_1_HEADER "ADService.h"
-// the name of the Init function
-#define SERV_1_INIT InitADService
-// the name of the run function
-#define SERV_1_RUN RunADService
-// How big should this services Queue be?
-#define SERV_1_QUEUE_SIZE 3
+#define SERV_1_HEADER "GamePlayHSM.h"
+#define SERV_1_INIT InitGamePlayHSM
+#define SERV_1_RUN RunGamePlayHSM
+
+#define SERV_1_QUEUE_SIZE 8
 #endif
 
 /****************************************************************************/
@@ -347,19 +345,19 @@ typedef enum
 // priority in servicing them
 #define TIMER_UNUSED ((pPostFunc)0)
 #define TIMER3_RESP_FUNC PostPICLeaderService 
-#define TIMER0_RESP_FUNC PostADService        // AD (analog/digital) Timer
+#define TIMER0_RESP_FUNC TIMER_UNUSED     // AD (analog/digital) Timer
 #define TIMER1_RESP_FUNC TIMER_UNUSED    
 #define TIMER2_RESP_FUNC TIMER_UNUSED       
- #define TIMER4_RESP_FUNC TIMER_UNUSED 
- #define TIMER5_RESP_FUNC TIMER_UNUSED       
- #define TIMER6_RESP_FUNC TIMER_UNUSED
-//#define TIMER4_RESP_FUNC PostGamePlayHSM   
-//#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
-//#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
+// #define TIMER4_RESP_FUNC TIMER_UNUSED 
+// #define TIMER5_RESP_FUNC TIMER_UNUSED       
+// #define TIMER6_RESP_FUNC TIMER_UNUSED
+#define TIMER4_RESP_FUNC PostGamePlayHSM   
+#define TIMER5_RESP_FUNC PostGamePlayHSM        // Timer for how long to be collecting coal for
+#define TIMER6_RESP_FUNC PostGamePlayHSM        // Timer for how long to be dispensing coal for
 #define TIMER7_RESP_FUNC PostMotorModuleService // Timer for polling to see if we have met the distance
 #define TIMER8_RESP_FUNC PostArmServoService      // Timer for arm servo speed control
-#define TIMER9_RESP_FUNC TIMER_UNUSED
-//#define TIMER9_RESP_FUNC PostGamePlayHSM 
+//#define TIMER9_RESP_FUNC TIMER_UNUSED
+#define TIMER9_RESP_FUNC PostGamePlayHSM 
 #define TIMER10_RESP_FUNC TIMER_UNUSED
 #define TIMER11_RESP_FUNC TIMER_UNUSED
 #define TIMER12_RESP_FUNC TIMER_UNUSED
@@ -376,7 +374,7 @@ typedef enum
 
 //#define SERVICE0_TIMER      15
 #define QUERY_TIMER 3
-#define AD_TIMER            0
+
 #define COLLECTOR_TIMER 5
 #define DISPENSING_TIMER 6
 #define DistanceTimer 7

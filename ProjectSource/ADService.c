@@ -80,17 +80,17 @@ bool InitADService(uint8_t Priority)
 
   
   // Set pins to digital/analog
-  ANSELAbits.ANSA1 = 1;     // RB2 (AN4) to analog (pot data pin)
+  //ANSELAbits.ANSA1 = 1;     // RB2 (AN4) to analog (pot data pin)
 
   // Set pins to input/output
-  TRISAbits.TRISA1 =  1;    // RB2 to input (pot data pin)
+  //TRISAbits.TRISA1 =  1;    // RB2 to input (pot data pin)
 
   // Configure and enable the ADC using your library function
   if (!ADC_ConfigAutoScan(BIT1HI)) { // BIT1HI corresponds to AN1
-    DB_printf("ILLEGAL PIN FOR ADC");
+    //DB_printf("ILLEGAL PIN FOR ADC");
   }
   
-  //DB_printf("In Ad Service Test");
+  ////DB_printf("In Ad Service Test");
   
   // Start AD Timer to keep track of potentiometer polling frequency
   ES_Timer_InitTimer(AD_TIMER, AD_TIMER_PERIOD);
@@ -156,7 +156,7 @@ ES_Event_t RunADService(ES_Event_t ThisEvent)
   /********************************************
    in here you write your service code
    *******************************************/
-  // DB_printf("RunADService: ES_TIMOUT \n");
+  // //DB_printf("RunADService: ES_TIMOUT \n");
 
   // Check if AD Timer elapsed
   if (ThisEvent.EventType == ES_TIMEOUT && ThisEvent.EventParam == AD_TIMER) {
@@ -169,13 +169,13 @@ ES_Event_t RunADService(ES_Event_t ThisEvent)
     // Set current potentiometer value from multiread array contents
     currentPotVal = ResultsArray[0];
 
-    //DB_printf("Line Sensor Value %u\r\n", (unsigned int)currentPotVal);
+    ////DB_printf("Line Sensor Value %u\r\n", (unsigned int)currentPotVal);
 
     // Reset timer
     ES_Timer_InitTimer(AD_TIMER, AD_TIMER_PERIOD);
 
     // Debug print statement
-    // DB_printf("Current Duty Cycle (pot scaled): %d \n", currentPotVal);
+    // //DB_printf("Current Duty Cycle (pot scaled): %d \n", currentPotVal);
   }
 
   return ReturnEvent;

@@ -116,21 +116,21 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
    switch ( CurrentState )
    {
        case GC_MOVE_FWD : 
-         DB_printf("In GameCollect: GC_MOVE_FWD\r\n");
+         //DB_printf("In GameCollect: GC_MOVE_FWD\r\n");
          
          if(CurrentEvent.EventType != ES_NO_EVENT) //If an event is active
             {
             switch (CurrentEvent.EventType) {
                 case ES_ENTRY: 
-                    DB_printf("In GameCollect: GT_MOVE_FWD: ES_ENTRY\r\n");
+                    //DB_printf("In GameCollect: GT_MOVE_FWD: ES_ENTRY\r\n");
                     // Enable Tape Follow
                     TapeEnable(0);
                     // Move Forward Contioulsy
-                    MotorMoveForward(0, 40); // (angle, speed)
+                    MotorMoveForward(0, 35); // (angle, speed)
                     break;
                     
                 case ES_TJUNCTION :
-                    DB_printf("In GameCollect: GT_MOVE_FWD: ES_TJUNCTION\r\n");
+                    //DB_printf("In GameCollect: GT_MOVE_FWD: ES_TJUNCTION\r\n");
                     MotorStop();
 
                     // Lower Arm
@@ -138,7 +138,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                     ServoArmTestEvent.EventType = ES_NEW_SERVO_ANGLE_REQUESTED;
                     ServoArmTestEvent.EventParam = 0;
                     PostArmServoService(ServoArmTestEvent);
-                    DB_printf("\n\rIn GameCollect: Moving Arm to 0\n\r");
+                    //DB_printf("\n\rIn GameCollect: Moving Arm to 0\n\r");
 
                     NextState = GC_MOVE_CLOCKWISE_TINY;
                     MakeTransition = true;
@@ -146,7 +146,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                     break;
                 
                 case ES_EXIT:
-                    DB_printf("In GameCollect: GT_MOVE_FWD: ES_EXIT\r\n");
+                    //DB_printf("In GameCollect: GT_MOVE_FWD: ES_EXIT\r\n");
                     // Turn Off Tape Follow Service
                     TapeDisable();
                     break;
@@ -155,19 +155,19 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
          break;
        
        case GC_MOVE_CLOCKWISE_TINY:
-           DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY\r\n");
+           //DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY\r\n");
             if (CurrentEvent.EventType != ES_NO_EVENT) //If an event is active
             {
                 switch (CurrentEvent.EventType) {
                     case ES_ENTRY:
-                     DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_ENTRY\r\n");
+                     //DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_ENTRY\r\n");
                      // Move Forward Contioulsy
                      MotorRotateCW(0, MOTOR_SET_SPEED);
-                     ES_Timer_InitTimer(COLLECTOR_TIMER, 300); 
+                     ES_Timer_InitTimer(COLLECTOR_TIMER, 175); 
                      break;
 
                  case ES_TIMEOUT :
-                     DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_TIMEOUT\r\n");
+                     //DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_TIMEOUT\r\n");
                      if (CurrentEvent.EventParam == COLLECTOR_TIMER) {
                          MotorStop();
 
@@ -178,7 +178,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                      break;
 
                  case ES_EXIT:
-                     DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_EXIT\r\n");
+                     //DB_printf("In GameCollect: GC_MOVE_CLOCKWISE_TINY: ES_EXIT\r\n");
                      // Turn Off Tape Follow Service
                      TapeDisable();
                      break;
@@ -187,27 +187,27 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
            break;
            
        case GC_MOVE_BACKWARDS : 
-         DB_printf("In GameCollect: GC_MOVE_BACKWARDS\r\n");
+         //DB_printf("In GameCollect: GC_MOVE_BACKWARDS\r\n");
          if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
          {
             switch (CurrentEvent.EventType)
             {
               case ES_ENTRY : 
-                DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_ENTRY\r\n");
+                //DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_ENTRY\r\n");
                 // Enable Tape Follow
                 //TapeEnable(1);
                 
                 // Movebackward X mm -> MotorMoveBackward(uint32_t distance, int8_t speed) 
                 //MotorMoveBackward(0, MOTOR_SET_SPEED); // (angle, speed)
                 motorSetSpeed(MOTOR_LEFT, -40);
-                motorSetSpeed(MOTOR_RIGHT, -40);
+                motorSetSpeed(MOTOR_RIGHT, -43);
                 // Start Backwards -> 10 seconds
                 ES_Timer_InitTimer(COLLECTOR_TIMER, 10000); 
                 break;
               
                 // Once we reach dsired distance -> Posted by motor module
               case ES_TIMEOUT :
-                DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_TIMEOUT\r\n");
+                //DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_TIMEOUT\r\n");
                 if (CurrentEvent.EventParam == COLLECTOR_TIMER) {
                     //Stop Motor
                     MotorStop();
@@ -219,7 +219,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                 break;
                
               case ES_EXIT :
-                  DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_EXIT\r\n");
+                  //DB_printf("In GameCollect: GC_MOVE_BACKWARDS: ES_EXIT\r\n");
                   // Disable Tape Follow
                   TapeDisable();
                   break;
@@ -228,34 +228,34 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
        break;
 
       case GC_COLLECTING_COAL :
-        DB_printf("In GameCollect: GC_COLLECTING_COAL\r\n");
+        //DB_printf("In GameCollect: GC_COLLECTING_COAL\r\n");
         if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
         {
           switch (CurrentEvent.EventType)
           {
             case ES_ENTRY:
-              DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_ENTRY\r\n");
+              //DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_ENTRY\r\n");
               // Set NUM_OF_WACKS to 0;
               NUM_OF_WACKS = 0;
               
               MotorMoveForward(0, 30);
               
-              ES_Timer_InitTimer(COLLECTOR_TIMER, COLLECTING_TIME); 
+              //ES_Timer_InitTimer(COLLECTOR_TIMER, COLLECTING_TIME); 
               // Start AllPurpose_TIMER -> 0.500 seconds
-              ES_Timer_InitTimer(AllPurpose_TIMER, 200); ; 
+              ES_Timer_InitTimer(AllPurpose_TIMER, 100); ; 
               
               break;
 
             case ES_TIMEOUT:
-              DB_printf("\n\r\n");
-              DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_TIMEOUT\r\n");
-              if (CurrentEvent.EventParam == COLLECTOR_TIMER)
-                {
-                // PostExit Condition;
-                  PostGamePlayHSM((ES_Event_t){ ES_COLLECT_DONE, 0 });
-                  ReturnEvent.EventType = ES_NO_EVENT;
-                break;
-              }
+              //DB_printf("\n\r\n");
+              //DB_printf("In GameCollect: GC_COLLECTING_COAL: ES_TIMEOUT\r\n");
+//              if (CurrentEvent.EventParam == COLLECTOR_TIMER)
+//                {
+//                // PostExit Condition;
+//                  PostGamePlayHSM((ES_Event_t){ ES_COLLECT_DONE, 0 });
+//                  ReturnEvent.EventType = ES_NO_EVENT;
+//                break;
+//              }
               if (CurrentEvent.EventParam == AllPurpose_TIMER)
                 {
                 MotorStop();
@@ -267,6 +267,9 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                   NUM_OF_WACKS += 1;
                   // Start AllPurpose_TIMER -> 0.500 seconds
                   ES_Timer_InitTimer(Reset_TIMER, Rate_OF_Collect);
+                } else {
+                    PostGamePlayHSM((ES_Event_t){ ES_COLLECT_DONE, 0 });
+                    ReturnEvent.EventType = ES_NO_EVENT;
                 }
                 break;
               }
@@ -325,7 +328,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
 ****************************************************************************/
 void StartGameCollectFSM ( ES_Event_t CurrentEvent )
 {
-   DB_printf("In GameCollect: StartGameCollect\r\n");
+   //DB_printf("In GameCollect: StartGameCollect\r\n");
    // to implement entry to a history state or directly to a substate
    // you can modify the initialization of the CurrentState variable
    // otherwise just start in the entry state every time the state machine

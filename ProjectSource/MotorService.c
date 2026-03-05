@@ -349,21 +349,21 @@
 
 //         // now put the machine into the actual initial state
 //         CurrentState = UpdatePWM;
-//         DB_printf("Type a Character\r\n");
-//         DB_printf("0 = ES_STOP\r\n");
+//         //DB_printf("Type a Character\r\n");
+//         //DB_printf("0 = ES_STOP\r\n");
 
-//         DB_printf("1 = ES_DriveForward_half\r\n");
-//         DB_printf("2 = ES_DriveForward_full\r\n");
-//         DB_printf("3 = ES_DriveBackward_half\r\n");
-//         DB_printf("4 = ES_DriveBackward_full\r\n");
+//         //DB_printf("1 = ES_DriveForward_half\r\n");
+//         //DB_printf("2 = ES_DriveForward_full\r\n");
+//         //DB_printf("3 = ES_DriveBackward_half\r\n");
+//         //DB_printf("4 = ES_DriveBackward_full\r\n");
 
-//         DB_printf("q = ES_RotateCCW_90\r\n");
-//         DB_printf("w = ES_RotateCCW_45\r\n");
-//         DB_printf("e = ES_RotateCW_45\r\n");
-//         DB_printf("r = ES_RotateCW_90\r\n");
+//         //DB_printf("q = ES_RotateCCW_90\r\n");
+//         //DB_printf("w = ES_RotateCCW_45\r\n");
+//         //DB_printf("e = ES_RotateCW_45\r\n");
+//         //DB_printf("r = ES_RotateCW_90\r\n");
 
-//         DB_printf("a = ES_Align\r\n");
-//         DB_printf("t = ES_Tape\r\n");
+//         //DB_printf("a = ES_Align\r\n");
+//         //DB_printf("t = ES_Tape\r\n");
 
 //       }
 //     }
@@ -397,7 +397,7 @@
 //         case ES_STOP:
 
 //         {
-//           DB_printf("Case: ES_STOP\r\n");
+//           //DB_printf("Case: ES_STOP\r\n");
 //           // Set both to 0 PWM o fully stop
 //           OC1RS = 0;
 //           OC2RS = 0;
@@ -415,7 +415,7 @@
 //         case ES_RotateCW_90:
 
 //         {
-//           DB_printf("Case: RotateCW 90\r\n");
+//           //DB_printf("Case: RotateCW 90\r\n");
 //           // Rotate Code
 //           OC1RS = MotorHalfSpeed;   // Set to half duty cycle
 //           OC2RS = MotorHalfSpeed;  // half duty
@@ -438,7 +438,7 @@
 //         case ES_RotateCW_45:
 
 //         {
-//           DB_printf("Case: RotateCW 45\r\n");
+//           //DB_printf("Case: RotateCW 45\r\n");
 //           // Rotate Code
 //           OC1RS = MotorHalfSpeed;   // Set to half duty cycle
 //           OC2RS = MotorHalfSpeed;
@@ -461,7 +461,7 @@
 //         case ES_RotateCCW_90:
 
 //         {
-//           DB_printf("Case: RotateCCW 90\r\n");
+//           //DB_printf("Case: RotateCCW 90\r\n");
 //           // Rotate Code
 //           OC1RS = MotorHalfSpeed; // half duty
 //           OC2RS = MotorHalfSpeed;   // Set to half duty cycle
@@ -484,7 +484,7 @@
 //         case ES_RotateCCW_45:
 
 //         {
-//           DB_printf("Case: RotateCCW 45\r\n");
+//           //DB_printf("Case: RotateCCW 45\r\n");
 //           // Rotate code
 //           OC1RS = MotorHalfSpeed;
 //           OC2RS = MotorHalfSpeed;   // Set to half duty cycle
@@ -507,7 +507,7 @@
 //         case ES_DriveForward_half:
 
 //         {
-//           DB_printf("Case: Drive Forward Half\r\n");
+//           //DB_printf("Case: Drive Forward Half\r\n");
 //           // Set both to 50% PWM to move forward
 //           OC1RS = MotorHalfSpeed;
 //           OC2RS = MotorHalfSpeed;   // Set to half duty cycle
@@ -527,7 +527,7 @@
 //         case ES_DriveForward_full:
 
 //         {
-//            DB_printf("Case: Drive Forward Full\r\n");
+//            //DB_printf("Case: Drive Forward Full\r\n");
 //           // Set both to 100% PWM to move forward
 //           OC1RS = MotorMaxSpeed;
 //           OC2RS = MotorMaxSpeed;   // Set to half duty cycle
@@ -547,7 +547,7 @@
 //         case ES_DriveBackward_half:
 
 //         {
-//           DB_printf("Case: Drive Backward Half\r\n");
+//           //DB_printf("Case: Drive Backward Half\r\n");
 //           // Set both to 50% PWM
 //           OC1RS = MotorHalfSpeed;
 //           OC2RS = MotorHalfSpeed;   
@@ -567,7 +567,7 @@
 //         case ES_DriveBackward_full:
 
 //         {
-//           DB_printf("Case: Drive Backward Full\r\n");
+//           //DB_printf("Case: Drive Backward Full\r\n");
 //           // Set both to 100% PWM 
 //           OC1RS = MotorMaxSpeed;
 //           OC2RS = MotorMaxSpeed;  
@@ -587,7 +587,7 @@
 //         case ES_Align:
 
 //         {
-//           DB_printf("Case: ES_Align\r\n");
+//           //DB_printf("Case: ES_Align\r\n");
 //           // Reset stopping Variable
 //           STOP_Var = false;
           
@@ -616,7 +616,7 @@
 //         case ES_Tape:
         
 //         { // Same Code as move forward
-//           DB_printf("Case: ES_TAPE\r\n");
+//           //DB_printf("Case: ES_TAPE\r\n");
 
 //           // Reset stopping Variable
 //           STOP_Var = false;
@@ -653,11 +653,11 @@
         
         
 //         case ES_NEW_KEY: {
-//             DB_printf("ES_NEW_KEY received with -> %c <- in Service \r\n", (char)ThisEvent.EventParam);
+//             //DB_printf("ES_NEW_KEY received with -> %c <- in Service \r\n", (char)ThisEvent.EventParam);
 //             // Get the char pressed
 //             char k = (char)ThisEvent.EventParam;
             
-//             //DB_printf("Key Pressed %c\r\n", (char) k);
+//             ////DB_printf("Key Pressed %c\r\n", (char) k);
             
 //             ES_Event_t e = { .EventType = ES_NO_EVENT, .EventParam = 0 };
             
@@ -877,7 +877,7 @@
 //     TapeFound = getPotVal();
     
 //     // // Debug statement
-//     // DB_printf("TAPE THRESHOLD: %d\n", TapeFound);
+//     // //DB_printf("TAPE THRESHOLD: %d\n", TapeFound);
 
 //     if (Tape && TapeFound > BlackLineThreshold) {
 //         STOP_Var = true;

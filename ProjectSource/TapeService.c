@@ -273,19 +273,19 @@ void TapeDisable() {
 static bool EventToErr(ES_EventType_t t, int8_t *outErr) {
     switch (t) {
         case ES_LEFT_TAPE_ONLY: *outErr = -2;
-            //DB_printf("In Tape Service: ES_LEFT_TAPE_ONLY\r\n");
+            ////DB_printf("In Tape Service: ES_LEFT_TAPE_ONLY\r\n");
             return true;
         case ES_MIDDLE_LEFT_TAPE: *outErr = -1;
-            //DB_printf("In Tape Service: ES_MIDDLE_LEFT_TAPE\r\n");
+            ////DB_printf("In Tape Service: ES_MIDDLE_LEFT_TAPE\r\n");
             return true;
         case ES_MIDDLE_TAPE_ONLY: *outErr = 0;
-            DB_printf("In Tape Service: ES_MIDDLE_TAPE_ONLY\r\n");
+            //DB_printf("In Tape Service: ES_MIDDLE_TAPE_ONLY\r\n");
             return true;
         case ES_MIDDLE_RIGHT_TAPE: *outErr = +1;
-            //DB_printf("In Tape Service: ES_MIDDLE_RIGHT_TAPE\r\n");
+            ////DB_printf("In Tape Service: ES_MIDDLE_RIGHT_TAPE\r\n");
             return true;
         case ES_RIGHT_TAPE_ONLY: *outErr = +2;
-            //DB_printf("In Tape Service: ES_RIGHT_TAPE_ONLY\r\n");
+            ////DB_printf("In Tape Service: ES_RIGHT_TAPE_ONLY\r\n");
             return true;
         default: return false;
     }

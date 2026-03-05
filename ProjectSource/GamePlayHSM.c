@@ -67,13 +67,13 @@ static uint8_t beaconBucketCompleted = 0;
 
 /*---------------------------- Helper Functions ---------------------------*/
 uint8_t CurrentBucketCount() {
-    DB_printf("CurrentBucketCount called, Buckets Completed = %u\r\n", tapeBucketCompleted );
+    //DB_printf("CurrentBucketCount called, Buckets Completed = %u\r\n", tapeBucketCompleted );
     return tapeBucketCompleted;
 }
 
 //void IncreaseBucketCount() {
 //    tapeBucketCompleted++;
-//    DB_printf("IncreaseBucketCount called, New Buckets Completed = %u\r\n", tapeBucketCompleted);
+//    //DB_printf("IncreaseBucketCount called, New Buckets Completed = %u\r\n", tapeBucketCompleted);
 //}
 
 /*------------------------------ Module Code ------------------------------*/
@@ -103,7 +103,7 @@ bool InitGamePlayHSM ( uint8_t Priority )
 
   // Set up motor and Encoders
   motorInit();
-  EncoderInit();
+  //EncoderInit();
   
   ThisEvent.EventType = ES_ENTRY;
   // Start the Master State machine
@@ -167,7 +167,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
             // or consume the event
             CurrentEvent = DuringGameInit(CurrentEvent);
             //process any events
-            DB_printf("In GamePlayHSM: Game Init\r\n");
+            //DB_printf("In GamePlayHSM: Game Init\r\n");
             
             if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
             {
@@ -189,7 +189,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
         case GAME_COLLECT :
             CurrentEvent = DuringGameCollect(CurrentEvent);
             //process any events
-            DB_printf("In GamePlayHSM: Game Collect \r\n");
+            //DB_printf("In GamePlayHSM: Game Collect \r\n");
             
             if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
             {
@@ -216,7 +216,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
         case GAME_TAPE :
             CurrentEvent = DuringGameTape(CurrentEvent);
             //process any events
-            DB_printf("In GamePlayHSM: Game Tape \r\n");
+            //DB_printf("In GamePlayHSM: Game Tape \r\n");
             
             if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
             {
@@ -224,7 +224,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
                 {
                     case ES_TAPE_BUCKET_DONE:
 						// Add to num of tape buckets done
-                        DB_printf("In GamePlayHSM: GAME_TAPE : IncreaseBucketCount called, New Buckets Completed = %u\r\n", tapeBucketCompleted);
+                        //DB_printf("In GamePlayHSM: GAME_TAPE : IncreaseBucketCount called, New Buckets Completed = %u\r\n", tapeBucketCompleted);
 						tapeBucketCompleted++;
 
                         NextState = GAME_COLLECT;
@@ -244,7 +244,7 @@ ES_Event_t RunGamePlayHSM( ES_Event_t CurrentEvent )
         case GAME_BEACON :
             CurrentEvent = DuringGameBeacon(CurrentEvent);
             //process any events
-            DB_printf("In GamePlayHSM: Game Beacon \r\n");
+            //DB_printf("In GamePlayHSM: Game Beacon \r\n");
             
             if ( CurrentEvent.EventType != ES_NO_EVENT ) //If an event is active
             {
@@ -339,7 +339,7 @@ MasterState_t  QueryGamePlayHSM ( void )
 
 static ES_Event_t DuringGameInit( ES_Event_t Event)
 {
-    DB_printf("In GamePlayHSM: DuringGameInit\r\n");
+    //DB_printf("In GamePlayHSM: DuringGameInit\r\n");
     
     ES_Event_t ReturnEvent = Event; // assme no re-mapping or comsumption
 

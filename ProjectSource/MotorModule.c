@@ -46,6 +46,13 @@
 #define T3_PRESCALER      1UL          // if TCKPS=0 => 1:1
 #define PULSES_PER_REV    512UL          // 512 pulese per revolution
 
+
+#define ENC_KP_NUM   12     // start here, tune 1..6
+#define ENC_KP_DEN   1
+#define ENC_CORR_MAX 12
+
+#define CLAMP(x, lo, hi)  (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
+
 /*---------------------------- Module Functions ---------------------------*/
 
 /* prototypes for private functions for this service.They should be functions
@@ -67,11 +74,35 @@ int8_t CommandedSpeed_Left;
 int8_t CommandedSpeed_Right;
 bool active = false; // bool for allowing run service to go
 
+
+/*---------------------------- Module Variables ---------------------------*/
+// with the introduction of Gen2, we need a module level Priority variable
+static uint8_t MyPriority;
+
+static uint8_t TimerFreq = 10;    // Fast for stopping precision
+//static uint32_t GearRatio = 5.9;    // Gear Ratio on our motor
+
+// varaibles for converting ticks into time
+static int32_t Local_RightTicks = 0;
+static int32_t Local_LeftTicks = 0;
+
+static int32_t PrevLeftTicks = 0;
+static int32_t PrevRightTicks = 0;
+static int8_t ReverseBaseSpeed = 0;
+
+static int32_t avg_Ticks = 0;
+
+
+static int32_t targetTicks = 0;       // Target amount of ticks based on x distance in mm
+//bool active = false; // bool for allowing run service to go
+
+
+
 /*----------------------------- Public Module Functions  ----------------------------*/
 
 void MotorStop() 
     {
-        DB_printf("In Motor Module: STOP\r\n");
+        //DB_printf("In Motor Module: STOP\r\n");
         
         // Set Speeds to 0
         motorSetSpeed(MOTOR_LEFT, 0);
@@ -87,9 +118,9 @@ void MotorStop()
     // Note if traveling backwards, person needs to write a negative value into it 
 void MotorEditSpeed(int8_t speed_left, int8_t speed_right)
     {
-        DB_printf("In Motor Module: Changing MotorSpeed\r\n");
-        DB_printf("In Motor Module | speed left:%d speed right:%d\n\r",
-            speed_left, speed_right);
+        //DB_printf("In Motor Module: Changing MotorSpeed\r\n");
+        //DB_printf("In Motor Module | speed left:%d speed right:%d\n\r",
+            //speed_left, speed_right);
         
         // Set spees
         motorSetSpeed(MOTOR_LEFT, speed_left);
@@ -103,7 +134,7 @@ void MotorEditSpeed(int8_t speed_left, int8_t speed_right)
     // Distance should be in mm
 void MotorMoveForward(uint32_t distance, int8_t speed) 
     {
-        DB_printf("In Motor Module: Move FOrward\r\n");
+        //DB_printf("In Motor Module: Move FOrward\r\n");
         
         if (distance != 0) {    // Code to run continousy 
             // Start the calcuation to get distance
@@ -116,12 +147,36 @@ void MotorMoveForward(uint32_t distance, int8_t speed)
 
         // Set commanded speed to be equal
         CommandedSpeed_Left = CommandedSpeed_Right = speed;
-    }
+}
 
+void MotorMoveBackwardStraight(uint32_t distance_mm, int8_t speed) {
+    //DB_printf("In Motor Module: Move Backward Straight\r\n");
+
+    // optional distance setup (reuse your distance timer/targetTicks)
+//    if (distance_mm != 0) {
+    moveDistance_mm(distance_mm, false);
+    active = true; // IMPORTANT: actually enable distance completion
+//    }
+
+    // reset encoder deltas for straightening
+    uint32_t PrevLeftTicks = Encoder_LeftTicks();
+    uint32_t PrevRightTicks = Encoder_RightTicks();
+
+//    ReverseStraightActive = true;
+
+    // base reverse command (negative)
+    ReverseBaseSpeed = -abs(speed);
+
+    // start moving
+    MotorEditSpeed(ReverseBaseSpeed, ReverseBaseSpeed);
+
+    // kick the periodic loop
+    ES_Timer_InitTimer(DistanceTimer, TimerFreq);
+}
 
 void MotorMoveBackward(uint32_t distance, int8_t speed) 
     {
-        DB_printf("In Motor Module: Move Backward\r\n");
+        //DB_printf("In Motor Module: Move Backward\r\n");
         
         if (distance != 0) {    // Distance = 0 = Code to run continousy 
             // Start the calcuation to get distance
@@ -138,7 +193,7 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
 
  void MotorRotateCW(uint32_t angle, int8_t speed) 
     {
-        DB_printf("In Motor Module: Move Rotate CW\r\n");
+        //DB_printf("In Motor Module: Move Rotate CW\r\n");
         
         if (angle != 0) {    // Angle = 0 = Code to run continousy 
             // Start the calcuation to get distance
@@ -157,7 +212,7 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
 
  void MotorRotateCCW(uint32_t angle, int8_t speed) 
     {
-        DB_printf("In Motor Module: Rotate CCW\r\n");
+        //DB_printf("In Motor Module: Rotate CCW\r\n");
 
 
         if (angle != 0) {    // Angle = 0 = Code to run continousy  
@@ -178,22 +233,6 @@ void MotorMoveBackward(uint32_t distance, int8_t speed)
 
 
 
-
-/*---------------------------- Module Variables ---------------------------*/
-// with the introduction of Gen2, we need a module level Priority variable
-static uint8_t MyPriority;
-
-static uint8_t TimerFreq = 10;    // Fast for stopping precision
-//static uint32_t GearRatio = 5.9;    // Gear Ratio on our motor
-
-// varaibles for converting ticks into time
-static int32_t Local_RightTicks = 0;
-static int32_t Local_LeftTicks = 0;
-static int32_t avg_Ticks = 0;
-
-
-static int32_t targetTicks = 0;       // Target amount of ticks based on x distance in mm
-//bool active = false; // bool for allowing run service to go
 
 
 /*------------------------------ Module Code ------------------------------*/
@@ -221,7 +260,7 @@ bool InitMotorModuleService(uint8_t Priority)
 
   MyPriority = Priority;
   
-  //DB_printf("Motor Module\n");
+  ////DB_printf("Motor Module\n");
   
   
   // post the initial transition event
@@ -285,17 +324,40 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
         case ES_TIMEOUT:  // Timer passsed, chec continously
         {
           if (active) {
-            
-            DB_printf("In Motor Module: Run Function is Active\r\n");
+            // --- Reverse straightening loop ---
+            int32_t L = Encoder_LeftTicks();
+            int32_t R = Encoder_RightTicks();
+
+            int32_t dL = L - PrevLeftTicks;
+            int32_t dR = R - PrevRightTicks;
+
+            PrevLeftTicks = L;
+            PrevRightTicks = R;
+
+            int32_t e = dL - dR; // + means left moved more than right in this interval
+
+            int32_t corr = (ENC_KP_NUM * e) / ENC_KP_DEN;
+            corr = CLAMP(corr, -ENC_CORR_MAX, ENC_CORR_MAX);
+
+            int16_t leftCmd = (int16_t) ReverseBaseSpeed - corr;
+            int16_t rightCmd = (int16_t) ReverseBaseSpeed + corr;
+
+            leftCmd = CLAMP(leftCmd, -100, 100);
+            rightCmd = CLAMP(rightCmd, -100, 100);
+
+            MotorEditSpeed((int8_t) leftCmd, (int8_t) rightCmd);
+        }
+            //DB_printf("In Motor Module: Run Function is Active\r\n");
             Local_RightTicks = Encoder_RightTicks();
-            //Local_LeftTicks = Encoder_LeftTicks();    
+            Local_LeftTicks = Encoder_LeftTicks();    
 
 
-            avg_Ticks = (Local_RightTicks);
+            avg_Ticks = (abs(Local_RightTicks) + abs(Local_LeftTicks)) / 2;
+
 
             if (avg_Ticks >= targetTicks) {
                 // Stop motors
-                DB_printf("In Motor Module: Run Function : AVG_TICKs = target Ticks \r\n");
+                //DB_printf("In Motor Module: Run Function : AVG_TICKs = target Ticks \r\n");
                 MotorStop();
 
                 // Turn off loop
@@ -310,8 +372,7 @@ ES_Event_t RunMotorModuleService(ES_Event_t ThisEvent)
             }
 
             // Restart timer 
-            ES_Timer_InitTimer(DistanceTimer, TimerFreq); 
-          }         
+            ES_Timer_InitTimer(DistanceTimer, TimerFreq);         
         }
       }
   return ReturnEvent;
@@ -329,7 +390,7 @@ static void moveDistance_mm(uint32_t distance_angle, bool turning)
     Encoder_Reset();
 
     // Allow the run service to start
-    //active = true;
+    active = true;
 
     if (turning == false) {
         // Calaculte targegt distance in terms of ticks
