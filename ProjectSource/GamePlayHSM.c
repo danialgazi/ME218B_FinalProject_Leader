@@ -44,6 +44,8 @@
 #include "GameTapeFSM.h"
 #include "GameBeaconFSM.h"
 
+#include <NeoPixel_Hal.h>
+
 #include "dbprintf.h"
 /*----------------------------- Module Defines ----------------------------*/
 #define ENTRY_STATE GAME_INIT
@@ -105,6 +107,9 @@ DB_printf("Game Play\r\n");
   motorInit();
   //EncoderInit();
   
+  // Set up the initial NeoPixels.
+  SetAllToGreen();
+
   ThisEvent.EventType = ES_ENTRY;
   // Start the Master State machine
     DB_printf("In GamePlayHSM: TEST TEST \r\n");
