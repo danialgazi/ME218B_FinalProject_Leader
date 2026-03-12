@@ -103,7 +103,7 @@ bool InitGamePlayHSM ( uint8_t Priority )
 DB_printf("Game Play\r\n");
   // Set up motor and Encoders
   motorInit();
-  EncoderInit();
+  //EncoderInit();
   
   ThisEvent.EventType = ES_ENTRY;
   // Start the Master State machine
@@ -355,7 +355,9 @@ static ES_Event_t DuringGameInit( ES_Event_t Event)
         //StartLowerLevelSM( Event );
         // repeat the StartxxxSM() functions for concurrent state machines
         // on the lower level
+        motorInit();
         StartGameInitFSM(Event); 
+        
     }
     else if ( Event.EventType == ES_EXIT )
     {

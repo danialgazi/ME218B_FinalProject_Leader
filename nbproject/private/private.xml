@@ -24,14 +24,15 @@
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/GameCollectFSM.c</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/TapeService.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkHeaders/ES_ServiceHeaders.h</file>
-            <file>file:/C:/Users/djrul/.mchp_packs/Microchip/PIC32MX_DFP/1.4.243/include/proc/p32mx170f256b.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/PIC32_SPI_HAL_Starter.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/main.c</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/TestHarnessService.c</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/ADService.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkHeaders/terminal.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkHeaders/ES_Framework.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkHeaders/ES_Configure.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectSource/TemplateService.c</file>
+            <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/FrameworkSource/ES_Framework.c</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/Motor_HAL.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameBeaconFSM.h</file>
             <file>file:/C:/Daniel%20School/Mechatronics/ME218B/Project/LeaderPic/ProjectHeaders/GameTapeFSM.h</file>

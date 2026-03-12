@@ -202,7 +202,7 @@ ES_Event_t RunGameCollectFSM ( ES_Event_t CurrentEvent )
                 motorSetSpeed(MOTOR_LEFT, -40);
                 motorSetSpeed(MOTOR_RIGHT, -43);
                 // Start Backwards -> 10 seconds
-                ES_Timer_InitTimer(COLLECTOR_TIMER, 10000); 
+                ES_Timer_InitTimer(COLLECTOR_TIMER, 5000); 
                 break;
               
                 // Once we reach dsired distance -> Posted by motor module
