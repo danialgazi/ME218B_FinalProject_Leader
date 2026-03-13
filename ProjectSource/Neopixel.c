@@ -74,21 +74,21 @@ void neopixel_SetPixel(int i, uint8_t g, uint8_t r, uint8_t b) {
 }
 
 // --- HIGH LEVEL API FOR YOUR OTHER CODE ---
-
-void SetAllToGreen(void) {
-    for (int i = 0; i < MAX_LEDS; i++) {
-        neopixel_SetPixel(i, 255, 0, 0); // (G, R, B)
-    }
-    neopixel_show();
-}
-
-void SetAllToBlue(void) {
-    for (int i = 0; i < MAX_LEDS; i++) {
-        neopixel_SetPixel(i, 0, 0, 255); // (G, R, B)
-    }
-    neopixel_show();
-}
-
-void SetAllOff(void) {
-    neopixel_clear();
-}
+//
+//void SetAllToGreen(void) {
+//    for (int i = 0; i < MAX_LEDS; i++) {
+//        neopixel_SetPixel(i, 255, 0, 0); // (G, R, B)
+//    }
+//    neopixel_show();
+//}
+//
+//void SetAllToBlue(void) {
+//    for (int i = 0; i < MAX_LEDS; i++) {
+//        neopixel_SetPixel(i, 0, 0, 255); // (G, R, B)
+//    }
+//    neopixel_show();
+//}
+//
+//void SetAllOff(void) {
+//    neopixel_clear();
+//}

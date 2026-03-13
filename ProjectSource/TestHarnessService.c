@@ -188,6 +188,8 @@ ES_Event_t RunTestHarnessService(ES_Event_t ThisEvent)
       } else if (ThisEvent.EventParam == 'h') {    // FWD half speed
         motorSetSpeed(MOTOR_LEFT, 50);
         motorSetSpeed(MOTOR_RIGHT, 50);
+        SetAllToGreen();
+        
         //DB_printf("\n\r\n");
         //DB_printf("TEST: Drive forward @ half speed \n\r");
       } else if (ThisEvent.EventParam == 'b') {    // Reverse full speed

@@ -361,6 +361,7 @@ static ES_Event_t DuringGameInit( ES_Event_t Event)
         // repeat the StartxxxSM() functions for concurrent state machines
         // on the lower level
         motorInit();
+        SetAllToGreen();
         StartGameInitFSM(Event); 
         
     }
